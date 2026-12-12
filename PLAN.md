@@ -8,7 +8,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | --- | --- | --- | --- |
 | 0 | Bootstrap and repo | 20 min | [x] |
 | 1 | Rule engine | 45 min | [x] |
-| 2 | Jev client | 30 min | [ ] |
+| 2 | Jev client | 30 min | [x] |
 | 3 | Interpret messages | 30 min | [ ] |
 | 4 | Rank candidates | 30 min | [ ] |
 | 5 | Flow | 45 min | [ ] |
@@ -158,25 +158,25 @@ The path contains `alpha`, so the format may have changed. If it does not match,
 
 **Tasks**
 
-- [ ] `app/jev.py`: `ask_jev(state, questions)` returns `answers`. The key is read from the environment. Timeout 15 seconds. A clear error on any status other than 200.
-- [ ] Save every answer in `cache/jev/<hash of model + state + questions>.json`. If the file exists, use it instead of the network.
-- [ ] `DEMO_OFFLINE=1` means the network is never used. A missing saved answer raises a clear error.
-- [ ] The key is never written to a log, the cache or an error message.
-- [ ] `scripts/smoke_call.py`: one `noul` question. Print the whole response.
-- [ ] `tests/test_jev.py`: tests with a fake HTTP response for the shape of the request and for parsing `noul`, `choice` and `score`.
-- [ ] Commit `cache/jev/` in this and every later step. It holds only invented data, and the offline tests need it.
+- [x] `app/jev.py`: `ask_jev(state, questions)` returns `answers`. The key is read from the environment. Timeout 15 seconds. A clear error on any status other than 200.
+- [x] Save every answer in `cache/jev/<hash of model + state + questions>.json`. If the file exists, use it instead of the network.
+- [x] `DEMO_OFFLINE=1` means the network is never used. A missing saved answer raises a clear error.
+- [x] The key is never written to a log, the cache or an error message.
+- [x] `scripts/smoke_call.py`: one `noul` question. Print the whole response.
+- [x] `tests/test_jev.py`: tests with a fake HTTP response for the shape of the request and for parsing `noul`, `choice` and `score`.
+- [x] Commit `cache/jev/` in this and every later step. It holds only invented data, and the offline tests need it.
 
 **Tests**
 
-- [ ] `python -m pytest -q tests/test_jev.py` passes without network.
-- [ ] `python scripts/smoke_call.py` returns a probability between 0 and 1.
+- [x] `python -m pytest -q tests/test_jev.py` passes without network.
+- [x] `python scripts/smoke_call.py` returns a probability between 0 and 1.
 
 **Acceptance criteria**
 
-- [ ] AC-2.1 The smoke call works against OpenRouter, and Mikael has seen the whole response.
-- [ ] AC-2.2 A second identical call is read from `cache/jev/` without network.
-- [ ] AC-2.3 With `DEMO_OFFLINE=1` and an empty cache, the error is understandable and nothing crashes.
-- [ ] AC-2.4 `grep -r "sk-or" cache/ results/` finds nothing.
+- [x] AC-2.1 The smoke call works against OpenRouter, and Mikael has seen the whole response.
+- [x] AC-2.2 A second identical call is read from `cache/jev/` without network.
+- [x] AC-2.3 With `DEMO_OFFLINE=1` and an empty cache, the error is understandable and nothing crashes.
+- [x] AC-2.4 `grep -r "sk-or" cache/ results/` finds nothing.
 
 **Commit:** `step2: jev client with cache and offline mode`
 

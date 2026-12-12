@@ -1,0 +1,41 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "message": "Hi Karin, woke up with a fever and a sore throat, won't be able to open tomorrow, sorry. Hope someone can cover",
+      "sent": "Saturday 2026-12-12 08:12"
+    },
+    "questions": {
+      "is_absence": {
+        "type": "noul",
+        "instructions": "The sender says they will not be able to work a planned shift.",
+        "criteria": {
+          "true": "The sender cannot work a shift they were planned for.",
+          "false": "The message is about something else."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "is_absence": {
+        "type": "noul",
+        "noul": 0.94
+      }
+    },
+    "usage": {
+      "input_tokens": 372,
+      "output_tokens": 22,
+      "cost": 1.5624e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 1.5624e-05,
+        "upstream_inference_prompt_cost": 1.5624e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797085044-en6awJjKaDPVzoMSHspS",
+    "provider": "TypeSafe"
+  }
+}
