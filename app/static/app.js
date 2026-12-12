@@ -130,9 +130,9 @@
       const tr = el("tr", entry.blocked ? "blocked" : "");
       tr.appendChild(el("td", "time", entry.time_label));
       const tag = el("td");
-      tag.appendChild(el("span", "badge " + (entry.tag === "BOOKING" ? "badge-default" : "badge-tag"), entry.tag));
+      tag.appendChild(el("span", "badge source-" + entry.tag.toLowerCase(), state.copy.sources[entry.tag] || entry.tag));
       tr.appendChild(tag);
-      tr.appendChild(el("td", "event", entry.text));
+      tr.appendChild(el("td", "event source-" + entry.tag.toLowerCase(), entry.text));
       let detail = "";
       if (entry.probability !== null && entry.probability !== undefined) detail = fill(state.copy.probability, { value: entry.probability.toFixed(2) });
       else if (entry.rules && entry.rules.length) detail = entry.rules.join(", ");

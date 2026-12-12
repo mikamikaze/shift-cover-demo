@@ -69,7 +69,7 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .panel { flex: 1; min-height: 0; }
 .cards {
   display: grid;
-  grid-template-columns: 3fr 4fr 5fr;
+  grid-template-columns: 2fr 3fr;
   gap: var(--space-6);
   align-items: stretch;
 }
@@ -203,7 +203,7 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .table .nowrap { white-space: nowrap; }
 .table-wrap { overflow-x: auto; }
 .table .col-narrow { width: calc(var(--space-8) * 2); }
-.table .col-tag { width: calc(var(--space-8) * 2 + var(--space-2)); }
+.table .col-source { width: calc(var(--space-8) * 2 + var(--space-4)); }
 .table .col-action { width: calc(var(--space-8) + var(--space-6)); }
 .table-compact th, .table-compact td { padding: var(--space-1) var(--space-2); }
 .table-compact th { height: calc(var(--space-6) + var(--space-4)); }
@@ -231,6 +231,14 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .countdown { font-size: var(--text-sm); color: var(--text-secondary); }
 
 /* System Log */
+.log-card { height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--text-sm); color: var(--text-secondary); }
+.legend-row { display: flex; align-items: center; gap: var(--space-2); }
+.legend dt { flex: none; }
+/* Sources: Jev is the model (outlined), everything else is code (filled gray); a booking is the one dark badge. */
+.badge.source-jev { border: 1px solid var(--text-primary); border-radius: var(--radius-none); }
+.badge.source-rules, .badge.source-flow { background: var(--surface-tag); border-radius: var(--radius-none); }
+.badge.source-booking { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); border-radius: var(--radius-full); }
 .log-wrap { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .log-table { table-layout: fixed; }
 .log-table td.time { white-space: nowrap; color: var(--text-tertiary); }

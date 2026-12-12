@@ -39,6 +39,7 @@
 
   <nav class="tabs" role="tablist">
     <button type="button" class="tab" role="tab" aria-selected="true" data-tab="live">{{ copy.TAB_LABELS.live }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log">{{ copy.TAB_LABELS.log }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="model">{{ copy.TAB_LABELS.model }}</button>
   </nav>
 
@@ -87,18 +88,28 @@
         </table>
         </div>
       </article>
+    </section>
 
-      <article class="card">
+    <section class="panel" data-panel="log" hidden>
+      <article class="card log-card">
         <h2 class="card-title">{{ copy.CARD_TITLES.log }}</h2>
         <p class="card-description">{{ copy.PAGE.log_description }}</p>
+        <dl class="legend">
+          {% for tag, source in copy.LOG_SOURCES.items() %}
+          <div class="legend-row">
+            <dt><span class="badge source-{{ tag | lower }}">{{ source.label }}</span></dt>
+            <dd>{{ source.text }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
         <div class="log-wrap">
           <table class="table log-table" data-log>
             <thead>
               <tr>
                 <th class="col-narrow">{{ copy.TABLE_HEADERS.time }}</th>
-                <th class="col-tag">{{ copy.TABLE_HEADERS.tag }}</th>
+                <th class="col-source">{{ copy.TABLE_HEADERS.tag }}</th>
                 <th>{{ copy.TABLE_HEADERS.event }}</th>
-                <th class="col-narrow">{{ copy.TABLE_HEADERS.detail }}</th>
+                <th class="col-source">{{ copy.TABLE_HEADERS.detail }}</th>
               </tr>
             </thead>
             <tbody></tbody>

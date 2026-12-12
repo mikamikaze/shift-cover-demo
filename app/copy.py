@@ -6,7 +6,7 @@ Title Case for tabs and actions, sentence case for prose. Chat messages typed by
 BRAND = "Madder"
 PRODUCT = "Shift Cover"
 
-TAB_LABELS = {"live": "Live Demo", "model": "Data Model"}
+TAB_LABELS = {"live": "Live Demo", "log": "System Log", "model": "Data Model"}
 ACTION_LABELS = {
     "send": "Send", "insert_example": "Insert Example", "approve": "Approve", "change_order": "Change Order",
     "start_clock": "Start Clock", "pause": "Pause", "reset": "Reset", "theme": "Theme", "presentation": "Presentation",
@@ -16,6 +16,13 @@ METRIC_LABEL = "Minutes to first question"
 WRITING_AS = "Writing as"
 NO_OPEN_CASE = "All shifts are covered."
 LOG_TAGS = {"jev": "JEV", "rules": "RULES", "flow": "FLOW", "booking": "BOOKING"}
+# What each tag means on the page. Jev is the decision model, the rest is code.
+LOG_SOURCES = {
+    "JEV": {"label": "Jev", "text": "Jev, the decision model. The detail is a probability."},
+    "RULES": {"label": "Rules", "text": "Hard-coded rules R1 to R6 in app/rules.py. The detail is the rule ids."},
+    "FLOW": {"label": "Flow", "text": "Fixed process steps in code. Deadlines, proposals, questions."},
+    "BOOKING": {"label": "Booking", "text": "A shift booked after the rule engine checked it."},
+}
 
 # Messages to staff. Fixed templates, no text model.
 QUESTION = "Hi {name}. {shift} is vacant. Can you take it? Reply yes or no."
@@ -101,17 +108,18 @@ UI = {
     "questions_sent_at": "Questions went out at {time}.",
     "probability": "p {value}",
     "move_up": "Up",
+    "sources": {tag: source["label"] for tag, source in LOG_SOURCES.items()},
     "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "filled",
                      "blocked": "blocked", "": ""},
 }
 TABLE_HEADERS = {
     "rank": "Rank", "name": "Name", "score": "Score", "wants_more": "Wants more", "fit": "Fit", "status": "Status",
-    "time": "Time", "tag": "Tag", "event": "Event", "detail": "Detail",
+    "time": "Time", "tag": "Source", "event": "Event", "detail": "Detail",
 }
 PAGE = {
     "chat_description": "Pick a person and write as them.",
     "manager_description": "The proposal, the deadline and your decision.",
-    "log_description": "What the system does, with Jev's probabilities and the rule checks.",
+    "log_description": "What the system does, step by step. Jev gives probabilities. Code decides.",
     "message_placeholder": "Write a message",
     "model_not_ready": "The data model tab is drawn in the next step.",
     "demo_clock": "Demo clock",
