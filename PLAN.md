@@ -12,7 +12,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 3 | Interpret messages | 30 min | [x] |
 | 4 | Rank candidates | 30 min | [x] |
 | 5 | Flow | 45 min | [x] |
-| 6 | Demo view with Madder Design System | 75 min | [ ] |
+| 6 | Demo view with Madder Design System | 75 min | [x] |
 | 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [ ] |
 
