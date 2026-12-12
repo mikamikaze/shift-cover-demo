@@ -119,9 +119,54 @@
       </article>
     </section>
 
-    <section class="panel" data-panel="model" hidden>
-      <h2 class="display-title">{{ copy.TAB_LABELS.model }}</h2>
-      <p class="card-description">{{ copy.PAGE.model_not_ready }}</p>
+    <section class="panel model-panel" data-panel="model" hidden>
+      <div class="model-row">
+        <article class="card model-diagram-card">
+          <h2 class="card-title">{{ copy.MODEL_CARD_TITLES.diagram }}</h2>
+          <p class="card-description" data-model-info></p>
+          <dl class="legend">
+            <div class="legend-row"><dt><span class="legend-box legend-file"></span></dt><dd>{{ copy.MODEL_LEGEND.file }}</dd></div>
+            <div class="legend-row"><dt><span class="legend-box legend-memory"></span></dt><dd>{{ copy.MODEL_LEGEND.memory }}</dd></div>
+          </dl>
+          <div class="model-diagram" data-model-diagram></div>
+        </article>
+        <article class="card model-details-card">
+          <h2 class="card-title">{{ copy.MODEL_CARD_TITLES.details }}</h2>
+          <p class="card-description" data-model-hint>{{ copy.UI.model_hint }}</p>
+          <div data-model-details hidden>
+            <h3 class="card-title" data-model-name></h3>
+            <p data-model-description></p>
+            <p class="card-description" data-model-source></p>
+            <table class="table table-compact">
+              <thead>
+                <tr>
+                  <th>{{ copy.TABLE_HEADERS.name }}</th>
+                  <th>{{ copy.TABLE_HEADERS.type }}</th>
+                  <th>{{ copy.TABLE_HEADERS.key }}</th>
+                  <th>{{ copy.TABLE_HEADERS.references }}</th>
+                </tr>
+              </thead>
+              <tbody data-model-fields></tbody>
+            </table>
+            <ul class="plain-list" data-model-relationships></ul>
+          </div>
+        </article>
+      </div>
+      <article class="card">
+        <h2 class="card-title">{{ copy.MODEL_CARD_TITLES.table }}</h2>
+        <table class="table table-compact">
+          <thead>
+            <tr>
+              <th>{{ copy.TABLE_HEADERS.from }}</th>
+              <th>{{ copy.TABLE_HEADERS.field }}</th>
+              <th>{{ copy.TABLE_HEADERS.to }}</th>
+              <th>{{ copy.TABLE_HEADERS.cardinality }}</th>
+              <th>{{ copy.TABLE_HEADERS.label }}</th>
+            </tr>
+          </thead>
+          <tbody data-model-table></tbody>
+        </table>
+      </article>
     </section>
   </main>
 

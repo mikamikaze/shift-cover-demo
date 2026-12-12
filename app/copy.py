@@ -108,6 +108,12 @@ UI = {
     "questions_sent_at": "Questions went out at {time}.",
     "probability": "p {value}",
     "move_up": "Up",
+    "storage": {"file": "File", "memory": "Runtime"},
+    "keys": {"pk": "PK", "fk": "FK", "pk-fk": "PK FK", "": ""},
+    "model_hint": "Select an entity, by click or keyboard, to see its fields and relationships.",
+    "model_source": "Source: {source}, collection {collection}.",
+    "model_runtime": "Created while the demo runs. Not stored in a file.",
+    "relationship_sentence": "{from_name} {label} {to_name} ({cardinality}).",
     "sources": {tag: source["label"] for tag, source in LOG_SOURCES.items()},
     "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "filled",
                      "blocked": "blocked", "": ""},
@@ -115,12 +121,15 @@ UI = {
 TABLE_HEADERS = {
     "rank": "Rank", "name": "Name", "score": "Score", "wants_more": "Wants more", "fit": "Fit", "status": "Status",
     "time": "Time", "tag": "Source", "event": "Event", "detail": "Detail",
+    "type": "Type", "key": "Key", "references": "References",
+    "from": "From", "field": "Field", "to": "To", "cardinality": "Cardinality", "label": "Label",
 }
+MODEL_LEGEND = {"file": "Solid border: stored in a JSON file in data/.", "memory": "Dashed border: created while the demo runs."}
+MODEL_CARD_TITLES = {"diagram": "Entities and Relationships", "details": "Selected Entity", "table": "All Relationships"}
 PAGE = {
     "chat_description": "Pick a person and write as them.",
     "manager_description": "The proposal, the deadline and your decision.",
     "log_description": "What the system does, step by step. Jev gives probabilities. Code decides.",
     "message_placeholder": "Write a message",
-    "model_not_ready": "The data model tab is drawn in the next step.",
     "demo_clock": "Demo clock",
 }

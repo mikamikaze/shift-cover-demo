@@ -143,6 +143,156 @@
     wrap.scrollTop = wrap.scrollHeight;
   }
 
+  /* Data Model tab. Everything drawn here comes from /api/model: names, fields, positions, relationships. */
+  const SVG_NAMESPACE = (() => { const holder = el("div"); holder.innerHTML = "<svg></svg>"; return holder.firstChild.namespaceURI; })();
+  const svgEl = (tag, attrs, text) => {
+    const node = document.createElementNS(SVG_NAMESPACE, tag);
+    Object.entries(attrs || {}).forEach(([key, value]) => node.setAttribute(key, value));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  let model = null;
+  let selectedEntity = null;
+  const BOX = { width: 200, gapX: 60, gapY: 48, header: 52, line: 16, padding: 10 };
+
+  async function loadModel() {
+    if (model) return;
+    const response = await fetch("/api/model");
+    model = await response.json();
+    $("[data-model-info]").textContent = model._info || "";
+    drawModel();
+    drawModelTable();
+  }
+
+  function entityById(id) { return model.entities.find((entity) => entity.id === id); }
+
+  function boxGeometry(entity, height) {
+    return {
+      x: entity.position.col * (BOX.width + BOX.gapX),
+      y: entity.position.row * (height + BOX.gapY),
+      width: BOX.width,
+      height,
+    };
+  }
+
+  function edgePoint(box, towards) {
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    const dx = towards.x - cx, dy = towards.y - cy;
+    if (dx === 0 && dy === 0) return { x: cx, y: cy };
+    const scale = Math.min(box.width / 2 / Math.abs(dx || 1e-9), box.height / 2 / Math.abs(dy || 1e-9));
+    return { x: cx + dx * scale, y: cy + dy * scale };
+  }
+
+  function drawModel() {
+    const maxFields = Math.max(...model.entities.map((entity) => entity.fields.length));
+    const height = BOX.header + maxFields * BOX.line + BOX.padding;
+    const boxes = {};
+    model.entities.forEach((entity) => { boxes[entity.id] = boxGeometry(entity, height); });
+    const cols = Math.max(...model.entities.map((entity) => entity.position.col)) + 1;
+    const rows = Math.max(...model.entities.map((entity) => entity.position.row)) + 1;
+    const svg = svgEl("svg", {
+      viewBox: `-1 -1 ${cols * (BOX.width + BOX.gapX) - BOX.gapX + 2} ${rows * (height + BOX.gapY) - BOX.gapY + 2}`,
+      role: "img",
+    });
+
+    model.relationships.forEach((relationship) => {
+      const a = boxes[relationship.from], b = boxes[relationship.to];
+      const centerA = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+      const centerB = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+      const start = edgePoint(a, centerB), end = edgePoint(b, centerA);
+      const line = svgEl("line", { x1: start.x, y1: start.y, x2: end.x, y2: end.y, class: "relationship" });
+      line.dataset.relationship = relationship.id;
+      line.dataset.from = relationship.from;
+      line.dataset.to = relationship.to;
+      svg.appendChild(line);
+    });
+
+    model.entities.forEach((entity) => {
+      const box = boxes[entity.id];
+      const group = svgEl("g", { class: "entity", tabindex: "0", role: "button", transform: `translate(${box.x} ${box.y})` });
+      group.dataset.entity = entity.id;
+      group.appendChild(svgEl("rect", { width: box.width, height: box.height, class: "entity-box storage-" + entity.storage }));
+      group.appendChild(svgEl("text", { x: BOX.padding, y: 22, class: "entity-name" }, entity.name));
+      group.appendChild(svgEl("text", { x: box.width - BOX.padding, y: 22, "text-anchor": "end", class: "entity-storage" },
+        (state.copy.storage[entity.storage] || entity.storage).toUpperCase()));
+      group.appendChild(svgEl("line", { x1: 0, y1: 34, x2: box.width, y2: 34, class: "relationship" }));
+      entity.fields.forEach((field, index) => {
+        const y = BOX.header + index * BOX.line;
+        group.appendChild(svgEl("text", { x: BOX.padding, y }, field.name));
+        const key = state.copy.keys[field.key || ""] || "";
+        if (key) group.appendChild(svgEl("text", { x: box.width - BOX.padding, y, "text-anchor": "end", class: "entity-key" }, key));
+      });
+      group.addEventListener("click", () => selectEntity(entity.id));
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectEntity(entity.id); }
+      });
+      svg.appendChild(group);
+    });
+
+    $("[data-model-diagram]").replaceChildren(svg);
+  }
+
+  function selectEntity(id) {
+    selectedEntity = selectedEntity === id ? null : id;
+    const related = new Set();
+    $$("[data-model-diagram] .relationship[data-relationship]").forEach((line) => {
+      const on = selectedEntity && (line.dataset.from === selectedEntity || line.dataset.to === selectedEntity);
+      line.classList.toggle("on", Boolean(on));
+      line.classList.toggle("dim", Boolean(selectedEntity && !on));
+      if (on) { related.add(line.dataset.from); related.add(line.dataset.to); }
+    });
+    $$("[data-model-diagram] .entity").forEach((group) => {
+      group.classList.toggle("selected", group.dataset.entity === selectedEntity);
+      group.classList.toggle("dim", Boolean(selectedEntity && !related.has(group.dataset.entity)));
+    });
+    drawModelDetails();
+  }
+
+  function drawModelDetails() {
+    const entity = selectedEntity ? entityById(selectedEntity) : null;
+    $("[data-model-hint]").hidden = Boolean(entity);
+    $("[data-model-details]").hidden = !entity;
+    if (!entity) return;
+    $("[data-model-name]").textContent = entity.name;
+    $("[data-model-description]").textContent = entity.description || "";
+    $("[data-model-source]").textContent = entity.storage === "file"
+      ? fill(state.copy.model_source, { source: entity.source, collection: entity.collection })
+      : state.copy.model_runtime;
+    const fields = $("[data-model-fields]");
+    fields.replaceChildren();
+    entity.fields.forEach((field) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", null, field.name));
+      tr.appendChild(el("td", null, field.type));
+      tr.appendChild(el("td", null, state.copy.keys[field.key || ""] || ""));
+      tr.appendChild(el("td", null, field.references || state.copy.no_value));
+      fields.appendChild(tr);
+    });
+    const list = $("[data-model-relationships]");
+    list.replaceChildren();
+    model.relationships
+      .filter((relationship) => relationship.from === entity.id || relationship.to === entity.id)
+      .forEach((relationship) => {
+        list.appendChild(el("li", null, fill(state.copy.relationship_sentence, {
+          from_name: entityById(relationship.from).name,
+          label: relationship.label,
+          to_name: entityById(relationship.to).name,
+          cardinality: relationship.cardinality,
+        })));
+      });
+  }
+
+  function drawModelTable() {
+    const body = $("[data-model-table]");
+    body.replaceChildren();
+    model.relationships.forEach((relationship) => {
+      const tr = el("tr");
+      [entityById(relationship.from).name, relationship.from_field, entityById(relationship.to).name,
+        relationship.cardinality, relationship.label].forEach((value) => tr.appendChild(el("td", null, value)));
+      body.appendChild(tr);
+    });
+  }
+
   function render() {
     if (!peopleDrawn) drawPeople();
     drawHeader();
@@ -181,6 +331,7 @@
     if (button.dataset.tab) {
       $$("[data-tab]").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
       $$("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== button.dataset.tab; });
+      if (button.dataset.tab === "model") loadModel();
       return;
     }
     const actions = {

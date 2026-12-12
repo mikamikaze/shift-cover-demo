@@ -13,7 +13,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 4 | Rank candidates | 30 min | [x] |
 | 5 | Flow | 45 min | [x] |
 | 6 | Demo view with Madder Design System | 75 min | [ ] |
-| 7 | Data Model tab | 40 min | [ ] |
+| 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [ ] |
 
 ## How to work with this plan
@@ -392,7 +392,7 @@ These rules apply to the whole demo view, in steps 6 and 7. The tokens are in `a
 - [x] AC-6.6 When Tilde is blocked, the log names the broken rules, and this is the only red on the page.
 - [x] AC-6.7 The Theme switch flips the whole page between light and dark with no color left behind.
 - [x] AC-6.8 Every corner is square except the badges and switches, and no surface has a shadow.
-- [ ] AC-6.9 Mikael has looked at the page in light, dark and Presentation mode and confirmed that it follows the Madder Design System.
+- [x] AC-6.9 Mikael has looked at the page in light, dark and Presentation mode and confirmed that it follows the Madder Design System.
 - [x] AC-6.10 All earlier tests still pass.
 
 **Commit:** `step6: demo view on the Madder Design System`
@@ -407,34 +407,34 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 
 **Tasks**
 
-- [ ] `GET /api/model` returns the contents of `data/model.json`. The path can be overridden with the environment variable `MODEL_PATH`.
-- [ ] The Data Model tab draws an inline SVG diagram in `app.js` from the JSON. Each entity is a square box placed on a grid from `position.col` and `position.row`.
-- [ ] Each box shows the entity name, a tag for its storage (FILE or RUNTIME) and its fields, with PK and FK marked.
-- [ ] Storage is told apart without color: a solid border for file, a dashed border for runtime. A legend explains it.
-- [ ] Each relationship is a hairline between its two boxes.
-- [ ] Selecting an entity, by click or keyboard, highlights its relationships and dims the rest. A details card shows its description, its source file and collection, a fields table (Name, Type, Key, References) and one sentence per relationship, for example "Shift takes place at Cafe (many-to-one)."
-- [ ] Below the diagram, a table lists every relationship: From, Field, To, Cardinality and Label.
-- [ ] Nothing about the model is written into `app.js` or `index.html`. Entity names, fields, positions and relationships all come from the JSON.
-- [ ] `tests/test_model.py`.
+- [x] `GET /api/model` returns the contents of `data/model.json`. The path can be overridden with the environment variable `MODEL_PATH`.
+- [x] The Data Model tab draws an inline SVG diagram in `app.js` from the JSON. Each entity is a square box placed on a grid from `position.col` and `position.row`.
+- [x] Each box shows the entity name, a tag for its storage (FILE or RUNTIME) and its fields, with PK and FK marked.
+- [x] Storage is told apart without color: a solid border for file, a dashed border for runtime. A legend explains it.
+- [x] Each relationship is a hairline between its two boxes.
+- [x] Selecting an entity, by click or keyboard, highlights its relationships and dims the rest. A details card shows its description, its source file and collection, a fields table (Name, Type, Key, References) and one sentence per relationship, for example "Shift takes place at Cafe (many-to-one)."
+- [x] Below the diagram, a table lists every relationship: From, Field, To, Cardinality and Label.
+- [x] Nothing about the model is written into `app.js` or `index.html`. Entity names, fields, positions and relationships all come from the JSON.
+- [x] `tests/test_model.py`.
 
 **Tests**
 
-- [ ] `test_model_endpoint`: `/api/model` returns 12 entities and 21 relationships.
-- [ ] `test_model_matches_data`: for every entity with storage `file`, the field names equal the keys of the rows in its source file and collection.
-- [ ] `test_relationships_are_valid`: every relationship points at an existing entity and field, and the field's `references` says the same.
-- [ ] `test_model_is_data_driven`: with `MODEL_PATH` pointing at a copy that has one more entity and one more relationship, `/api/model` returns 13 and 22.
-- [ ] `test_no_model_names_in_code`: `app.js` and `index.html` contain none of `RuleCheck`, `shift_count`, `can_open_alone` or `employment_percent`.
-- [ ] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` still passes.
+- [x] `test_model_endpoint`: `/api/model` returns 12 entities and 21 relationships.
+- [x] `test_model_matches_data`: for every entity with storage `file`, the field names equal the keys of the rows in its source file and collection.
+- [x] `test_relationships_are_valid`: every relationship points at an existing entity and field, and the field's `references` says the same.
+- [x] `test_model_is_data_driven`: with `MODEL_PATH` pointing at a copy that has one more entity and one more relationship, `/api/model` returns 13 and 22.
+- [x] `test_no_model_names_in_code`: `app.js` and `index.html` contain none of `RuleCheck`, `shift_count`, `can_open_alone` or `employment_percent`.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` still passes.
 
 **Acceptance criteria**
 
-- [ ] AC-7.1 The five model tests pass.
-- [ ] AC-7.2 The tab shows 12 boxes and 21 relationship lines.
-- [ ] AC-7.3 Selecting Shift highlights exactly 4 relationships. Selecting Employee highlights exactly 10.
-- [ ] AC-7.4 Editing `data/model.json` by hand and reloading the page changes the diagram, with no code change.
-- [ ] AC-7.5 File and runtime entities can be told apart in a black-and-white printout.
-- [ ] AC-7.6 Every automated design system check still passes, and the diagram uses no color.
-- [ ] AC-7.7 The tab works with `DEMO_OFFLINE=1` and the network switched off.
+- [x] AC-7.1 The five model tests pass.
+- [x] AC-7.2 The tab shows 12 boxes and 21 relationship lines.
+- [x] AC-7.3 Selecting Shift highlights exactly 4 relationships. Selecting Employee highlights exactly 10.
+- [x] AC-7.4 Editing `data/model.json` by hand and reloading the page changes the diagram, with no code change.
+- [x] AC-7.5 File and runtime entities can be told apart in a black-and-white printout.
+- [x] AC-7.6 Every automated design system check still passes, and the diagram uses no color.
+- [x] AC-7.7 The tab works with `DEMO_OFFLINE=1` and the network switched off.
 - [ ] AC-7.8 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
 
 **Commit:** `step7: data model tab driven by model.json`

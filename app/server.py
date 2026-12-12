@@ -139,6 +139,12 @@ def create_app():
         reset()
         return jsonify(state_json())
 
+    @app.get("/api/model")
+    def api_model():
+        """The data model as it is in the file. MODEL_PATH overrides the default, read at each request."""
+        path = os.environ.get("MODEL_PATH") or str(data.DATA_DIR / "model.json")
+        return jsonify(json.loads(open(path, encoding="utf-8").read()))
+
     return app
 
 

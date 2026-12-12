@@ -239,6 +239,8 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .badge.source-jev { border: 1px solid var(--text-primary); border-radius: var(--radius-none); }
 .badge.source-rules, .badge.source-flow { background: var(--surface-tag); border-radius: var(--radius-none); }
 .badge.source-booking { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); border-radius: var(--radius-full); }
+.legend-box { display: inline-block; width: var(--space-6); height: var(--space-4); border: 1px solid var(--text-primary); }
+.legend-memory { border-style: dashed; }
 .log-wrap { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
 .log-table { table-layout: fixed; }
 .log-table td.time { white-space: nowrap; color: var(--text-tertiary); }
@@ -248,4 +250,21 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .log-table tr.blocked td.event, .log-table tr.blocked td.detail { color: hsl(var(--destructive-text)); }
 
 /* The hidden attribute wins over any display rule above. */
+/* Data Model: the diagram is an inline SVG drawn from data/model.json. Storage is told apart by the border style, not color. */
+.model-panel { display: flex; flex-direction: column; gap: var(--space-6); overflow-y: auto; }
+.model-row { display: grid; grid-template-columns: 3fr 1fr; gap: var(--space-6); align-items: start; }
+.model-diagram svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.model-diagram text { fill: var(--text-primary); font-size: var(--text-xs); }
+.model-diagram .entity-name { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.model-diagram .entity-key { fill: var(--text-tertiary); }
+.model-diagram .entity-box { fill: var(--surface-card); stroke: var(--text-primary); stroke-width: 1; }
+.model-diagram .entity-box.storage-memory { stroke-dasharray: 6 4; }
+.model-diagram .entity-storage { fill: var(--text-secondary); }
+.model-diagram .entity { cursor: pointer; outline: none; }
+.model-diagram .entity:focus .entity-box, .model-diagram .entity.selected .entity-box { stroke-width: 2; }
+.model-diagram .relationship { stroke: var(--text-tertiary); stroke-width: 1; fill: none; }
+.model-diagram .relationship.on { stroke: var(--text-primary); stroke-width: 2; }
+.model-diagram .dim { opacity: 0.25; }
+.plain-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
+
 [hidden] { display: none !important; }
