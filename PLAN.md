@@ -15,7 +15,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 6 | Demo view with Madder Design System | 75 min | [x] |
 | 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [x] |
-| 9 | Scripted demo, flow comparison and rules tab | 60 min | [ ] |
+| 9 | Scripted demo, flow comparison and rules tab | 60 min | [x] |
 
 ## How to work with this plan
 
@@ -513,7 +513,7 @@ Added after v0.1 at Mikael's request.
 - [x] AC-9.4 The Flow Comparison tab shows where the old flow stopped and how the new flow ends.
 - [x] AC-9.5 The Rules tab lists all 12 rules with their sources.
 - [x] AC-9.6 Every automated design system check still passes.
-- [ ] AC-9.7 Mikael has looked at the three additions and confirmed that they follow the Madder Design System.
+- [x] AC-9.7 Mikael has looked at the three additions and confirmed that they follow the Madder Design System.
 
 **Commit:** `step9: scripted demo, flow comparison and rules tab`
 
