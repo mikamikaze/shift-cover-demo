@@ -9,7 +9,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 0 | Bootstrap and repo | 20 min | [x] |
 | 1 | Rule engine | 45 min | [x] |
 | 2 | Jev client | 30 min | [x] |
-| 3 | Interpret messages | 30 min | [ ] |
+| 3 | Interpret messages | 30 min | [x] |
 | 4 | Rank candidates | 30 min | [ ] |
 | 5 | Flow | 45 min | [ ] |
 | 6 | Demo view with Madder Design System | 75 min | [ ] |
@@ -190,29 +190,29 @@ The path contains `alpha`, so the format may have changed. If it does not match,
 
 **Tasks**
 
-- [ ] `app/interpret.py`: `interpret(message, schedule)` makes one call with four questions.
+- [x] `app/interpret.py`: `interpret(message, schedule)` makes one call with four questions.
   - `is_absence` (`noul`): the sender will not be able to work a planned shift.
   - `type` (`choice`): `absence_urgent`, `absence_planned`, `swap`, `late`, `wants_more_hours`, `operations`, `unclear_possible_absence`, `other`. Each option gets a one-line description.
   - `urgency` (`score`): `none`, `within_a_week`, `within_days`, `today`.
   - `which_shift` (`choice`): the sender's shifts in the next seven days as options, plus `no_shift`.
-- [ ] `state` holds the message text, its time and weekday, and the sender's coming shifts in plain words. Nothing from `answer_key.json`.
-- [ ] `scripts/measure_messages.py`: run all ten messages, compare with the answer key and write `results/messages.md` with one table row per message and a summary.
-- [ ] `tests/test_interpret.py`: run against saved answers. Check M05 in particular.
-- [ ] `tests/test_answer_key_guard.py`: make sure no file under `app/` reads `answer_key.json`.
+- [x] `state` holds the message text, its time and weekday, and the sender's coming shifts in plain words. Nothing from `answer_key.json`.
+- [x] `scripts/measure_messages.py`: run all ten messages, compare with the answer key and write `results/messages.md` with one table row per message and a summary.
+- [x] `tests/test_interpret.py`: run against saved answers. Check M05 in particular.
+- [x] `tests/test_answer_key_guard.py`: make sure no file under `app/` reads `answer_key.json`.
 
 **Tests**
 
-- [ ] `python scripts/measure_messages.py` writes `results/messages.md`.
-- [ ] `DEMO_OFFLINE=1 python -m pytest -q tests/test_interpret.py tests/test_answer_key_guard.py` passes.
+- [x] `python scripts/measure_messages.py` writes `results/messages.md`.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_interpret.py tests/test_answer_key_guard.py` passes.
 
 **Acceptance criteria**
 
-- [ ] AC-3.1 M05 is interpreted as `absence_urgent` with the shift `2026-12-13_sodermalm_opening`. This is a must.
-- [ ] AC-3.2 The right `type` for at least 8 of 10 messages.
-- [ ] AC-3.3 The right shift for at least 4 of the 5 messages that concern a shift.
-- [ ] AC-3.4 M03, M04, M08 and M10 give `is_absence` below 0.5.
-- [ ] AC-3.5 No code under `app/` reads `answer_key.json`.
-- [ ] AC-3.6 `results/messages.md` says that ten messages are a sanity check, not proof.
+- [x] AC-3.1 M05 is interpreted as `absence_urgent` with the shift `2026-12-13_sodermalm_opening`. This is a must.
+- [x] AC-3.2 The right `type` for at least 8 of 10 messages.
+- [x] AC-3.3 The right shift for at least 4 of the 5 messages that concern a shift.
+- [x] AC-3.4 M03, M04, M08 and M10 give `is_absence` below 0.5.
+- [x] AC-3.5 No code under `app/` reads `answer_key.json`.
+- [x] AC-3.6 `results/messages.md` says that ten messages are a sanity check, not proof.
 
 If the levels are not reached, adjust the wording of the questions at most twice and write in the results file what changed. Then stop and report, even if the level is still not reached. Ten examples are too few to tune against.
 
