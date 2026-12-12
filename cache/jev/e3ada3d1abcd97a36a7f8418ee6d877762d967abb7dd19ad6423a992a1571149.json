@@ -2,14 +2,13 @@
   "request": {
     "model": "typesafe/jev-1.13",
     "state": {
-      "message": "I can do it",
-      "sent_at": "Saturday 2026-12-12 08:45",
+      "message": "Thanks for today!! Fun shift 😊",
+      "sent_at": "Saturday 2026-12-12, evening",
       "sender": "Tilde, barista",
       "sender_upcoming_shifts": [
         "Saturday 2026-12-12 12:30-17:30, closing shift at Tre Koppar Söder (id 2026-12-12_sodermalm_closing)",
         "Saturday 2026-12-19 12:30-17:30, closing shift at Tre Koppar Söder (id 2026-12-19_sodermalm_closing)"
-      ],
-      "vacant_shift_being_covered": "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder"
+      ]
     },
     "questions": {
       "is_absence": {
@@ -52,14 +51,6 @@
           "2026-12-19_sodermalm_closing": "Saturday 2026-12-19 12:30-17:30, closing shift at Tre Koppar Söder",
           "no_shift": "The message is not about one specific planned shift of the sender."
         }
-      },
-      "offers_to_take": {
-        "type": "noul",
-        "instructions": "The sender offers to take the vacant shift that is being covered.",
-        "criteria": {
-          "true": "The sender says they can take, cover or do the vacant shift.",
-          "false": "The sender does not offer to take it, or talks about something else."
-        }
       }
     }
   },
@@ -68,26 +59,26 @@
     "answers": {
       "is_absence": {
         "type": "noul",
-        "noul": 0.03
+        "noul": 0.02
       },
       "type": {
         "type": "choice",
-        "choice": "wants_more_hours",
+        "choice": "other",
         "probabilities": {
-          "absence_urgent": 0.01,
+          "absence_urgent": 0,
           "absence_planned": 0,
-          "swap": 0.06,
+          "swap": 0,
           "late": 0,
-          "wants_more_hours": 0.74,
-          "operations": 0.01,
+          "wants_more_hours": 0,
+          "operations": 0,
           "unclear_possible_absence": 0,
-          "other": 0.18
+          "other": 1
         },
-        "confidence": 0.7
+        "confidence": 1
       },
       "urgency": {
         "type": "score",
-        "score": 2.37,
+        "score": 0.05,
         "legend": {
           "0": "none",
           "1": "within_a_week",
@@ -95,40 +86,36 @@
           "3": "today"
         },
         "probabilities": {
-          "0": 0.04,
-          "1": 0.06,
-          "2": 0.39,
-          "3": 0.51
+          "0": 0.97,
+          "1": 0.01,
+          "2": 0.01,
+          "3": 0.01
         },
-        "confidence": 0.37
+        "confidence": 0.94
       },
       "which_shift": {
         "type": "choice",
-        "choice": "no_shift",
+        "choice": "2026-12-12_sodermalm_closing",
         "probabilities": {
-          "2026-12-12_sodermalm_closing": 0.1,
+          "2026-12-12_sodermalm_closing": 0.99,
           "2026-12-19_sodermalm_closing": 0,
-          "no_shift": 0.9
+          "no_shift": 0.01
         },
-        "confidence": 0.85
-      },
-      "offers_to_take": {
-        "type": "noul",
-        "noul": 0.86
+        "confidence": 0.98
       }
     },
     "usage": {
-      "input_tokens": 1102,
-      "output_tokens": 210,
-      "cost": 4.6284e-05,
+      "input_tokens": 990,
+      "output_tokens": 203,
+      "cost": 4.158e-05,
       "is_byok": false,
       "cost_details": {
-        "upstream_inference_cost": 4.6284e-05,
-        "upstream_inference_prompt_cost": 4.6284e-05,
+        "upstream_inference_cost": 4.158e-05,
+        "upstream_inference_prompt_cost": 4.158e-05,
         "upstream_inference_completions_cost": 0
       }
     },
-    "id": "gen-dec-1797085928-NAyfBjKRq4kHMHzUPELj",
+    "id": "gen-dec-1797086945-IyoHlyZiXwl42GHqmD1J",
     "provider": "TypeSafe"
   }
 }

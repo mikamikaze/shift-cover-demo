@@ -47,7 +47,7 @@ class Flow:
     def _log(self, tag, case, key, time=None, **fields):
         entry = {"time": time or self.now(), "tag": copy.LOG_TAGS[tag], "case_id": case["id"] if case else None,
                  "text": copy.LOG[key].format(**fields)}
-        for extra in ("probability", "rules"):
+        for extra in ("probability", "rules", "blocked"):
             if extra in fields:
                 entry[extra] = fields[extra]
         self.log.append(entry)
@@ -325,7 +325,7 @@ class Flow:
         if offer:
             offer["status"] = "blocked"
         self._say(employee_id, copy.BLOCKED.format(name=name, reason=reason), case)
-        self._log("rules", case, "rules_broken", name=name, rules=result["broken_rules"], broken=", ".join(result["broken_rules"]))
+        self._log("rules", case, "rules_broken", name=name, rules=result["broken_rules"], broken=", ".join(result["broken_rules"]), blocked=True)
         if offer and not any(o["status"] == "sent" for o in case["offers"]):
             self._ask_remaining(case, self.now())
         return result

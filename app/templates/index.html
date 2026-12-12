@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ copy.BRAND }} {{ copy.PRODUCT }}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/static/madder-tokens.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-name">Madder</span>
+      <span class="brand-product">{{ copy.PRODUCT }}</span>
+    </div>
+    <div class="header-group">
+      <span class="header-label">{{ copy.PAGE.demo_clock }}</span>
+      <span class="header-value" data-clock>{{ copy.UI.no_value }}</span>
+    </div>
+    <div class="header-group">
+      <span class="header-label">{{ copy.METRIC_LABEL }}</span>
+      <span class="metric" data-metric>{{ copy.UI.no_value }}</span>
+    </div>
+    <div class="header-controls">
+      <label class="switch-field">
+        <span>{{ copy.ACTION_LABELS.theme }}</span>
+        <button type="button" class="switch" role="switch" aria-checked="false" data-switch="theme"></button>
+      </label>
+      <label class="switch-field">
+        <span>{{ copy.ACTION_LABELS.presentation }}</span>
+        <button type="button" class="switch" role="switch" aria-checked="false" data-switch="presentation"></button>
+      </label>
+      <button type="button" class="button" data-action="start">{{ copy.ACTION_LABELS.start_clock }}</button>
+      <button type="button" class="button button-outline" data-action="pause">{{ copy.ACTION_LABELS.pause }}</button>
+      <button type="button" class="button button-outline" data-action="reset">{{ copy.ACTION_LABELS.reset }}</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="live">{{ copy.TAB_LABELS.live }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="model">{{ copy.TAB_LABELS.model }}</button>
+  </nav>
+
+  <main>
+    <section class="panel cards" data-panel="live">
+      <article class="card">
+        <h2 class="card-title">{{ copy.CARD_TITLES.chat }}</h2>
+        <p class="card-description">{{ copy.PAGE.chat_description }}</p>
+        <div class="field">
+          <label class="label" for="writing-as">{{ copy.WRITING_AS }}</label>
+          <select class="select" id="writing-as" data-person></select>
+        </div>
+        <div class="field">
+          <textarea class="textarea" data-text placeholder="{{ copy.PAGE.message_placeholder }}"></textarea>
+        </div>
+        <div class="row">
+          <button type="button" class="button" data-action="send">{{ copy.ACTION_LABELS.send }}</button>
+          <button type="button" class="button button-outline" data-action="insert">{{ copy.ACTION_LABELS.insert_example }}</button>
+        </div>
+        <div class="chat-list" data-chat></div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">{{ copy.CARD_TITLES.manager }}</h2>
+        <p class="card-description">{{ copy.PAGE.manager_description }}</p>
+        <p class="case-sentence" data-case-sentence>{{ copy.NO_OPEN_CASE }}</p>
+        <p class="countdown" data-countdown></p>
+        <div class="row" data-manager-actions hidden>
+          <button type="button" class="button" data-action="approve">{{ copy.ACTION_LABELS.approve }}</button>
+          <button type="button" class="button button-outline" data-action="change">{{ copy.ACTION_LABELS.change_order }}</button>
+        </div>
+        <table class="table" data-candidates hidden>
+          <thead>
+            <tr>
+              <th>{{ copy.TABLE_HEADERS.rank }}</th>
+              <th>{{ copy.TABLE_HEADERS.name }}</th>
+              <th>{{ copy.TABLE_HEADERS.score }}</th>
+              <th>{{ copy.TABLE_HEADERS.wants_more }}</th>
+              <th>{{ copy.TABLE_HEADERS.fit }}</th>
+              <th>{{ copy.TABLE_HEADERS.status }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">{{ copy.CARD_TITLES.log }}</h2>
+        <p class="card-description">{{ copy.PAGE.log_description }}</p>
+        <div class="log-wrap">
+          <table class="table log-table" data-log>
+            <thead>
+              <tr>
+                <th>{{ copy.TABLE_HEADERS.time }}</th>
+                <th>{{ copy.TABLE_HEADERS.tag }}</th>
+                <th>{{ copy.TABLE_HEADERS.event }}</th>
+                <th>{{ copy.TABLE_HEADERS.detail }}</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty" data-log-empty>{{ copy.UI.log_empty }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" data-panel="model" hidden>
+      <h2 class="display-title">{{ copy.TAB_LABELS.model }}</h2>
+      <p class="card-description">{{ copy.PAGE.model_not_ready }}</p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

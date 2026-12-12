@@ -27,8 +27,16 @@ def _when(time_text):
     return dt.datetime.fromisoformat(time_text)
 
 
+PARTS_OF_DAY = [(5, "night"), (12, "morning"), (17, "afternoon"), (22, "evening"), (24, "night")]
+
+
+def part_of_day(moment):
+    return next(name for limit, name in PARTS_OF_DAY if moment.hour < limit)
+
+
 def _plain_time(moment):
-    return f"{moment:%A} {moment:%Y-%m-%d} {moment:%H:%M}"
+    """Weekday, date and part of day. Not the minute: the demo must find the saved answer whenever a line is typed."""
+    return f"{moment:%A} {moment:%Y-%m-%d}, {part_of_day(moment)}"
 
 
 def _plain_shift(shift):

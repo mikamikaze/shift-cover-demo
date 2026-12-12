@@ -3,7 +3,7 @@
     "model": "typesafe/jev-1.13",
     "state": {
       "message": "Hi! Could I swap my Tuesday shift for Wednesday? Helping my sister move 🙈",
-      "sent_at": "Thursday 2026-12-10 16:02",
+      "sent_at": "Thursday 2026-12-10, afternoon",
       "sender": "Hanna, barista",
       "sender_upcoming_shifts": [
         "Friday 2026-12-11 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-11_sodermalm_closing)",
@@ -59,7 +59,7 @@
     "answers": {
       "is_absence": {
         "type": "noul",
-        "noul": 0.62
+        "noul": 0.65
       },
       "type": {
         "type": "choice",
@@ -87,11 +87,11 @@
         },
         "probabilities": {
           "0": 0.01,
-          "1": 0.37,
-          "2": 0.56,
-          "3": 0.06
+          "1": 0.36,
+          "2": 0.58,
+          "3": 0.05
         },
-        "confidence": 0.55
+        "confidence": 0.57
       },
       "which_shift": {
         "type": "choice",
@@ -105,17 +105,17 @@
       }
     },
     "usage": {
-      "input_tokens": 1003,
+      "input_tokens": 999,
       "output_tokens": 203,
-      "cost": 4.2126e-05,
+      "cost": 4.1958e-05,
       "is_byok": false,
       "cost_details": {
-        "upstream_inference_cost": 4.2126e-05,
-        "upstream_inference_prompt_cost": 4.2126e-05,
+        "upstream_inference_cost": 4.1958e-05,
+        "upstream_inference_prompt_cost": 4.1958e-05,
         "upstream_inference_completions_cost": 0
       }
     },
-    "id": "gen-dec-1797085193-yYsJQhcxHl92E3770cKf",
+    "id": "gen-dec-1797086940-pObae4Tm8HaJZGou8vfM",
     "provider": "TypeSafe"
   }
 }

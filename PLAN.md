@@ -357,43 +357,43 @@ These rules apply to the whole demo view, in steps 6 and 7. The tokens are in `a
 
 **Tasks**
 
-- [ ] `app/server.py`: a Flask app started with `python -m app.server`. The state is kept in memory.
-- [ ] `GET /` serves the page. `GET /api/state` returns chat, cases, log, clock and the metric as JSON.
-- [ ] `POST /api/message` with `person_id` and `text`. `POST /api/manager` with `approve` or `change` and an order. `POST /api/clock` with `start`, `pause` or `step`. `POST /api/reset` clears everything.
-- [ ] The demo clock starts at 2026-12-12 08:10. One second on the wall is one minute in the demo.
-- [ ] `app/templates/index.html`, `app/static/app.css` and `app/static/app.js`. Plain JavaScript that fetches the state once a second. No frameworks and no build chain.
-- [ ] `index.html` links `madder-tokens.css` first and `app.css` second.
-- [ ] Header: "Madder" and "Shift Cover" in plain type, the demo clock, the metric "Minutes to first question", the switches Theme and Presentation, and the buttons Start Clock, Pause and Reset.
-- [ ] Tabs: Live Demo and Data Model. The Data Model tab is empty until step 7.
-- [ ] Live Demo holds three cards side by side.
+- [x] `app/server.py`: a Flask app started with `python -m app.server`. The state is kept in memory.
+- [x] `GET /` serves the page. `GET /api/state` returns chat, cases, log, clock and the metric as JSON.
+- [x] `POST /api/message` with `person_id` and `text`. `POST /api/manager` with `approve` or `change` and an order. `POST /api/clock` with `start`, `pause` or `step`. `POST /api/reset` clears everything.
+- [x] The demo clock starts at 2026-12-12 08:10. One second on the wall is one minute in the demo.
+- [x] `app/templates/index.html`, `app/static/app.css` and `app/static/app.js`. Plain JavaScript that fetches the state once a second. No frameworks and no build chain.
+- [x] `index.html` links `madder-tokens.css` first and `app.css` second.
+- [x] Header: "Madder" and "Shift Cover" in plain type, the demo clock, the metric "Minutes to first question", the switches Theme and Presentation, and the buttons Start Clock, Pause and Reset.
+- [x] Tabs: Live Demo and Data Model. The Data Model tab is empty until step 7.
+- [x] Live Demo holds three cards side by side.
   - Staff Chat: a "Writing as" select with all 15 names and roles, a text box, Send, and Insert Example, which fills the box with that person's next line from `data/demo_script.json`. Messages show name and clock time.
   - Store Manager: the open case in one calm sentence, the ranked candidates in a table, a countdown to the deadline, and the buttons Approve and Change Order. With no open case it says "All shifts are covered."
   - System Log: one row per event with clock time, a tag (JEV, RULES, FLOW or BOOKING) and a sentence. Jev rows show the probability. Rule rows show the rule ids.
-- [ ] A blocked booking and its broken rules are the only places that use the destructive color.
-- [ ] Presentation mode scales the page by 1.5 with CSS `zoom`.
-- [ ] The key exists only on the server and is never sent to the browser.
-- [ ] `tests/test_server.py` with Flask's test client, and `tests/test_design_system.py` with the automated checks above.
+- [x] A blocked booking and its broken rules are the only places that use the destructive color.
+- [x] Presentation mode scales the page by 1.5 with CSS `zoom`.
+- [x] The key exists only on the server and is never sent to the browser.
+- [x] `tests/test_server.py` with Flask's test client, and `tests/test_design_system.py` with the automated checks above.
 
 **Tests**
 
-- [ ] `test_demo_script`: Erik's line from `demo_script.json` opens a case in `WAITING_FOR_MANAGER`. Stepping the clock 30 minutes gives `QUESTIONS_SENT` with three offers. Tilde's line is blocked with R5 and R6 and the case stays open. Mona's line gives `BOOKED`. The metric is 30.
-- [ ] `test_reset`: after a reset the chat is empty and the schedule is back to the start.
-- [ ] `test_no_key_in_responses`: no API response and no page holds the key.
-- [ ] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` passes.
-- [ ] By hand: `DEMO_OFFLINE=1 python -m app.server`, then run the demo script in the browser twice in a row with Reset between.
+- [x] `test_demo_script`: Erik's line from `demo_script.json` opens a case in `WAITING_FOR_MANAGER`. Stepping the clock 30 minutes gives `QUESTIONS_SENT` with three offers. Tilde's line is blocked with R5 and R6 and the case stays open. Mona's line gives `BOOKED`. The metric is 30.
+- [x] `test_reset`: after a reset the chat is empty and the schedule is back to the start.
+- [x] `test_no_key_in_responses`: no API response and no page holds the key.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` passes.
+- [x] By hand: `DEMO_OFFLINE=1 python -m app.server`, then run the demo script in the browser twice in a row with Reset between.
 
 **Acceptance criteria**
 
-- [ ] AC-6.1 The three server tests pass.
-- [ ] AC-6.2 Every automated design system check passes.
-- [ ] AC-6.3 The demo script can be run twice in a row without a restart.
-- [ ] AC-6.4 The whole demo works with `DEMO_OFFLINE=1` and the network switched off, including the fonts falling back.
-- [ ] AC-6.5 For M05 the log shows the interpretation with its probability, 15 employees becoming five candidates with the reason for each one who fell away, and the ranking.
-- [ ] AC-6.6 When Tilde is blocked, the log names the broken rules, and this is the only red on the page.
-- [ ] AC-6.7 The Theme switch flips the whole page between light and dark with no color left behind.
-- [ ] AC-6.8 Every corner is square except the badges and switches, and no surface has a shadow.
+- [x] AC-6.1 The three server tests pass.
+- [x] AC-6.2 Every automated design system check passes.
+- [x] AC-6.3 The demo script can be run twice in a row without a restart.
+- [x] AC-6.4 The whole demo works with `DEMO_OFFLINE=1` and the network switched off, including the fonts falling back.
+- [x] AC-6.5 For M05 the log shows the interpretation with its probability, 15 employees becoming five candidates with the reason for each one who fell away, and the ranking.
+- [x] AC-6.6 When Tilde is blocked, the log names the broken rules, and this is the only red on the page.
+- [x] AC-6.7 The Theme switch flips the whole page between light and dark with no color left behind.
+- [x] AC-6.8 Every corner is square except the badges and switches, and no surface has a shadow.
 - [ ] AC-6.9 Mikael has looked at the page in light, dark and Presentation mode and confirmed that it follows the Madder Design System.
-- [ ] AC-6.10 All earlier tests still pass.
+- [x] AC-6.10 All earlier tests still pass.
 
 **Commit:** `step6: demo view on the Madder Design System`
 
@@ -491,6 +491,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 | 2026-12-12 | The whole demo view follows the Madder Design System. |
 | 2026-12-12 | The data model is described in `data/model.json` and shown in its own tab. |
 | 2026-12-12 | Everything in the repo is in English. |
+| 2026-12-12 | The Jev state for a message holds the weekday, date and part of day, not the minute, so the demo finds its saved answer whenever a line is typed. |
 | 2026-12-12 | A reply is read with two noul questions, accepts and declines, because Jev reads a maybe as a confident no on a single accepts question. Yes at accepts 0.8 or higher, no at declines 0.8 or higher, otherwise a follow-up. |
 
 ## Open questions

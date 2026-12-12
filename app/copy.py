@@ -75,6 +75,7 @@ LOG = {
     "already_filled": "{name} said yes, but the shift was already filled.",
     "reask": "The remaining candidates are asked: {names}.",
     "escalated": "Nobody is left to ask. Case {case_id} escalated to {manager}.",
+    "jev_error": "Jev could not be asked. {detail}",
 }
 
 KIND_NAMES = {
@@ -87,3 +88,31 @@ KIND_NAMES = {
 def shift_text(shift, cafe_name):
     """A shift in plain words: 'Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder'."""
     return f"{shift['weekday_long']} {shift['date']} {shift['start']}-{shift['end']}, {shift['shift_type']} shift at {cafe_name}"
+
+# Demo page text that JavaScript needs at runtime. Everything else is rendered into the page.
+UI = {
+    "system": "System",
+    "to": "to",
+    "no_value": "-",
+    "chat_empty": "No messages yet.",
+    "log_empty": "Nothing has happened yet.",
+    "countdown": "The questions go out in {minutes} min unless you act.",
+    "countdown_now": "The questions are going out.",
+    "questions_sent_at": "Questions went out at {time}.",
+    "probability": "p {value}",
+    "move_up": "Up",
+    "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "told it is filled",
+                     "blocked": "blocked", "": ""},
+}
+TABLE_HEADERS = {
+    "rank": "Rank", "name": "Name", "score": "Score", "wants_more": "Wants more", "fit": "Fit", "status": "Status",
+    "time": "Time", "tag": "Tag", "event": "Event", "detail": "Detail",
+}
+PAGE = {
+    "chat_description": "Pick a person and write as them.",
+    "manager_description": "The proposal, the deadline and your decision.",
+    "log_description": "What the system does, with Jev's probabilities and the rule checks.",
+    "message_placeholder": "Write a message",
+    "model_not_ready": "The data model tab is drawn in the next step.",
+    "demo_clock": "Demo clock",
+}

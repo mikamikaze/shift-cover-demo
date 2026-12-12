@@ -41,7 +41,8 @@ def test_one_call_with_four_questions_and_fallbacks(schedule):
 def test_state_holds_the_message_its_time_and_the_senders_coming_shifts(schedule):
     state, _ = interpret.build_request(MESSAGES["M05"], schedule)
     assert state["message"] == MESSAGES["M05"]["text"]
-    assert "Saturday" in state["sent_at"] and "08:12" in state["sent_at"]
+    assert state["sent_at"] == "Saturday 2026-12-12, morning"
+    assert "08:12" not in str(state)  # the minute is left out so a saved answer fits whenever a line is typed
     assert any("Sunday" in s and "Tre Koppar Söder" in s for s in state["sender_upcoming_shifts"])
     assert "answer" not in str(state).lower()
 

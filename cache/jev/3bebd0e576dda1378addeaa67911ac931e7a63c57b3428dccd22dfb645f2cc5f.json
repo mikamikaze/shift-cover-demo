@@ -2,12 +2,13 @@
   "request": {
     "model": "typesafe/jev-1.13",
     "state": {
-      "message": "The milk delivery hasn't arrived yet, could you call them?",
-      "sent_at": "Friday 2026-12-11 07:45",
-      "sender": "Oskar, barista",
+      "message": "Can't work Friday evening after all, grandma turns 80. Can we sort it out??",
+      "sent_at": "Wednesday 2026-12-09, evening",
+      "sender": "Sara, barista",
       "sender_upcoming_shifts": [
-        "Saturday 2026-12-12 08:30-13:30, opening shift at Tre Koppar Söder (id 2026-12-12_sodermalm_opening)",
-        "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-17_sodermalm_closing)"
+        "Friday 2026-12-11 10:30-18:30, closing shift at Tre Koppar Öster (id 2026-12-11_ostermalm_closing)",
+        "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Kungsholmen (id 2026-12-13_kungsholmen_opening)",
+        "Monday 2026-12-14 10:30-18:30, closing shift at Tre Koppar Kungsholmen (id 2026-12-14_kungsholmen_closing)"
       ]
     },
     "questions": {
@@ -47,8 +48,9 @@
         "type": "choice",
         "instructions": "Which of the sender's planned shifts does the message concern?",
         "criteria": {
-          "2026-12-12_sodermalm_opening": "Saturday 2026-12-12 08:30-13:30, opening shift at Tre Koppar Söder",
-          "2026-12-17_sodermalm_closing": "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Söder",
+          "2026-12-11_ostermalm_closing": "Friday 2026-12-11 10:30-18:30, closing shift at Tre Koppar Öster",
+          "2026-12-13_kungsholmen_opening": "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Kungsholmen",
+          "2026-12-14_kungsholmen_closing": "Monday 2026-12-14 10:30-18:30, closing shift at Tre Koppar Kungsholmen",
           "no_shift": "The message is not about one specific planned shift of the sender."
         }
       }
@@ -59,26 +61,26 @@
     "answers": {
       "is_absence": {
         "type": "noul",
-        "noul": 0.03
+        "noul": 0.96
       },
       "type": {
         "type": "choice",
-        "choice": "operations",
+        "choice": "absence_planned",
         "probabilities": {
-          "absence_urgent": 0,
-          "absence_planned": 0,
+          "absence_urgent": 0.05,
+          "absence_planned": 0.95,
           "swap": 0,
           "late": 0,
           "wants_more_hours": 0,
-          "operations": 1,
+          "operations": 0,
           "unclear_possible_absence": 0,
           "other": 0
         },
-        "confidence": 1
+        "confidence": 0.94
       },
       "urgency": {
         "type": "score",
-        "score": 2.96,
+        "score": 2.2,
         "legend": {
           "0": "none",
           "1": "within_a_week",
@@ -86,36 +88,37 @@
           "3": "today"
         },
         "probabilities": {
-          "0": 0.01,
-          "1": 0,
-          "2": 0.01,
-          "3": 0.98
+          "0": 0,
+          "1": 0.01,
+          "2": 0.77,
+          "3": 0.22
         },
-        "confidence": 0.96
+        "confidence": 0.77
       },
       "which_shift": {
         "type": "choice",
-        "choice": "no_shift",
+        "choice": "2026-12-11_ostermalm_closing",
         "probabilities": {
-          "2026-12-12_sodermalm_opening": 0.26,
-          "2026-12-17_sodermalm_closing": 0,
-          "no_shift": 0.74
+          "2026-12-11_ostermalm_closing": 1,
+          "2026-12-13_kungsholmen_opening": 0,
+          "2026-12-14_kungsholmen_closing": 0,
+          "no_shift": 0
         },
-        "confidence": 0.61
+        "confidence": 1
       }
     },
     "usage": {
-      "input_tokens": 998,
-      "output_tokens": 188,
-      "cost": 4.1916e-05,
+      "input_tokens": 1129,
+      "output_tokens": 231,
+      "cost": 4.7418e-05,
       "is_byok": false,
       "cost_details": {
-        "upstream_inference_cost": 4.1916e-05,
-        "upstream_inference_prompt_cost": 4.1916e-05,
+        "upstream_inference_cost": 4.7418e-05,
+        "upstream_inference_prompt_cost": 4.7418e-05,
         "upstream_inference_completions_cost": 0
       }
     },
-    "id": "gen-dec-1797085194-3zWivJm7TsNOA7utd41Z",
+    "id": "gen-dec-1797086939-rjGGTjQoDg4DOAysrbnO",
     "provider": "TypeSafe"
   }
 }

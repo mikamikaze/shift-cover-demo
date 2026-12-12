@@ -2,13 +2,12 @@
   "request": {
     "model": "typesafe/jev-1.13",
     "state": {
-      "message": "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover",
-      "sent_at": "Saturday 2026-12-12 22:30",
-      "sender": "Erik, barista",
+      "message": "The milk delivery hasn't arrived yet, could you call them?",
+      "sent_at": "Friday 2026-12-11, morning",
+      "sender": "Oskar, barista",
       "sender_upcoming_shifts": [
-        "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder (id 2026-12-13_sodermalm_opening)",
-        "Wednesday 2026-12-16 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-16_sodermalm_closing)",
-        "Friday 2026-12-18 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-18_sodermalm_closing)"
+        "Saturday 2026-12-12 08:30-13:30, opening shift at Tre Koppar Söder (id 2026-12-12_sodermalm_opening)",
+        "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-17_sodermalm_closing)"
       ]
     },
     "questions": {
@@ -48,9 +47,8 @@
         "type": "choice",
         "instructions": "Which of the sender's planned shifts does the message concern?",
         "criteria": {
-          "2026-12-13_sodermalm_opening": "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder",
-          "2026-12-16_sodermalm_closing": "Wednesday 2026-12-16 10:30-18:30, closing shift at Tre Koppar Söder",
-          "2026-12-18_sodermalm_closing": "Friday 2026-12-18 10:30-18:30, closing shift at Tre Koppar Söder",
+          "2026-12-12_sodermalm_opening": "Saturday 2026-12-12 08:30-13:30, opening shift at Tre Koppar Söder",
+          "2026-12-17_sodermalm_closing": "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Söder",
           "no_shift": "The message is not about one specific planned shift of the sender."
         }
       }
@@ -61,18 +59,18 @@
     "answers": {
       "is_absence": {
         "type": "noul",
-        "noul": 0.98
+        "noul": 0.02
       },
       "type": {
         "type": "choice",
-        "choice": "absence_urgent",
+        "choice": "operations",
         "probabilities": {
-          "absence_urgent": 1,
+          "absence_urgent": 0,
           "absence_planned": 0,
           "swap": 0,
           "late": 0,
           "wants_more_hours": 0,
-          "operations": 0,
+          "operations": 1,
           "unclear_possible_absence": 0,
           "other": 0
         },
@@ -80,7 +78,7 @@
       },
       "urgency": {
         "type": "score",
-        "score": 2.98,
+        "score": 2.97,
         "legend": {
           "0": "none",
           "1": "within_a_week",
@@ -90,35 +88,34 @@
         "probabilities": {
           "0": 0,
           "1": 0,
-          "2": 0.02,
-          "3": 0.98
+          "2": 0.01,
+          "3": 0.99
         },
-        "confidence": 0.98
+        "confidence": 0.99
       },
       "which_shift": {
         "type": "choice",
-        "choice": "2026-12-13_sodermalm_opening",
+        "choice": "no_shift",
         "probabilities": {
-          "2026-12-13_sodermalm_opening": 1,
-          "2026-12-16_sodermalm_closing": 0,
-          "2026-12-18_sodermalm_closing": 0,
-          "no_shift": 0
+          "2026-12-12_sodermalm_opening": 0.26,
+          "2026-12-17_sodermalm_closing": 0,
+          "no_shift": 0.74
         },
-        "confidence": 1
+        "confidence": 0.61
       }
     },
     "usage": {
-      "input_tokens": 1133,
-      "output_tokens": 229,
-      "cost": 4.7586e-05,
+      "input_tokens": 994,
+      "output_tokens": 188,
+      "cost": 4.1748e-05,
       "is_byok": false,
       "cost_details": {
-        "upstream_inference_cost": 4.7586e-05,
-        "upstream_inference_prompt_cost": 4.7586e-05,
+        "upstream_inference_cost": 4.1748e-05,
+        "upstream_inference_prompt_cost": 4.1748e-05,
         "upstream_inference_completions_cost": 0
       }
     },
-    "id": "gen-dec-1797085929-voNvpZ58WMTKGTkYGQhB",
+    "id": "gen-dec-1797086940-dMOQeLRmNibwGrAlzFBS",
     "provider": "TypeSafe"
   }
 }

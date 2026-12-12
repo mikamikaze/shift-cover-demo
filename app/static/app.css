@@ -1,0 +1,225 @@
+/* Shift Cover demo. Every color, font, size, spacing and radius comes from madder-tokens.css. */
+
+html[data-presentation="on"] { zoom: 1.5; }
+
+body {
+  color: var(--text-primary);
+  background: var(--surface-bg);
+  line-height: var(--leading-normal);
+}
+
+h1, h2, h3, p { margin: 0; }
+button { font-family: inherit; }
+
+/* Header */
+.header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 0 var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+.brand { display: flex; align-items: baseline; gap: var(--space-3); }
+.brand-name { font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.brand-product { font-size: var(--text-sm); color: var(--text-secondary); }
+.header-group { display: flex; flex-direction: column; gap: 0; }
+.header-label { font-size: var(--text-2xs); color: var(--text-tertiary); text-transform: uppercase; }
+.header-value { font-size: var(--text-xl); font-weight: var(--weight-medium); line-height: var(--leading-tight); }
+.metric { font-family: var(--font-serif); font-size: var(--text-display); line-height: var(--leading-tight); }
+.header-controls { margin-left: auto; display: flex; align-items: center; gap: var(--space-4); }
+
+/* Tabs: a segmented strip on the accent color. The active tab sits on the page background. */
+.tabs {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin: var(--space-6) var(--space-6) 0;
+  background: hsl(var(--accent));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-none);
+}
+.tab {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+.tab[aria-selected="true"] {
+  color: var(--text-primary);
+  background: var(--surface-bg);
+  border-color: var(--border-hairline);
+}
+
+/* Layout */
+main { padding: var(--space-6); }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-none);
+  box-shadow: none;
+}
+.card-title { font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.card-description { font-size: var(--text-sm); color: var(--text-secondary); }
+.card-footer {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+.display-title { font-family: var(--font-serif); font-size: var(--text-display); font-weight: var(--weight-normal); line-height: var(--leading-tight); margin-bottom: var(--space-4); }
+
+/* Buttons */
+.button {
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary));
+  border-radius: var(--radius-none);
+  cursor: pointer;
+  transition: opacity var(--duration-base) var(--ease-standard), background-color var(--duration-base) var(--ease-standard);
+}
+.button:hover { opacity: 0.9; }
+.button-outline {
+  color: var(--text-primary);
+  background: transparent;
+  border-color: var(--border-hairline);
+}
+.button-ghost {
+  color: var(--text-primary);
+  background: transparent;
+  border-color: transparent;
+}
+.button-outline:hover, .button-ghost:hover { opacity: 1; background: hsl(var(--accent)); }
+.button-destructive {
+  color: hsl(var(--destructive-foreground));
+  background: hsl(var(--destructive));
+  border-color: hsl(var(--destructive));
+}
+.button-sm { height: var(--control-height-sm); padding: 0 var(--space-2); font-size: var(--text-xs); }
+.button:disabled { opacity: 0.9; color: var(--text-faint); background: transparent; border-color: var(--border-hairline); cursor: default; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-relaxed);
+  white-space: nowrap;
+}
+.badge-default { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); border-radius: var(--radius-full); }
+.badge-tag { background: var(--surface-tag); border-radius: var(--radius-none); }
+.badge-outline { border: 1px solid var(--border-hairline); border-radius: var(--radius-none); }
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.label { font-size: var(--text-xs); color: var(--text-secondary); }
+.row { display: flex; gap: var(--space-2); align-items: center; }
+.input, .select, .textarea {
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-none);
+  transition: border-color var(--duration-base) var(--ease-standard);
+}
+.textarea { height: auto; min-height: calc(var(--control-height) * 2); padding: var(--space-2) var(--space-3); resize: vertical; line-height: var(--leading-normal); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--border-hover); }
+
+/* Switch: the one pill besides the default badge */
+.switch-field { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-secondary); cursor: pointer; }
+.switch {
+  position: relative;
+  width: calc(var(--space-8) + var(--space-2));
+  height: var(--space-5);
+  padding: 0;
+  background: hsl(var(--muted));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color var(--duration-base) var(--ease-standard);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-1) - 1px);
+  left: calc(var(--space-1) - 1px);
+  width: var(--space-3);
+  height: var(--space-3);
+  background: var(--surface-bg);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-full);
+  transition: left var(--duration-base) var(--ease-standard);
+}
+.switch[aria-checked="true"] { background: hsl(var(--primary)); border-color: hsl(var(--primary)); }
+.switch[aria-checked="true"]::after { left: calc(100% - var(--space-3) - var(--space-1) + 1px); }
+
+/* Tables: a hairline grid */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  border: 1px solid var(--border-hairline);
+}
+.table th, .table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border-hairline);
+}
+.table th {
+  height: calc(var(--space-6) * 2);
+  font-weight: var(--weight-normal);
+  color: var(--text-tertiary);
+  vertical-align: middle;
+}
+.table tbody tr { transition: background-color var(--duration-base) var(--ease-standard); }
+.table tbody tr:hover { background: var(--surface-hover); }
+.table .numeric { text-align: right; }
+.table .muted { color: var(--text-tertiary); }
+
+/* Chat */
+.chat-list { display: flex; flex-direction: column; gap: var(--space-2); max-height: 60vh; overflow: auto; }
+.chat-item { padding: var(--space-3); border: 1px solid var(--border-hairline); }
+.chat-item-system { background: var(--surface-tag); }
+.chat-meta { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-1); font-size: var(--text-xs); color: var(--text-tertiary); }
+.chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.empty { font-size: var(--text-sm); color: var(--text-tertiary); }
+
+/* Store Manager */
+.case-sentence { font-size: var(--text-base); }
+.countdown { font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* System Log */
+.log-wrap { max-height: 70vh; overflow: auto; }
+.log-table td.time { white-space: nowrap; color: var(--text-tertiary); }
+
+/* The only chromatic color on the page: a blocked booking and its broken rules. */
+.log-table tr.blocked td.event, .log-table tr.blocked td.detail { color: hsl(var(--destructive-text)); }
+
+/* The hidden attribute wins over any display rule above. */
+[hidden] { display: none !important; }

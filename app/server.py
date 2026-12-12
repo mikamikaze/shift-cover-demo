@@ -1,0 +1,148 @@
+"""The demo server. One page, a JSON state, and four actions. The state lives in memory.
+
+Start with: python -m app.server
+"""
+import datetime as dt
+import json
+import os
+
+from flask import Flask, jsonify, render_template, request
+
+from app import clock as clock_module
+from app import copy, data, flow, jev
+
+DEMO_START = dt.datetime(2026, 12, 12, 8, 10)
+DEMO_LINES = json.loads((data.DATA_DIR / "demo_script.json").read_text(encoding="utf-8"))["lines"]
+STATE = {"clock": None, "flow": None}
+
+
+def reset():
+    STATE["clock"] = clock_module.Clock(DEMO_START)
+    STATE["flow"] = flow.Flow(STATE["clock"])
+
+
+def _label(moment):
+    return f"{moment:%a %H:%M}"
+
+
+def _iso(moment):
+    return moment.isoformat(timespec="seconds") if moment else None
+
+
+def _case_json(f, case):
+    shift = f.schedule["shifts"][case["shift_id"]]
+    booked_by = f.name(shift["employee_id"]) if shift["employee_id"] else ""
+    asked = sum(1 for o in case["offers"])
+    sentence = copy.CASE_SENTENCE[case["status"]].format(
+        shift=f.shift_text(case["shift_id"]), deadline=f"{case['deadline_at']:%H:%M}", count=asked, name=booked_by)
+    offer_status = {o["employee_id"]: o["status"] for o in case["offers"]}
+    return {
+        "id": case["id"], "status": case["status"], "shift_id": case["shift_id"], "shift": f.shift_text(case["shift_id"]),
+        "manager_id": case["manager_id"], "sentence": sentence,
+        "created_at": _iso(case["created_at"]), "deadline_at": _iso(case["deadline_at"]),
+        "deadline_label": f"{case['deadline_at']:%H:%M}",
+        "questions_due_at": _iso(case["questions_due_at"]),
+        "first_question_at": _iso(case["first_question_at"]),
+        "first_question_label": f"{case['first_question_at']:%H:%M}" if case["first_question_at"] else None,
+        "order": case["order"],
+        "candidates": [{"rank": c["rank"], "employee_id": c["employee_id"], "name": f.name(c["employee_id"]),
+                        "score": round(c["score"], 2), "wants_more_hours": round(c["wants_more_hours"], 2),
+                        "fit": round(c["fit"], 2), "last_resort": c["last_resort"],
+                        "status": offer_status.get(c["employee_id"], "")} for c in case["candidates"]],
+        "offers": [{"id": o["id"], "employee_id": o["employee_id"], "name": f.name(o["employee_id"]),
+                    "sent_at": _iso(o["sent_at"]), "status": o["status"]} for o in case["offers"]],
+        "metric": f.minutes_to_first_question(case),
+    }
+
+
+def state_json():
+    f, clock = STATE["flow"], STATE["clock"]
+    f.tick()
+    now = clock.now()
+    cases = [_case_json(f, c) for c in f.cases]
+    current = cases[-1] if cases else None
+    return {
+        "clock": {"now": _iso(now), "label": _label(now), "running": clock.running},
+        "metric": current["metric"] if current else None,
+        "chat": [{"time": _iso(m["time"]), "time_label": _label(m["time"]), "from_id": m["from"],
+                  "from_name": copy.UI["system"] if m["from"] == "system" else f.name(m["from"]),
+                  "to_id": m["to"], "to_name": f.name(m["to"]) if m["to"] else None,
+                  "system": m["from"] == "system", "text": m["text"], "case_id": m["case_id"]} for m in f.chat],
+        "case": current,
+        "cases": cases,
+        "log": [{"time": _iso(e["time"]), "time_label": _label(e["time"]), "tag": e["tag"], "text": e["text"],
+                 "case_id": e["case_id"], "probability": e.get("probability"), "rules": e.get("rules"),
+                 "blocked": bool(e.get("blocked"))} for e in f.log],
+        "people": [{"id": e["id"], "name": e["first_name"], "role": e["role"].replace("_", " ")} for e in f.employees.values()],
+        "demo_lines": [{"employee_id": l["employee_id"], "text": l["text"]} for l in DEMO_LINES],
+        "copy": copy.UI,
+    }
+
+
+def create_app():
+    app = Flask(__name__)
+    if STATE["flow"] is None:
+        reset()
+
+    @app.get("/")
+    def index():
+        return render_template("index.html", copy=copy)
+
+    @app.get("/api/state")
+    def api_state():
+        return jsonify(state_json())
+
+    @app.post("/api/message")
+    def api_message():
+        body = request.get_json(force=True)
+        person_id, text = body.get("person_id"), (body.get("text") or "").strip()
+        if person_id not in STATE["flow"].employees or not text:
+            return jsonify({"error": "person_id and text are required"}), 400
+        try:
+            STATE["flow"].receive_message(person_id, text)
+        except jev.JevError as exc:
+            STATE["flow"].log.append({"time": STATE["clock"].now(), "tag": copy.LOG_TAGS["jev"], "case_id": None,
+                                      "text": copy.LOG["jev_error"].format(detail=exc), "blocked": True})
+        return jsonify(state_json())
+
+    @app.post("/api/manager")
+    def api_manager():
+        body = request.get_json(force=True)
+        f = STATE["flow"]
+        waiting = [c for c in f.open_cases() if c["status"] == "WAITING_FOR_MANAGER"]
+        if not waiting:
+            return jsonify({"error": "no case is waiting for the store manager"}), 400
+        if body.get("action") == "approve":
+            f.manager_approves(waiting[0])
+        elif body.get("action") == "change":
+            f.manager_changes(waiting[0], body.get("order") or [])
+        else:
+            return jsonify({"error": "action must be approve or change"}), 400
+        return jsonify(state_json())
+
+    @app.post("/api/clock")
+    def api_clock():
+        body = request.get_json(force=True)
+        action, clock = body.get("action"), STATE["clock"]
+        if action == "start":
+            clock.start()
+        elif action == "pause":
+            clock.pause()
+        elif action == "step":
+            clock.step(int(body.get("minutes", 1)))
+        else:
+            return jsonify({"error": "action must be start, pause or step"}), 400
+        return jsonify(state_json())
+
+    @app.post("/api/reset")
+    def api_reset():
+        reset()
+        return jsonify(state_json())
+
+    return app
+
+
+if __name__ == "__main__":
+    offline = os.environ.get("DEMO_OFFLINE") == "1"
+    print(f"Shift Cover on http://127.0.0.1:5000 ({'offline, saved answers only' if offline else 'online'})")
+    create_app().run(host="127.0.0.1", port=5000, debug=False)
