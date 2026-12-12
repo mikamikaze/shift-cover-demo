@@ -1,4 +1,4 @@
-"""Load the file-backed data in data/. Never loads answer_key.json."""
+"""Load the file-backed data in data/. The answer key is never loaded here: only tests and measure scripts may read it."""
 import copy
 import json
 from pathlib import Path
