@@ -74,13 +74,17 @@
     if (!c) {
       $("[data-case-sentence]").textContent = $("[data-case-sentence]").dataset.empty;
       countdown.textContent = "";
+      $("[data-all-clear]").hidden = true;
       table.hidden = true;
       actions.hidden = true;
+      $("[data-jev-read]").hidden = true;
       localOrder = null;
       localOrderCase = null;
       return;
     }
     $("[data-case-sentence]").textContent = c.sentence;
+    $("[data-all-clear]").hidden = !state.all_clear;
+    $("[data-all-clear]").textContent = state.all_clear || "";
     const waiting = c.status === "WAITING_FOR_MANAGER";
     actions.hidden = !waiting;
     if (waiting) {
@@ -119,6 +123,21 @@
       body.appendChild(tr);
     });
     table.hidden = false;
+    drawJevRead(c, rows);
+  }
+
+  function drawJevRead(c, rows) {
+    const list = $("[data-jev-read-list]");
+    list.replaceChildren();
+    rows.forEach((row) => {
+      list.appendChild(el("li", null, fill(state.copy.candidate_line, { name: row.name, shifts: row.earlier_shifts_at_cafe, travel: row.travel_minutes, note: row.note })));
+    });
+    const booked = c.status === "BOOKED" ? c.candidates.find((row) => row.status === "accepted") : null;
+    $("[data-why-booked]").hidden = !booked;
+    if (booked) {
+      $("[data-why-booked]").textContent = fill(state.copy.why_booked, { name: booked.name, rank: booked.rank, count: c.candidates.length, wants_more: booked.wants_more_hours.toFixed(2), fit: booked.fit.toFixed(2) });
+    }
+    $("[data-jev-read]").hidden = false;
   }
 
   function drawLog() {
@@ -294,9 +313,9 @@
   }
 
   function drawStory() {
-    const button = $("[data-action=story]");
-    button.disabled = state.story.running;
-    $("[data-story-status]").textContent = state.story.running ? state.story.played + " / " + state.story.total : "";
+    $$("[data-action=story], [data-action=story-log]").forEach((button) => { button.disabled = state.story.running; });
+    const status = state.story.running ? state.story.played + " / " + state.story.total : (state.story.done ? state.copy.story_done : "");
+    $$("[data-story-status]").forEach((node) => { node.textContent = status; });
   }
 
   function render() {
@@ -324,6 +343,11 @@
     await api("/api/message", { person_id: $("[data-person]").value, text });
   }
 
+  function startStory(pace) {
+    Object.keys(usedLines).forEach((key) => delete usedLines[key]);
+    return api("/api/story", { action: "start", pace });
+  }
+
   function toggleSwitch(button) {
     const on = button.getAttribute("aria-checked") !== "true";
     button.setAttribute("aria-checked", String(on));
@@ -349,7 +373,8 @@
       start: () => api("/api/clock", { action: "start" }),
       pause: () => api("/api/clock", { action: "pause" }),
       reset: () => { Object.keys(usedLines).forEach((key) => delete usedLines[key]); return api("/api/reset", {}); },
-      story: () => { Object.keys(usedLines).forEach((key) => delete usedLines[key]); return api("/api/story", { action: "start" }); },
+      story: () => startStory("live"),
+      "story-log": () => startStory("log"),
     };
     if (actions[button.dataset.action]) actions[button.dataset.action]();
   });

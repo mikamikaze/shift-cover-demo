@@ -92,7 +92,14 @@
           </thead>
           <tbody></tbody>
         </table>
+        <div class="jev-read" data-jev-read hidden>
+          <h3 class="card-subtitle">{{ copy.UI.jev_read_title }}</h3>
+          <p class="card-description">{{ copy.UI.jev_read_text }}</p>
+          <ul class="jev-read-list" data-jev-read-list></ul>
+          <p class="why-booked" data-why-booked hidden></p>
         </div>
+        </div>
+        <p class="all-clear" data-all-clear hidden></p>
       </article>
     </section>
 
@@ -100,6 +107,10 @@
       <article class="card log-card">
         <h2 class="card-title">{{ copy.CARD_TITLES.log }}</h2>
         <p class="card-description">{{ copy.PAGE.log_description }}</p>
+        <div class="row">
+          <button type="button" class="button" data-action="story-log">{{ copy.ACTION_LABELS.start_demo }}</button>
+          <span class="card-description" data-story-status></span>
+        </div>
         <dl class="legend">
           {% for tag, source in copy.LOG_SOURCES.items() %}
           <div class="legend-row">

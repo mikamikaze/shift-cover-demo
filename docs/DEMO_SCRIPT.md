@@ -8,7 +8,7 @@ DEMO_OFFLINE=1 python -m app.server
 
 Open http://127.0.0.1:5000 and switch on Presentation for the projector.
 
-The short way: press Start Demo on the Live Demo tab. The story plays on its own in about a minute, from Friday chatter to Mona's booking, with Karin approving after 25 minutes. The six moments below are the same story by hand, which lets you stop and talk at each step. The Insert Example button types the selected person's next line, so the text matches the saved Jev answers exactly. If you type something else offline, the system logs a red row saying Jev could not be asked.
+The short way: press Start Demo on the Live Demo tab. The story plays on its own in about two minutes, at two wall seconds per demo minute, from Friday chatter to Mona's booking, with Karin approving after 25 minutes. Chat lines come at least eight seconds apart, so the room can read each one. The System Log tab has its own Start Demo at one second per demo minute, for watching what the system does in the background. The demo ends with a block on the Store Manager card: Mona has the shift, and no other shift needs attention. The six moments below are the same story by hand, which lets you stop and talk at each step. The Insert Example button types the selected person's next line, so the text matches the saved Jev answers exactly. If you type something else offline, the system logs a red row saying Jev could not be asked.
 
 ## 1. The sick note
 
@@ -53,6 +53,8 @@ Yes, I'll take it
 ```
 
 The rules pass, the shift is booked, Mona is thanked, Hanna and Amir are told the shift is filled, and Karin gets a notice. The metric in the header reads 30: minutes from the message to the first question.
+
+Why Mona. Under the candidates table the card shows what Jev read for each person: the wish note, earlier shifts at the cafe and travel time. Mona's note asks for more hours, and nothing in it speaks against a Sunday opening, so Jev gives her a high wants-more probability and the top fit level. She has opened at Söder before, so the rule engine lets the booking through. Hanna wants more hours but not early mornings, which lowers her fit. Amir is content with his hours. Tilde would fit a weekend but has never opened at Söder, so her yes is blocked by R5 and R6. Jev gives the numbers; code weighs them, ranks, and checks the rules.
 
 Optional, if there is time. Amir: `Sorry, can't this time` is read as a no. Hanna: `Maybe, I'll get back to you` gets a follow-up asking for a yes or no.
 

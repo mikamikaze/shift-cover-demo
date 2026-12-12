@@ -50,6 +50,7 @@ MANAGER_NOTICE = "{name} may not be able to work {shift}. You may want to check.
 MANAGER_NOTICE_NO_SHIFT = "{name} may not be able to work. You may want to check."
 
 # Store Manager card.
+ALL_CLEAR = "{name} has {shift}. No other shift needs your attention right now."
 CASE_SENTENCE = {
     "WAITING_FOR_MANAGER": "{shift} is vacant. The proposal below goes out at {deadline} unless you act.",
     "QUESTIONS_SENT": "{shift} is vacant. {count} candidates have been asked.",
@@ -118,6 +119,11 @@ UI = {
     "sources": {tag: source["label"] for tag, source in LOG_SOURCES.items()},
     "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "filled",
                      "blocked": "blocked", "": ""},
+    "story_done": "Demo finished",
+    "jev_read_title": "What Jev read",
+    "jev_read_text": "Jev read each candidate's wish note and gave two numbers. Code weighed them and ranked.",
+    "candidate_line": "{name}: {shifts} earlier shifts at the cafe, {travel} min away. Note: {note}",
+    "why_booked": "{name} was ranked {rank} of {count} and gave the first valid yes. Wants more {wants_more}, fit {fit} of 2. Every rule passed at booking.",
 }
 TABLE_HEADERS = {
     "rank": "Rank", "name": "Name", "score": "Score", "wants_more": "Wants more", "fit": "Fit", "status": "Status",
@@ -148,7 +154,7 @@ FLOW_STORIES = {
             {"when": "08:10", "text": "Karin gets the proposal and 30 minutes to approve it or change the order."},
             {"when": "08:35", "text": "Karin approves. Had she not, the system would have sent the questions itself at 08:40."},
             {"when": "08:35", "text": "The three best candidates are asked at the same time. Every yes is checked by the rules before a booking."},
-            {"when": "08:44", "text": "Mona is booked. Hanna and Amir are told the shift is filled. Karin is told. 25 minutes from message to first question.", "booked": True},
+            {"when": "08:47", "text": "Mona is booked. Hanna and Amir are told the shift is filled. Karin is told. 25 minutes from message to first question.", "booked": True},
         ],
     },
 }

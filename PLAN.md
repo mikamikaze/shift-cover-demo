@@ -16,6 +16,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [x] |
 | 9 | Scripted demo, flow comparison and rules tab | 60 min | [x] |
+| 10 | Demo pace, log demo, why Mona and a clear ending | 60 min | [ ] |
 
 ## How to work with this plan
 
@@ -519,6 +520,49 @@ Added after v0.1 at Mikael's request.
 
 ---
 
+## Step 10 – Demo pace, log demo, why Mona and a clear ending (60 min)
+
+Added after v0.2 at Mikael's request.
+
+**Goal:** The scripted demo runs slowly enough to follow, the System Log tab has its own faster Start Demo, the Store Manager card tells why Mona was booked, and the demo ends with a clear message that Mona has the shift and nothing else needs attention.
+
+**Tasks**
+
+- [x] `app/clock.py`: the clock gets a pace in wall seconds per demo minute. Default 1. `Clock.set_pace(seconds_per_minute)`.
+- [x] `app/demo_story.json`: `"paces": {"live": 2, "log": 1}`. Chat lines at least four demo minutes apart: Friday 15:31, 15:35, 15:39, 15:43, jump at 15:46; Saturday 08:10 Erik, 08:14, 08:18, 08:22 wishes, 08:35 approve, 08:39 Tilde, 08:43 Amir, 08:47 Mona. The metric stays 25.
+- [x] `POST /api/story` `start` takes `pace` (`live` or `log`) and sets the clock pace. `stop` and `POST /api/reset` set the pace back to 1.
+- [x] A Start Demo button on the System Log tab, next to the one on Live Demo. Both are disabled while a story runs. The status says `played / total` while running and "Demo finished" when done.
+- [x] Each candidate in `/api/state` carries what Jev read: the wish note, earlier shifts at the cafe and travel minutes. Nothing from `data/answer_key.json`.
+- [x] The Store Manager card lists, under the table, one line per candidate with the note Jev read and the two numbers. After a booking it adds one code-built sentence: who was booked, their rank, wants more, fit, and that every rule passed at booking. Templates in `app/copy.py`, no text model.
+- [x] A clear ending: when the case is BOOKED and no other case is open, the card shows a strong status block, "Mona has Sunday 08:30-16:30 at Söder. No other shift needs your attention right now." Text from templates, name and shift from the state. Monochrome, no red.
+- [x] `app/copy.py` `FLOW_STORIES`, `docs/DEMO_SCRIPT.md` and `README.md` updated: new times, the two paces, and a short paragraph on why Mona got the highest fit and was booked.
+- [x] `tests/test_story.py` extended, `tests/test_clock.py` created.
+
+**Tests**
+
+- [x] `test_clock_pace_slows_the_demo_minute`: at pace 2, two wall seconds are one demo minute.
+- [x] `test_story_start_sets_the_pace_and_reset_restores_it`: `live` gives 2, `log` gives 1, reset gives 1.
+- [x] `test_story_lines_are_at_least_four_demo_minutes_apart`: every pair of neighbouring message steps on the same day.
+- [x] `test_story_plays_to_a_booking_with_karin_approving_at_25_minutes` still passes with the new times.
+- [x] `test_candidates_carry_what_jev_read`: note, earlier shifts and travel minutes per candidate; no key from the answer key.
+- [x] `test_booked_case_says_no_other_shift_needs_attention`: after the booking the state has `all_clear` true and the sentence names Mona and the shift.
+- [x] `test_system_log_tab_has_a_start_demo_button`.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` still passes.
+
+**Acceptance criteria**
+
+- [x] AC-10.1 Start Demo on Live Demo plays in about two minutes, with at least eight seconds between chat lines, and the metric shows 25.
+- [x] AC-10.2 Start Demo on System Log plays at one second per demo minute, with the log in view while it runs.
+- [x] AC-10.3 The Store Manager card shows what Jev read for each candidate and, after the booking, one sentence on why Mona was booked.
+- [x] AC-10.4 After the booking the card says clearly that Mona has the shift and that no other shift needs attention. The story status says "Demo finished".
+- [x] AC-10.5 `docs/DEMO_SCRIPT.md` and `README.md` tell the two paces and why Mona got the highest fit.
+- [x] AC-10.6 Every automated design system check still passes.
+- [ ] AC-10.7 Mikael has looked at the page and confirmed that it follows the Madder Design System.
+
+**Commit:** `step10: demo pace, log demo, why Mona and a clear ending`
+
+---
+
 ## Decision log
 
 | Date | Decision |
@@ -535,6 +579,7 @@ Added after v0.1 at Mikael's request.
 | 2026-12-12 | The Jev state for a message holds the weekday, date and part of day, not the minute, so the demo finds its saved answer whenever a line is typed. |
 | 2026-12-12 | The scripted demo lives in `app/demo_story.json`, not in `data/`, because the data files are checksummed and generated. |
 | 2026-12-12 | A reply is read with two noul questions, accepts and declines, because Jev reads a maybe as a confident no on a single accepts question. Yes at accepts 0.8 or higher, no at declines 0.8 or higher, otherwise a follow-up. |
+| 2026-12-12 | The story sets the clock's pace: two wall seconds per demo minute from Live Demo, one from System Log. Reset and hand use go back to one. Supersedes the one-second row above. |
 
 ## Open questions
 

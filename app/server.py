@@ -24,10 +24,11 @@ def reset():
     STATE["story"] = {"running": False, "next": 0}
 
 
-def start_story():
-    """Reset, set the clock to the story's start and let it run. Steps play as the clock passes them."""
+def start_story(pace="live"):
+    """Reset, set the clock to the story's start and let it run at the pace. Steps play as the clock passes them."""
     reset()
     STATE["clock"].set(dt.datetime.fromisoformat(STORY["start"]))
+    STATE["clock"].set_pace(STORY["paces"][pace])
     STATE["clock"].start()
     STATE["story"]["running"] = True
 
@@ -86,11 +87,21 @@ def _case_json(f, case):
         "candidates": [{"rank": c["rank"], "employee_id": c["employee_id"], "name": f.name(c["employee_id"]),
                         "score": round(c["score"], 2), "wants_more_hours": round(c["wants_more_hours"], 2),
                         "fit": round(c["fit"], 2), "last_resort": c["last_resort"],
+                        "note": c["note"], "earlier_shifts_at_cafe": c["earlier_shifts_at_cafe"],
+                        "travel_minutes": c["travel_minutes"],
                         "status": offer_status.get(c["employee_id"], "")} for c in case["candidates"]],
         "offers": [{"id": o["id"], "employee_id": o["employee_id"], "name": f.name(o["employee_id"]),
                     "sent_at": _iso(o["sent_at"]), "status": o["status"]} for o in case["offers"]],
         "metric": f.minutes_to_first_question(case),
+        "booked_by": booked_by,
     }
+
+
+def _all_clear(f, current):
+    """The closing sentence when the current case is booked and no case is open. Otherwise None."""
+    if not current or current["status"] != "BOOKED" or f.open_cases():
+        return None
+    return copy.ALL_CLEAR.format(name=current["booked_by"], shift=current["shift"])
 
 
 def state_json():
@@ -101,10 +112,11 @@ def state_json():
     cases = [_case_json(f, c) for c in f.cases]
     current = cases[-1] if cases else None
     return {
-        "clock": {"now": _iso(now), "label": _label(now), "running": clock.running},
+        "clock": {"now": _iso(now), "label": _label(now), "running": clock.running, "pace": clock.pace},
         "story": {"running": STATE["story"]["running"], "done": STATE["story"]["next"] >= len(STORY["steps"]),
                   "played": STATE["story"]["next"], "total": len(STORY["steps"])},
         "metric": current["metric"] if current else None,
+        "all_clear": _all_clear(f, current),
         "chat": [{"time": _iso(m["time"]), "time_label": _label(m["time"]), "from_id": m["from"],
                   "from_name": copy.UI["system"] if m["from"] == "system" else f.name(m["from"]),
                   "to_id": m["to"], "to_name": f.name(m["to"]) if m["to"] else None,
@@ -179,13 +191,15 @@ def create_app():
 
     @app.post("/api/story")
     def api_story():
-        action = request.get_json(force=True).get("action")
-        if action == "start":
-            start_story()
+        body = request.get_json(force=True)
+        action, pace = body.get("action"), body.get("pace", "live")
+        if action == "start" and pace in STORY["paces"]:
+            start_story(pace)
         elif action == "stop":
             STATE["story"]["running"] = False
+            STATE["clock"].set_pace(clock_module.DEFAULT_PACE)
         else:
-            return jsonify({"error": "action must be start or stop"}), 400
+            return jsonify({"error": "action must be start or stop, pace live or log"}), 400
         return jsonify(state_json())
 
     @app.post("/api/reset")

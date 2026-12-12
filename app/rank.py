@@ -81,9 +81,13 @@ def rank(schedule, shift_id, candidate_ids):
     """The candidates in order, best first, with the numbers behind each place."""
     rows = []
     for employee_id in candidate_ids:
+        state, _ = build_request(schedule, shift_id, employee_id)
         answers = assess(schedule, shift_id, employee_id)
         rows.append({
             "employee_id": employee_id,
+            "note": state["wish_note"],
+            "earlier_shifts_at_cafe": state["earlier_shifts_at_cafe"],
+            "travel_minutes": state["travel_minutes_to_cafe"],
             "wants_more_hours": answers["wants_more_hours"],
             "fit": answers["fit"],
             "score": score(answers["wants_more_hours"], answers["fit"]),

@@ -1,19 +1,20 @@
 {
-  "_info": "The scripted demo behind the Start Demo button. Every line is invented. Times are demo times; the server plays a step when the demo clock passes it. Erik's sick note must be the same text as in data/demo_script.json so the saved Jev answer is found offline.",
+  "_info": "The scripted demo behind the Start Demo button. Every line is invented. Times are demo times; the server plays a step when the demo clock passes it. Erik's sick note must be the same text as in data/demo_script.json so the saved Jev answer is found offline. Paces are wall seconds per demo minute: live for the Live Demo button, log for the System Log button.",
   "start": "2026-12-11T15:30",
+  "paces": {"live": 2, "log": 1},
   "steps": [
     {"at": "2026-12-11T15:31", "kind": "message", "person": "E10", "text": "Anyone else's hands smell like cinnamon forever or is it just me 🙃"},
-    {"at": "2026-12-11T15:33", "kind": "message", "person": "E04", "text": "Just me and the oat milk mountain at Kungsholmen, we got a double delivery again"},
-    {"at": "2026-12-11T15:36", "kind": "message", "person": "E14", "text": "Latte art practice at Söder after close tonight, bring your best swan"},
-    {"at": "2026-12-11T15:39", "kind": "message", "person": "E01", "text": "Thanks everyone for a strong week. Söder opens 08:30 on Sunday, Erik has it. Enjoy the weekend"},
-    {"at": "2026-12-11T15:42", "kind": "jump", "to": "2026-12-12T08:09"},
+    {"at": "2026-12-11T15:35", "kind": "message", "person": "E04", "text": "Just me and the oat milk mountain at Kungsholmen, we got a double delivery again"},
+    {"at": "2026-12-11T15:39", "kind": "message", "person": "E14", "text": "Latte art practice at Söder after close tonight, bring your best swan"},
+    {"at": "2026-12-11T15:43", "kind": "message", "person": "E01", "text": "Thanks everyone for a strong week. Söder opens 08:30 on Sunday, Erik has it. Enjoy the weekend"},
+    {"at": "2026-12-11T15:46", "kind": "jump", "to": "2026-12-12T08:09"},
     {"at": "2026-12-12T08:10", "kind": "message", "person": "E06", "text": "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover"},
-    {"at": "2026-12-12T08:13", "kind": "message", "person": "E10", "text": "Take care Erik <333"},
-    {"at": "2026-12-12T08:15", "kind": "message", "person": "E04", "text": "Get well soooooon bad Erik"},
-    {"at": "2026-12-12T08:18", "kind": "message", "person": "E14", "text": "Oh no, feel better soon. Tea and sleep"},
+    {"at": "2026-12-12T08:14", "kind": "message", "person": "E10", "text": "Take care Erik <333"},
+    {"at": "2026-12-12T08:18", "kind": "message", "person": "E04", "text": "Get well soooooon bad Erik"},
+    {"at": "2026-12-12T08:22", "kind": "message", "person": "E14", "text": "Oh no, feel better soon. Tea and sleep"},
     {"at": "2026-12-12T08:35", "kind": "approve"},
-    {"at": "2026-12-12T08:38", "kind": "message", "person": "E08", "text": "I can do it"},
-    {"at": "2026-12-12T08:41", "kind": "message", "person": "E04", "text": "Sorry, can't this time"},
-    {"at": "2026-12-12T08:44", "kind": "message", "person": "E07", "text": "Yes, I'll take it"}
+    {"at": "2026-12-12T08:39", "kind": "message", "person": "E08", "text": "I can do it"},
+    {"at": "2026-12-12T08:43", "kind": "message", "person": "E04", "text": "Sorry, can't this time"},
+    {"at": "2026-12-12T08:47", "kind": "message", "person": "E07", "text": "Yes, I'll take it"}
   ]
 }

@@ -43,7 +43,7 @@ def test_story_starts_on_friday_and_opens_no_case_before_erik(client):
     assert state["clock"]["running"] is True
     assert state["story"]["running"] is True
     client.post("/api/clock", json={"action": "pause"})
-    state = client.post("/api/clock", json={"action": "set", "time": "2026-12-11T15:41"}).get_json()
+    state = client.post("/api/clock", json={"action": "set", "time": "2026-12-11T15:45"}).get_json()
     assert len(state["chat"]) == 4, [m["text"] for m in state["chat"]]
     assert state["cases"] == []
     assert [e["tag"] for e in state["log"]].count("JEV") == 4, state["log"]
@@ -85,3 +85,46 @@ def test_flow_comparison_tab_is_on_the_page(client):
     page = client.get("/").get_data(as_text=True)
     assert 'data-panel="flows"' in page and 'data-panel="rules"' in page
     assert "Stopped here" in page
+
+
+def test_story_start_sets_the_pace_and_reset_restores_it(client):
+    assert client.post("/api/story", json={"action": "start", "pace": "live"}).get_json()["clock"]["pace"] == 2
+    assert client.post("/api/story", json={"action": "start", "pace": "log"}).get_json()["clock"]["pace"] == 1
+    assert client.post("/api/story", json={"action": "start"}).get_json()["clock"]["pace"] == 2
+    assert client.post("/api/reset").get_json()["clock"]["pace"] == 1
+    assert client.post("/api/story", json={"action": "start", "pace": "fast"}).status_code == 400
+
+
+def test_story_lines_are_at_least_four_demo_minutes_apart():
+    import datetime as dt
+    messages = [dt.datetime.fromisoformat(s["at"]) for s in STORY["steps"] if s["kind"] == "message"]
+    for earlier, later in zip(messages, messages[1:]):
+        if earlier.date() == later.date():
+            assert later - earlier >= dt.timedelta(minutes=4), (earlier, later)
+    assert STORY["paces"] == {"live": 2, "log": 1}
+
+
+def test_candidates_carry_what_jev_read(client):
+    state = play_to_the_end(client)
+    for row in state["case"]["candidates"]:
+        assert isinstance(row["note"], str)
+        assert isinstance(row["earlier_shifts_at_cafe"], int)
+        assert isinstance(row["travel_minutes"], int)
+        assert not {"expected", "answer", "key"} & set(row)
+    mona = [row for row in state["case"]["candidates"] if row["name"] == "Mona"][0]
+    assert mona["rank"] == 1 and mona["earlier_shifts_at_cafe"] == 35 and mona["travel_minutes"] == 22
+    assert "Croatia" in mona["note"]
+
+
+def test_booked_case_says_no_other_shift_needs_attention(client):
+    assert client.get("/api/state").get_json()["all_clear"] is None
+    state = play_to_the_end(client)
+    assert "Mona" in state["all_clear"] and "Söder" in state["all_clear"]
+    assert "No other shift" in state["all_clear"]
+    assert state["story"]["done"] is True
+
+
+def test_system_log_tab_has_a_start_demo_button(client):
+    page = client.get("/").get_data(as_text=True)
+    log_panel = page[page.index('data-panel="log"'):page.index('data-panel="flows"')]
+    assert 'data-action="story-log"' in log_panel and "Start Demo" in log_panel

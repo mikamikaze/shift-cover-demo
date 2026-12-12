@@ -9,7 +9,7 @@ All data is invented.
 - A chat message is read by Jev, a decision model from Typesafe reached through OpenRouter. Jev answers fixed questions with probabilities: is this an absence, what kind, how urgent, which shift.
 - A rule engine in `app/rules.py` checks six scheduling rules in code. Jev never decides whether a rule is met, and no shift is booked without the rule engine checking it at that moment.
 - Candidates are ranked from each person's wish note, read by Jev, and from their fit for the shift. The store manager gets a proposal and 30 minutes to act. After that the three best candidates are asked at the same time. The first valid yes wins.
-- One page on the Madder Design System with five tabs: Live Demo, System Log, Flow Comparison, Rules and Data Model. A Start Demo button plays the whole story on its own.
+- One page on the Madder Design System with five tabs: Live Demo, System Log, Flow Comparison, Rules and Data Model. A Start Demo button plays the whole story on its own, at two wall seconds per demo minute on Live Demo and one on System Log. The demo ends with a clear message that Mona has the shift and no other shift needs attention.
 
 ## How to run it
 
@@ -52,7 +52,7 @@ Measurement 2, wishes and ranking ([results/candidates.md](results/candidates.md
 | Question | Result |
 | --- | --- |
 | wants_more_hours on the right side of 0.5 | 11 of 11 with an answer in the key |
-| First in the ranking for the sick note scenario | Mona, as expected |
+| First in the ranking for the sick note scenario | Mona, as expected. Her note asks for more hours and nothing in it speaks against a Sunday opening, so Jev gives her a high wants-more probability and the top fit level. She has opened at Söder before, so the rule engine lets the booking through |
 | Last in the ranking | Karin, the store manager on a day off, as expected |
 
 In the demo scenario the first question goes out 30 minutes after the message, which is the deadline the store manager has.
@@ -62,7 +62,7 @@ In the demo scenario the first question goes out 30 minutes after the message, w
 - All data is invented: the cafes, the people, the schedule, the messages and the wishes.
 - The rules are simplified and are not the text of the collective agreement. Six rules, written in code, stand in for it.
 - Ten messages and 15 wishes are too few for conclusions. The measurements are a sanity check, not proof.
-- The chat is simulated. There is no connection to a real chat tool, and the demo clock runs at one minute per second.
+- The chat is simulated. There is no connection to a real chat tool, and the demo clock runs at one demo minute per wall second, or per two seconds while the Live Demo story plays.
 
 ## Layout
 

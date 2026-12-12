@@ -1,11 +1,11 @@
 """The demo clock. Nothing in the flow reads the system clock: it asks this one.
 
-Paused, it stands still and can be set or stepped. Running, one wall second is one demo minute.
+Paused, it stands still and can be set or stepped. Running, it moves at a pace: wall seconds per demo minute, 1 by default.
 """
 import datetime as dt
 import time
 
-MINUTES_PER_WALL_SECOND = 1
+DEFAULT_PACE = 1
 
 
 class Clock:
@@ -16,12 +16,13 @@ class Clock:
         self._wall = wall
         self._running = False
         self._started_wall = None
+        self._pace = DEFAULT_PACE
 
     def now(self):
         if not self._running:
             return self._base
         elapsed = self._wall() - self._started_wall
-        return self._base + dt.timedelta(minutes=elapsed * MINUTES_PER_WALL_SECOND)
+        return self._base + dt.timedelta(minutes=elapsed / self._pace)
 
     def set(self, moment):
         self._base = moment
@@ -40,6 +41,15 @@ class Clock:
     def pause(self):
         self._base = self.now()
         self._running = False
+
+    def set_pace(self, seconds_per_minute):
+        """Change the pace from now on. The time already shown stays."""
+        self.set(self.now())
+        self._pace = seconds_per_minute
+
+    @property
+    def pace(self):
+        return self._pace
 
     @property
     def running(self):
