@@ -1,0 +1,35 @@
+{
+  "_info": "Lines for the projector demo. The Insert Example button fills the chat box with the selected person's next line, so the text matches the saved Jev answers exactly.",
+  "lines": [
+    {
+      "step": 1,
+      "employee_id": "E06",
+      "text": "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover",
+      "note": "The sick note. Same text as M05."
+    },
+    {
+      "step": 4,
+      "employee_id": "E08",
+      "text": "I can do it",
+      "note": "Tilde was not asked and is under 18. The booking is blocked."
+    },
+    {
+      "step": 5,
+      "employee_id": "E07",
+      "text": "Yes, I'll take it",
+      "note": "Mona was asked. The shift is booked."
+    },
+    {
+      "step": null,
+      "employee_id": "E04",
+      "text": "Sorry, can't this time",
+      "note": "Optional: Amir declines."
+    },
+    {
+      "step": null,
+      "employee_id": "E14",
+      "text": "Maybe, I'll get back to you",
+      "note": "Optional: an unclear reply. The system asks for a yes or no."
+    }
+  ]
+}

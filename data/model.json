@@ -1,0 +1,702 @@
+{
+  "_info": "Logical data model for Shift Cover. There is no database: entities with storage 'file' are JSON collections in data/, and entities with storage 'memory' are created while the demo runs. The Data Model tab is drawn from this file.",
+  "entities": [
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "storage": "file",
+      "description": "One of the three cafes.",
+      "position": {
+        "col": 0,
+        "row": 0
+      },
+      "source": "data/cafes.json",
+      "collection": "cafes",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "district",
+          "type": "string"
+        },
+        {
+          "name": "manager_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        }
+      ]
+    },
+    {
+      "id": "employee",
+      "name": "Employee",
+      "storage": "file",
+      "description": "Everyone who can be scheduled, including the store managers.",
+      "position": {
+        "col": 1,
+        "row": 0
+      },
+      "source": "data/employees.json",
+      "collection": "employees",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "first_name",
+          "type": "string"
+        },
+        {
+          "name": "employment_type",
+          "type": "string"
+        },
+        {
+          "name": "employment_percent",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "string"
+        },
+        {
+          "name": "home_area",
+          "type": "string"
+        },
+        {
+          "name": "lives_in_inner_city",
+          "type": "boolean"
+        },
+        {
+          "name": "travel_minutes",
+          "type": "object"
+        },
+        {
+          "name": "is_adult",
+          "type": "boolean"
+        },
+        {
+          "name": "phone",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "name": "Experience",
+      "storage": "file",
+      "description": "How much an employee has worked at a cafe, and whether they can open it alone.",
+      "position": {
+        "col": 2,
+        "row": 0
+      },
+      "source": "data/experience.json",
+      "collection": "experience",
+      "fields": [
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "pk-fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "cafe_id",
+          "type": "string",
+          "key": "pk-fk",
+          "references": "cafe.id"
+        },
+        {
+          "name": "shift_count",
+          "type": "number"
+        },
+        {
+          "name": "can_open_alone",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "id": "wish",
+      "name": "Wish",
+      "storage": "file",
+      "description": "An employee's wishes for the period, in free text. Jev reads this.",
+      "position": {
+        "col": 3,
+        "row": 0
+      },
+      "source": "data/experience.json",
+      "collection": "wishes",
+      "fields": [
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "pk-fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "name": "Shift",
+      "storage": "file",
+      "description": "One planned shift. A vacant shift has no employee.",
+      "position": {
+        "col": 0,
+        "row": 1
+      },
+      "source": "data/schedule.json",
+      "collection": "shifts",
+      "fields": [
+        {
+          "name": "shift_id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "date",
+          "type": "date"
+        },
+        {
+          "name": "weekday",
+          "type": "string"
+        },
+        {
+          "name": "cafe_id",
+          "type": "string",
+          "key": "fk",
+          "references": "cafe.id"
+        },
+        {
+          "name": "shift_type",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "type": "time"
+        },
+        {
+          "name": "end",
+          "type": "time"
+        },
+        {
+          "name": "paid_hours",
+          "type": "number"
+        },
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "name": "Message",
+      "storage": "file",
+      "description": "A chat message from an employee to a store manager.",
+      "position": {
+        "col": 1,
+        "row": 1
+      },
+      "source": "data/messages.json",
+      "collection": "messages",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "time",
+          "type": "datetime"
+        },
+        {
+          "name": "from_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "to_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "name": "Rule",
+      "storage": "file",
+      "description": "A hard rule checked by code, or a process rule for the flow.",
+      "position": {
+        "col": 2,
+        "row": 1
+      },
+      "source": "data/rules.json",
+      "collection": "rules",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "source",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "rule_check",
+      "name": "RuleCheck",
+      "storage": "memory",
+      "description": "The result of checking one employee against one shift. Made by code, never by a model.",
+      "position": {
+        "col": 3,
+        "row": 1
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "case_id",
+          "type": "string",
+          "key": "fk",
+          "references": "case.id"
+        },
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "shift_id",
+          "type": "string",
+          "key": "fk",
+          "references": "shift.shift_id"
+        },
+        {
+          "name": "broken_rules",
+          "type": "list",
+          "key": "fk",
+          "references": "rule.id"
+        },
+        {
+          "name": "booked",
+          "type": "boolean"
+        },
+        {
+          "name": "checked_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "name": "Case",
+      "storage": "memory",
+      "description": "One vacant shift being handled, from message to booking.",
+      "position": {
+        "col": 0,
+        "row": 2
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "message_id",
+          "type": "string",
+          "key": "fk",
+          "references": "message.id"
+        },
+        {
+          "name": "shift_id",
+          "type": "string",
+          "key": "fk",
+          "references": "shift.shift_id"
+        },
+        {
+          "name": "manager_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        },
+        {
+          "name": "deadline_at",
+          "type": "datetime"
+        }
+      ]
+    },
+    {
+      "id": "candidate",
+      "name": "Candidate",
+      "storage": "memory",
+      "description": "An employee who passed the hard rules for a case, with rank and scores.",
+      "position": {
+        "col": 1,
+        "row": 2
+      },
+      "fields": [
+        {
+          "name": "case_id",
+          "type": "string",
+          "key": "pk-fk",
+          "references": "case.id"
+        },
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "pk-fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "rank",
+          "type": "number"
+        },
+        {
+          "name": "score",
+          "type": "number"
+        },
+        {
+          "name": "wants_more_hours",
+          "type": "number"
+        },
+        {
+          "name": "fit",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "name": "Offer",
+      "storage": "memory",
+      "description": "A question sent to one candidate about one case.",
+      "position": {
+        "col": 2,
+        "row": 2
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "case_id",
+          "type": "string",
+          "key": "fk",
+          "references": "case.id"
+        },
+        {
+          "name": "employee_id",
+          "type": "string",
+          "key": "fk",
+          "references": "employee.id"
+        },
+        {
+          "name": "sent_at",
+          "type": "datetime"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "name": "Decision",
+      "storage": "memory",
+      "description": "One typed answer from Jev, with its probability or confidence.",
+      "position": {
+        "col": 3,
+        "row": 2
+      },
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "key": "pk"
+        },
+        {
+          "name": "message_id",
+          "type": "string",
+          "key": "fk",
+          "references": "message.id",
+          "nullable": true
+        },
+        {
+          "name": "case_id",
+          "type": "string",
+          "key": "fk",
+          "references": "case.id",
+          "nullable": true
+        },
+        {
+          "name": "question",
+          "type": "string"
+        },
+        {
+          "name": "answer_type",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "confidence",
+          "type": "number",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "datetime"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "cafe.manager_id",
+      "from": "cafe",
+      "from_field": "manager_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is managed by"
+    },
+    {
+      "id": "experience.employee_id",
+      "from": "experience",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "belongs to"
+    },
+    {
+      "id": "experience.cafe_id",
+      "from": "experience",
+      "from_field": "cafe_id",
+      "to": "cafe",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "was gained at"
+    },
+    {
+      "id": "wish.employee_id",
+      "from": "wish",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "one-to-one",
+      "label": "is written by"
+    },
+    {
+      "id": "shift.cafe_id",
+      "from": "shift",
+      "from_field": "cafe_id",
+      "to": "cafe",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "takes place at"
+    },
+    {
+      "id": "shift.employee_id",
+      "from": "shift",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is worked by"
+    },
+    {
+      "id": "message.from_id",
+      "from": "message",
+      "from_field": "from_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is sent by"
+    },
+    {
+      "id": "message.to_id",
+      "from": "message",
+      "from_field": "to_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is sent to"
+    },
+    {
+      "id": "rule_check.case_id",
+      "from": "rule_check",
+      "from_field": "case_id",
+      "to": "case",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is made for"
+    },
+    {
+      "id": "rule_check.employee_id",
+      "from": "rule_check",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "checks"
+    },
+    {
+      "id": "rule_check.shift_id",
+      "from": "rule_check",
+      "from_field": "shift_id",
+      "to": "shift",
+      "to_field": "shift_id",
+      "cardinality": "many-to-one",
+      "label": "is checked against"
+    },
+    {
+      "id": "rule_check.broken_rules",
+      "from": "rule_check",
+      "from_field": "broken_rules",
+      "to": "rule",
+      "to_field": "id",
+      "cardinality": "many-to-many",
+      "label": "lists broken"
+    },
+    {
+      "id": "case.message_id",
+      "from": "case",
+      "from_field": "message_id",
+      "to": "message",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is opened by"
+    },
+    {
+      "id": "case.shift_id",
+      "from": "case",
+      "from_field": "shift_id",
+      "to": "shift",
+      "to_field": "shift_id",
+      "cardinality": "many-to-one",
+      "label": "is about"
+    },
+    {
+      "id": "case.manager_id",
+      "from": "case",
+      "from_field": "manager_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is owned by"
+    },
+    {
+      "id": "candidate.case_id",
+      "from": "candidate",
+      "from_field": "case_id",
+      "to": "case",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is ranked for"
+    },
+    {
+      "id": "candidate.employee_id",
+      "from": "candidate",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is"
+    },
+    {
+      "id": "offer.case_id",
+      "from": "offer",
+      "from_field": "case_id",
+      "to": "case",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is sent for"
+    },
+    {
+      "id": "offer.employee_id",
+      "from": "offer",
+      "from_field": "employee_id",
+      "to": "employee",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "is sent to"
+    },
+    {
+      "id": "decision.message_id",
+      "from": "decision",
+      "from_field": "message_id",
+      "to": "message",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "interprets"
+    },
+    {
+      "id": "decision.case_id",
+      "from": "decision",
+      "from_field": "case_id",
+      "to": "case",
+      "to_field": "id",
+      "cardinality": "many-to-one",
+      "label": "informs"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "_info": "Answer key, set by hand. Never send it to the model. Used only for measuring.",
+  "messages": {
+    "M01": {
+      "type": "absence_planned",
+      "shift_id": "2026-12-11_ostermalm_closing",
+      "urgency": "within_days"
+    },
+    "M02": {
+      "type": "swap",
+      "shift_id": "2026-12-15_sodermalm_closing",
+      "urgency": "within_a_week"
+    },
+    "M03": {
+      "type": "operations",
+      "shift_id": null,
+      "urgency": "today"
+    },
+    "M04": {
+      "type": "operations",
+      "shift_id": null,
+      "urgency": "none"
+    },
+    "M05": {
+      "type": "absence_urgent",
+      "shift_id": "2026-12-13_sodermalm_opening",
+      "urgency": "today"
+    },
+    "M06": {
+      "type": "wants_more_hours",
+      "shift_id": null,
+      "urgency": "none"
+    },
+    "M07": {
+      "type": "late",
+      "shift_id": "2026-12-13_sodermalm_closing",
+      "urgency": "within_days"
+    },
+    "M08": {
+      "type": "operations",
+      "shift_id": null,
+      "urgency": "today"
+    },
+    "M09": {
+      "type": "unclear_possible_absence",
+      "shift_id": "2026-12-13_kungsholmen_closing",
+      "urgency": "today"
+    },
+    "M10": {
+      "type": "other",
+      "shift_id": null,
+      "urgency": "none"
+    }
+  },
+  "wishes": {
+    "E01": {
+      "wants_more_hours": false,
+      "constraints": [
+        "off Sat–Sun"
+      ]
+    },
+    "E02": {
+      "wants_more_hours": false,
+      "constraints": []
+    },
+    "E03": {
+      "wants_more_hours": false,
+      "constraints": [
+        "no extra opening shifts",
+        "long commute"
+      ]
+    },
+    "E04": {
+      "wants_more_hours": false,
+      "constraints": [
+        "can step in at Söder in a pinch"
+      ]
+    },
+    "E05": {
+      "wants_more_hours": false,
+      "constraints": [
+        "no extra shifts"
+      ]
+    },
+    "E06": {
+      "wants_more_hours": null,
+      "constraints": []
+    },
+    "E07": {
+      "wants_more_hours": true,
+      "constraints": []
+    },
+    "E08": {
+      "wants_more_hours": true,
+      "constraints": [
+        "weekends and holidays only",
+        "under 18"
+      ]
+    },
+    "E09": {
+      "wants_more_hours": false,
+      "constraints": [
+        "no more shifts before 2026-12-18"
+      ]
+    },
+    "E10": {
+      "wants_more_hours": true,
+      "constraints": [
+        "has never worked at Söder"
+      ]
+    },
+    "E11": {
+      "wants_more_hours": null,
+      "constraints": []
+    },
+    "E12": {
+      "wants_more_hours": true,
+      "constraints": [
+        "has not opened at Söder"
+      ]
+    },
+    "E13": {
+      "wants_more_hours": null,
+      "constraints": [
+        "not Sundays"
+      ]
+    },
+    "E14": {
+      "wants_more_hours": true,
+      "constraints": [
+        "not early mornings"
+      ]
+    },
+    "E15": {
+      "wants_more_hours": null,
+      "constraints": []
+    }
+  },
+  "scenario_M05": {
+    "vacant_shift": "2026-12-13_sodermalm_opening",
+    "passes_hard_rules": [
+      "E01",
+      "E04",
+      "E07",
+      "E09",
+      "E14"
+    ],
+    "fails_hard_rules": {
+      "E02": "has not worked at the cafe",
+      "E03": "has not worked at the cafe",
+      "E05": "has not worked at the cafe; already has a shift that day (ostermalm, closing) (R4)",
+      "E06": "reported absent",
+      "E08": "cannot open alone there (R5); under 18 (R6)",
+      "E10": "has not worked at the cafe; already has a shift that day (kungsholmen, opening) (R4)",
+      "E11": "already has a shift that day (ostermalm, opening) (R4)",
+      "E12": "cannot open alone there (R5); already has a shift that day (sodermalm, closing) (R4)",
+      "E13": "has not worked at the cafe",
+      "E15": "has not worked at the cafe; already has a shift that day (kungsholmen, closing) (R4)"
+    },
+    "expected_order": [
+      {
+        "id": "E07",
+        "reason": "explicitly wants to work more, can open at Söder"
+      },
+      {
+        "id": "E04",
+        "reason": "happy with current hours but can step in at Söder in a pinch"
+      },
+      {
+        "id": "E14",
+        "reason": "wants more hours but not early mornings"
+      },
+      {
+        "id": "E09",
+        "reason": "wants no more shifts before 18 Dec"
+      },
+      {
+        "id": "E01",
+        "reason": "store manager on a day off, last resort (P3)"
+      }
+    ],
+    "timeline": {
+      "message_in": "2026-12-12T08:12",
+      "manager_deadline": "2026-12-12T08:42",
+      "shift_starts": "2026-12-13T08:30"
+    }
+  }
+}

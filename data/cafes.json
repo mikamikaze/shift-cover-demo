@@ -1,0 +1,63 @@
+{
+  "_info": "Invented test data for the fictional cafe chain Tre Koppar. Nothing here is real.",
+  "cafes": [
+    {
+      "id": "sodermalm",
+      "name": "Tre Koppar Söder",
+      "district": "Södermalm",
+      "manager_id": "E01"
+    },
+    {
+      "id": "ostermalm",
+      "name": "Tre Koppar Öster",
+      "district": "Östermalm",
+      "manager_id": "E02"
+    },
+    {
+      "id": "kungsholmen",
+      "name": "Tre Koppar Kungsholmen",
+      "district": "Kungsholmen",
+      "manager_id": "E03"
+    }
+  ],
+  "opening_hours": {
+    "weekday": {
+      "opens": "07:00",
+      "closes": "18:00"
+    },
+    "weekend": {
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  },
+  "shift_types": {
+    "weekday": {
+      "opening": {
+        "start": "06:30",
+        "end": "15:00",
+        "paid_hours": 8.0,
+        "alone_first_hours": true
+      },
+      "closing": {
+        "start": "10:30",
+        "end": "18:30",
+        "paid_hours": 7.5,
+        "alone_first_hours": false
+      }
+    },
+    "weekend": {
+      "opening": {
+        "start": "08:30",
+        "end": "13:30",
+        "paid_hours": 5.0,
+        "alone_first_hours": true
+      },
+      "closing": {
+        "start": "12:30",
+        "end": "17:30",
+        "paid_hours": 5.0,
+        "alone_first_hours": false
+      }
+    }
+  }
+}

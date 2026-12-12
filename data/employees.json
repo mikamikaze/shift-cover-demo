@@ -1,0 +1,245 @@
+{
+  "_info": "Document 1 (invented): employees, employment type and home area. Phone numbers are from a range reserved for fiction.",
+  "employees": [
+    {
+      "id": "E01",
+      "first_name": "Karin",
+      "employment_type": "full_time",
+      "employment_percent": 100,
+      "role": "store_manager",
+      "home_area": "Södermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 10,
+        "ostermalm": 25,
+        "kungsholmen": 25
+      },
+      "is_adult": true,
+      "phone": "070-1740605"
+    },
+    {
+      "id": "E02",
+      "first_name": "Jonas",
+      "employment_type": "full_time",
+      "employment_percent": 100,
+      "role": "store_manager",
+      "home_area": "Vasastan",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 25,
+        "ostermalm": 15,
+        "kungsholmen": 15
+      },
+      "is_adult": true,
+      "phone": "070-1740606"
+    },
+    {
+      "id": "E03",
+      "first_name": "Petra",
+      "employment_type": "full_time",
+      "employment_percent": 100,
+      "role": "store_manager",
+      "home_area": "Mariefred",
+      "lives_in_inner_city": false,
+      "travel_minutes": {
+        "sodermalm": 75,
+        "ostermalm": 80,
+        "kungsholmen": 70
+      },
+      "is_adult": true,
+      "phone": "070-1740607"
+    },
+    {
+      "id": "E04",
+      "first_name": "Amir",
+      "employment_type": "part_time",
+      "employment_percent": 50,
+      "role": "barista",
+      "home_area": "Kungsholmen",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 20,
+        "ostermalm": 20,
+        "kungsholmen": 5
+      },
+      "is_adult": true,
+      "phone": "070-1740608"
+    },
+    {
+      "id": "E05",
+      "first_name": "Lena",
+      "employment_type": "part_time",
+      "employment_percent": 50,
+      "role": "barista",
+      "home_area": "Östermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 25,
+        "ostermalm": 5,
+        "kungsholmen": 20
+      },
+      "is_adult": true,
+      "phone": "070-1740609"
+    },
+    {
+      "id": "E06",
+      "first_name": "Erik",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Södermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 8,
+        "ostermalm": 25,
+        "kungsholmen": 25
+      },
+      "is_adult": true,
+      "phone": "070-1740610"
+    },
+    {
+      "id": "E07",
+      "first_name": "Mona",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Vasastan",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 22,
+        "ostermalm": 12,
+        "kungsholmen": 15
+      },
+      "is_adult": true,
+      "phone": "070-1740611"
+    },
+    {
+      "id": "E08",
+      "first_name": "Tilde",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Södermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 12,
+        "ostermalm": 28,
+        "kungsholmen": 26
+      },
+      "is_adult": false,
+      "phone": "070-1740612"
+    },
+    {
+      "id": "E09",
+      "first_name": "Oskar",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Södermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 10,
+        "ostermalm": 24,
+        "kungsholmen": 24
+      },
+      "is_adult": true,
+      "phone": "070-1740613"
+    },
+    {
+      "id": "E10",
+      "first_name": "Sara",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Östermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 26,
+        "ostermalm": 8,
+        "kungsholmen": 18
+      },
+      "is_adult": true,
+      "phone": "070-1740614"
+    },
+    {
+      "id": "E11",
+      "first_name": "David",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Norrmalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 15,
+        "ostermalm": 10,
+        "kungsholmen": 12
+      },
+      "is_adult": true,
+      "phone": "070-1740615"
+    },
+    {
+      "id": "E12",
+      "first_name": "Fatima",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Kungsholmen",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 22,
+        "ostermalm": 20,
+        "kungsholmen": 6
+      },
+      "is_adult": true,
+      "phone": "070-1740616"
+    },
+    {
+      "id": "E13",
+      "first_name": "Nils",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Östermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 24,
+        "ostermalm": 6,
+        "kungsholmen": 20
+      },
+      "is_adult": true,
+      "phone": "070-1740617"
+    },
+    {
+      "id": "E14",
+      "first_name": "Hanna",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Södermalm",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 9,
+        "ostermalm": 26,
+        "kungsholmen": 24
+      },
+      "is_adult": true,
+      "phone": "070-1740618"
+    },
+    {
+      "id": "E15",
+      "first_name": "Leo",
+      "employment_type": "hourly",
+      "employment_percent": null,
+      "role": "barista",
+      "home_area": "Kungsholmen",
+      "lives_in_inner_city": true,
+      "travel_minutes": {
+        "sodermalm": 24,
+        "ostermalm": 18,
+        "kungsholmen": 7
+      },
+      "is_adult": true,
+      "phone": "070-1740619"
+    }
+  ]
+}

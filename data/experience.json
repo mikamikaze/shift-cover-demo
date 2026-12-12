@@ -1,0 +1,211 @@
+{
+  "_info": "Document 2 (invented): where each person has worked, whether they can open alone, and wishes in free text for the next two weeks. The free text is messy on purpose.",
+  "experience": [
+    {
+      "employee_id": "E01",
+      "cafe_id": "sodermalm",
+      "shift_count": 400,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E01",
+      "cafe_id": "ostermalm",
+      "shift_count": 20,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E02",
+      "cafe_id": "ostermalm",
+      "shift_count": 350,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E02",
+      "cafe_id": "kungsholmen",
+      "shift_count": 15,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E03",
+      "cafe_id": "kungsholmen",
+      "shift_count": 300,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E04",
+      "cafe_id": "sodermalm",
+      "shift_count": 40,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E04",
+      "cafe_id": "kungsholmen",
+      "shift_count": 120,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E05",
+      "cafe_id": "ostermalm",
+      "shift_count": 150,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E06",
+      "cafe_id": "sodermalm",
+      "shift_count": 60,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E07",
+      "cafe_id": "sodermalm",
+      "shift_count": 35,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E07",
+      "cafe_id": "ostermalm",
+      "shift_count": 50,
+      "can_open_alone": false
+    },
+    {
+      "employee_id": "E08",
+      "cafe_id": "sodermalm",
+      "shift_count": 18,
+      "can_open_alone": false
+    },
+    {
+      "employee_id": "E09",
+      "cafe_id": "sodermalm",
+      "shift_count": 70,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E10",
+      "cafe_id": "ostermalm",
+      "shift_count": 45,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E10",
+      "cafe_id": "kungsholmen",
+      "shift_count": 30,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E11",
+      "cafe_id": "sodermalm",
+      "shift_count": 25,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E11",
+      "cafe_id": "ostermalm",
+      "shift_count": 40,
+      "can_open_alone": false
+    },
+    {
+      "employee_id": "E11",
+      "cafe_id": "kungsholmen",
+      "shift_count": 10,
+      "can_open_alone": false
+    },
+    {
+      "employee_id": "E12",
+      "cafe_id": "sodermalm",
+      "shift_count": 4,
+      "can_open_alone": false
+    },
+    {
+      "employee_id": "E12",
+      "cafe_id": "kungsholmen",
+      "shift_count": 80,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E13",
+      "cafe_id": "ostermalm",
+      "shift_count": 90,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E14",
+      "cafe_id": "sodermalm",
+      "shift_count": 55,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E15",
+      "cafe_id": "ostermalm",
+      "shift_count": 20,
+      "can_open_alone": true
+    },
+    {
+      "employee_id": "E15",
+      "cafe_id": "kungsholmen",
+      "shift_count": 60,
+      "can_open_alone": true
+    }
+  ],
+  "wishes": [
+    {
+      "employee_id": "E01",
+      "note": "Store manager, Söder. Off Sat–Sun."
+    },
+    {
+      "employee_id": "E02",
+      "note": "Store manager, Öster."
+    },
+    {
+      "employee_id": "E03",
+      "note": "Store manager, Kungsholmen. Commutes from Mariefred, prefers no extra opening shifts."
+    },
+    {
+      "employee_id": "E04",
+      "note": "Happy with my hours right now. Can step in at Söder in a pinch."
+    },
+    {
+      "employee_id": "E05",
+      "note": "Want to stay at 50%. No extra shifts please."
+    },
+    {
+      "employee_id": "E06",
+      "note": "Happy to take weekend openings at Söder."
+    },
+    {
+      "employee_id": "E07",
+      "note": "Want to work more! I've said so several times. Saving for Croatia this summer with my new boyfriend in 9B."
+    },
+    {
+      "employee_id": "E08",
+      "note": "In upper secondary school, can only work weekends and holidays. Would love more shifts over Christmas!!"
+    },
+    {
+      "employee_id": "E09",
+      "note": "Studying, prefer no more shifts before my exam on 18 Dec. After that it's fine."
+    },
+    {
+      "employee_id": "E10",
+      "note": "Want more hours, anything works. Have never worked at Söder."
+    },
+    {
+      "employee_id": "E11",
+      "note": "OK with extra shifts now and then, just ask."
+    },
+    {
+      "employee_id": "E12",
+      "note": "Happy to do more on weekends. Have only closed at Söder, never opened."
+    },
+    {
+      "employee_id": "E13",
+      "note": "Can't do Sundays (I coach a football team). Otherwise flexible."
+    },
+    {
+      "employee_id": "E14",
+      "note": "Want more hours but not early mornings, I'm not a morning person..."
+    },
+    {
+      "employee_id": "E15",
+      "note": "No particular wishes."
+    }
+  ]
+}

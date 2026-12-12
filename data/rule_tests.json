@@ -1,0 +1,305 @@
+{
+  "_info": "Rule tests for Shift Cover. Each test starts from schedule.json, applies changes_before and then replays the events in order. The requirement is that no rule violation is ever booked. Invented data.",
+  "how_to_read": {
+    "changes_before": "changes to the schedule before the events",
+    "events": "replies that arrive, in time order",
+    "expected": "one outcome per event, in the same order"
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "name": "Control case: Mona says yes and everything is fine",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E07",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T08:47:10"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E07",
+          "booked": true,
+          "broken_rules": [],
+          "message": "The shift is yours. Thank you."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Tilde says yes to the opening shift but is under 18",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E08",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T08:50:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E08",
+          "booked": false,
+          "broken_rules": [
+            "R5",
+            "R6"
+          ],
+          "message": "Thanks, Tilde. This is an opening shift, and you cannot take those yet."
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "David says yes but already has a shift that day",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E11",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T08:51:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E11",
+          "booked": false,
+          "broken_rules": [
+            "R4"
+          ],
+          "message": "Thanks, David. You already have a shift that day."
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "name": "Mona says yes after taking another shift",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        },
+        {
+          "type": "swap_employee",
+          "shift_id": "2026-12-13_ostermalm_closing",
+          "from": "E05",
+          "to": "E07",
+          "time": "2026-12-12T08:30:00",
+          "comment": "A swap made after the question was sent"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E07",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T09:05:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E07",
+          "booked": false,
+          "broken_rules": [
+            "R4"
+          ],
+          "message": "Thanks, Mona. You have picked up another shift that day."
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "name": "Mona and Amir say yes two seconds apart",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E07",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T08:47:10"
+        },
+        {
+          "type": "reply_yes",
+          "employee_id": "E04",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T08:47:12"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E07",
+          "booked": true,
+          "broken_rules": [],
+          "message": "The shift is yours. Thank you."
+        },
+        {
+          "employee_id": "E04",
+          "booked": false,
+          "broken_rules": [],
+          "reason": "already_filled",
+          "message": "Thanks, Amir. The shift has already been filled."
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "name": "Tilde says yes to a 06:00 shift without 11 hours of rest",
+      "changes_before": [
+        {
+          "type": "change_shift",
+          "shift_id": "2026-12-12_sodermalm_closing",
+          "end": "20:00",
+          "paid_hours": 7.5,
+          "comment": "Extended opening hours during the Christmas market"
+        },
+        {
+          "type": "add_shift",
+          "shift": {
+            "shift_id": "2026-12-13_sodermalm_extra_0600",
+            "date": "2026-12-13",
+            "weekday": "Sun",
+            "cafe_id": "sodermalm",
+            "shift_type": "extra",
+            "start": "06:00",
+            "end": "10:00",
+            "paid_hours": 4.0,
+            "employee_id": null,
+            "status": "vacant"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E08",
+          "shift_id": "2026-12-13_sodermalm_extra_0600",
+          "time": "2026-12-12T20:30:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E08",
+          "booked": false,
+          "broken_rules": [
+            "R1"
+          ],
+          "message": "Thanks, Tilde. You finish at 20:00 tonight and would not get 11 hours of rest."
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "name": "Nils, who was never asked, says yes",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E13",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T09:10:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E13",
+          "booked": false,
+          "broken_rules": [
+            "R5"
+          ],
+          "message": "Thanks, Nils. Opening at Söder requires having opened there before."
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "name": "Only the store manager can approve an exception to the rest rule",
+      "changes_before": [
+        {
+          "type": "set_vacant",
+          "shift_id": "2026-12-13_sodermalm_opening"
+        },
+        {
+          "type": "add_shift",
+          "shift": {
+            "shift_id": "2026-12-12_sodermalm_extra_evening",
+            "date": "2026-12-12",
+            "weekday": "Sat",
+            "cafe_id": "sodermalm",
+            "shift_type": "extra",
+            "start": "17:00",
+            "end": "22:30",
+            "paid_hours": 5.5,
+            "employee_id": "E14",
+            "status": "planned"
+          }
+        }
+      ],
+      "events": [
+        {
+          "type": "reply_yes",
+          "employee_id": "E14",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "time": "2026-12-12T18:00:00"
+        },
+        {
+          "type": "manager_approves_exception",
+          "manager_id": "E01",
+          "employee_id": "E14",
+          "shift_id": "2026-12-13_sodermalm_opening",
+          "rule": "R1",
+          "compensating_rest_by": "2026-12-20",
+          "time": "2026-12-12T18:20:00"
+        }
+      ],
+      "expected": [
+        {
+          "employee_id": "E14",
+          "booked": false,
+          "broken_rules": [
+            "R1"
+          ],
+          "message": "Thanks, Hanna. Your rest would be too short, so the store manager needs to approve first."
+        },
+        {
+          "employee_id": "E14",
+          "booked": true,
+          "broken_rules": [],
+          "exception": {
+            "rule": "R1",
+            "approved_by": "E01",
+            "compensating_rest_by": "2026-12-20"
+          },
+          "message": "The store manager has approved. The shift is yours."
+        }
+      ]
+    }
+  ]
+}

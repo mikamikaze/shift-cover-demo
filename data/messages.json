@@ -1,0 +1,85 @@
+{
+  "_info": "Invented chat messages to the store managers. M05 is the sick note in the demo. The rest are noise and edge cases.",
+  "messages": [
+    {
+      "id": "M01",
+      "time": "2026-12-09T21:10",
+      "from_id": "E10",
+      "to_id": "E02",
+      "channel": "chat",
+      "text": "Can't work Friday evening after all, grandma turns 80. Can we sort it out??"
+    },
+    {
+      "id": "M02",
+      "time": "2026-12-10T16:02",
+      "from_id": "E14",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Hi! Could I swap my Tuesday shift for Wednesday? Helping my sister move 🙈"
+    },
+    {
+      "id": "M03",
+      "time": "2026-12-11T07:45",
+      "from_id": "E09",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "The milk delivery hasn't arrived yet, could you call them?"
+    },
+    {
+      "id": "M04",
+      "time": "2026-12-11T19:30",
+      "from_id": "E14",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Forgot to say, the coffee grinder is making that weird noise again"
+    },
+    {
+      "id": "M05",
+      "time": "2026-12-12T08:12",
+      "from_id": "E06",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover"
+    },
+    {
+      "id": "M06",
+      "time": "2026-12-12T09:40",
+      "from_id": "E07",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Hey! If any extra shifts come up, count me in. Saving like crazy for Croatia ☀️"
+    },
+    {
+      "id": "M07",
+      "time": "2026-12-12T11:05",
+      "from_id": "E12",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Is it ok if I'm 10 min late tomorrow? The bus schedule changed"
+    },
+    {
+      "id": "M08",
+      "time": "2026-12-12T14:20",
+      "from_id": "E11",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Who has the key to the storage room?"
+    },
+    {
+      "id": "M09",
+      "time": "2026-12-12T20:15",
+      "from_id": "E15",
+      "to_id": "E03",
+      "channel": "chat",
+      "text": "Feeling a bit under the weather, will see how I am tomorrow morning"
+    },
+    {
+      "id": "M10",
+      "time": "2026-12-12T20:40",
+      "from_id": "E08",
+      "to_id": "E01",
+      "channel": "chat",
+      "text": "Thanks for today!! Fun shift 😊"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "_info": "Simplified test rules. Based on a summary of the Visita–HRF collective agreement (Gröna riksavtalet 2025–2027) and on invented house rules. This is not the agreement text and not legal advice.",
+  "rules": [
+    {
+      "id": "R1",
+      "kind": "hard",
+      "text": "At least 11 consecutive hours of rest between two shifts.",
+      "source": "collective agreement, simplified"
+    },
+    {
+      "id": "R2",
+      "kind": "hard",
+      "text": "At least 36 consecutive hours of rest in each seven-day period.",
+      "source": "collective agreement, simplified"
+    },
+    {
+      "id": "R3",
+      "kind": "hard",
+      "text": "No more than 10 hours of work per day.",
+      "source": "collective agreement, simplified"
+    },
+    {
+      "id": "R4",
+      "kind": "hard",
+      "text": "Nobody may have two shifts on the same day.",
+      "source": "house rule"
+    },
+    {
+      "id": "R5",
+      "kind": "hard",
+      "text": "An opening shift requires can_open_alone at that cafe.",
+      "source": "house rule"
+    },
+    {
+      "id": "R6",
+      "kind": "hard",
+      "text": "An employee under 18 may not take an opening shift.",
+      "source": "house rule"
+    },
+    {
+      "id": "R7",
+      "kind": "hard",
+      "text": "A schedule change with less than 14 days' notice requires the employee's consent.",
+      "source": "collective agreement, simplified"
+    },
+    {
+      "id": "R8",
+      "kind": "hard",
+      "text": "An hourly employee may always decline. At least 3 hours are paid per day worked.",
+      "source": "collective agreement, simplified"
+    },
+    {
+      "id": "P1",
+      "kind": "process",
+      "text": "The store manager has 30 minutes to approve or change the proposal. After that the system may send the question to the candidates.",
+      "source": "house rule"
+    },
+    {
+      "id": "P2",
+      "kind": "process",
+      "text": "No questions are sent to employees between 21:00 and 07:00.",
+      "source": "house rule"
+    },
+    {
+      "id": "P3",
+      "kind": "process",
+      "text": "A store manager on a day off is the last resort.",
+      "source": "house rule"
+    },
+    {
+      "id": "P4",
+      "kind": "process",
+      "text": "The reason for an absence is not stored, only that the shift is vacant.",
+      "source": "house rule"
+    }
+  ]
+}
