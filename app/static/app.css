@@ -2,10 +2,14 @@
 
 html[data-presentation="on"] { zoom: 1.5; }
 
+html, body { height: 100%; }
 body {
+  display: flex;
+  flex-direction: column;
   color: var(--text-primary);
   background: var(--surface-bg);
   line-height: var(--leading-normal);
+  overflow: hidden;
 }
 
 h1, h2, h3, p { margin: 0; }
@@ -14,6 +18,7 @@ button { font-family: inherit; }
 /* Header */
 .header {
   height: var(--header-height);
+  flex: none;
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -32,6 +37,8 @@ button { font-family: inherit; }
 /* Tabs: a segmented strip on the accent color. The active tab sits on the page background. */
 .tabs {
   display: inline-flex;
+  align-self: flex-start;
+  flex: none;
   gap: var(--space-1);
   padding: var(--space-1);
   margin: var(--space-6) var(--space-6) 0;
@@ -57,13 +64,14 @@ button { font-family: inherit; }
   border-color: var(--border-hairline);
 }
 
-/* Layout */
-main { padding: var(--space-6); }
+/* Layout: the cards fill the height below the tabs. Chat and log scroll inside their card. */
+main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
+.panel { flex: 1; min-height: 0; }
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 3fr 4fr 5fr;
   gap: var(--space-6);
-  align-items: start;
+  align-items: stretch;
 }
 
 /* Card */
@@ -71,6 +79,7 @@ main { padding: var(--space-6); }
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-height: 0;
   padding: var(--space-6);
   background: var(--surface-card);
   border: 1px solid var(--border-hairline);
@@ -191,6 +200,13 @@ main { padding: var(--space-6); }
   vertical-align: top;
   border: 1px solid var(--border-hairline);
 }
+.table .nowrap { white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.table .col-narrow { width: calc(var(--space-8) * 2); }
+.table .col-tag { width: calc(var(--space-8) * 2 + var(--space-2)); }
+.table .col-action { width: calc(var(--space-8) + var(--space-6)); }
+.table-compact th, .table-compact td { padding: var(--space-1) var(--space-2); }
+.table-compact th { height: calc(var(--space-6) + var(--space-4)); }
 .table th {
   height: calc(var(--space-6) * 2);
   font-weight: var(--weight-normal);
@@ -199,11 +215,11 @@ main { padding: var(--space-6); }
 }
 .table tbody tr { transition: background-color var(--duration-base) var(--ease-standard); }
 .table tbody tr:hover { background: var(--surface-hover); }
-.table .numeric { text-align: right; }
+.table .numeric { text-align: right; white-space: nowrap; }
 .table .muted { color: var(--text-tertiary); }
 
 /* Chat */
-.chat-list { display: flex; flex-direction: column; gap: var(--space-2); max-height: 60vh; overflow: auto; }
+.chat-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-2); overflow-y: auto; overflow-x: hidden; }
 .chat-item { padding: var(--space-3); border: 1px solid var(--border-hairline); }
 .chat-item-system { background: var(--surface-tag); }
 .chat-meta { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-1); font-size: var(--text-xs); color: var(--text-tertiary); }
@@ -215,8 +231,10 @@ main { padding: var(--space-6); }
 .countdown { font-size: var(--text-sm); color: var(--text-secondary); }
 
 /* System Log */
-.log-wrap { max-height: 70vh; overflow: auto; }
+.log-wrap { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+.log-table { table-layout: fixed; }
 .log-table td.time { white-space: nowrap; color: var(--text-tertiary); }
+.log-table td.event { overflow-wrap: anywhere; }
 
 /* The only chromatic color on the page: a blocked booking and its broken rules. */
 .log-table tr.blocked td.event, .log-table tr.blocked td.detail { color: hsl(var(--destructive-text)); }

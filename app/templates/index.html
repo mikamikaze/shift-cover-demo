@@ -70,20 +70,22 @@
           <button type="button" class="button" data-action="approve">{{ copy.ACTION_LABELS.approve }}</button>
           <button type="button" class="button button-outline" data-action="change">{{ copy.ACTION_LABELS.change_order }}</button>
         </div>
-        <table class="table" data-candidates hidden>
+        <div class="table-wrap">
+        <table class="table table-compact" data-candidates hidden>
           <thead>
             <tr>
-              <th>{{ copy.TABLE_HEADERS.rank }}</th>
+              <th class="col-narrow">{{ copy.TABLE_HEADERS.rank }}</th>
               <th>{{ copy.TABLE_HEADERS.name }}</th>
-              <th>{{ copy.TABLE_HEADERS.score }}</th>
-              <th>{{ copy.TABLE_HEADERS.wants_more }}</th>
-              <th>{{ copy.TABLE_HEADERS.fit }}</th>
+              <th class="col-narrow">{{ copy.TABLE_HEADERS.score }}</th>
+              <th class="col-narrow">{{ copy.TABLE_HEADERS.wants_more }}</th>
+              <th class="col-narrow">{{ copy.TABLE_HEADERS.fit }}</th>
               <th>{{ copy.TABLE_HEADERS.status }}</th>
-              <th></th>
+              <th class="col-action"></th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
+        </div>
       </article>
 
       <article class="card">
@@ -93,10 +95,10 @@
           <table class="table log-table" data-log>
             <thead>
               <tr>
-                <th>{{ copy.TABLE_HEADERS.time }}</th>
-                <th>{{ copy.TABLE_HEADERS.tag }}</th>
+                <th class="col-narrow">{{ copy.TABLE_HEADERS.time }}</th>
+                <th class="col-tag">{{ copy.TABLE_HEADERS.tag }}</th>
                 <th>{{ copy.TABLE_HEADERS.event }}</th>
-                <th>{{ copy.TABLE_HEADERS.detail }}</th>
+                <th class="col-narrow">{{ copy.TABLE_HEADERS.detail }}</th>
               </tr>
             </thead>
             <tbody></tbody>

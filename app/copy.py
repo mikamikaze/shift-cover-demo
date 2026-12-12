@@ -101,7 +101,7 @@ UI = {
     "questions_sent_at": "Questions went out at {time}.",
     "probability": "p {value}",
     "move_up": "Up",
-    "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "told it is filled",
+    "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "filled",
                      "blocked": "blocked", "": ""},
 }
 TABLE_HEADERS = {

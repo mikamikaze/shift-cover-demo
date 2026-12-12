@@ -100,7 +100,7 @@
     rows.forEach((row, index) => {
       const tr = el("tr");
       tr.appendChild(el("td", "numeric", String(index + 1)));
-      tr.appendChild(el("td", null, row.name));
+      tr.appendChild(el("td", "nowrap", row.name));
       tr.appendChild(el("td", "numeric", row.score.toFixed(2)));
       tr.appendChild(el("td", "numeric", row.wants_more_hours.toFixed(2)));
       tr.appendChild(el("td", "numeric", row.fit.toFixed(2)));
