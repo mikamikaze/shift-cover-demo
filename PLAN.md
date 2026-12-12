@@ -435,7 +435,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 - [x] AC-7.5 File and runtime entities can be told apart in a black-and-white printout.
 - [x] AC-7.6 Every automated design system check still passes, and the diagram uses no color.
 - [x] AC-7.7 The tab works with `DEMO_OFFLINE=1` and the network switched off.
-- [ ] AC-7.8 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
+- [x] AC-7.8 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
 
 **Commit:** `step7: data model tab driven by model.json`
 
