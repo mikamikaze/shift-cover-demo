@@ -5,7 +5,7 @@ import pytest
 
 from app import config, data, rank, rules
 
-os.environ["DEMO_OFFLINE"] = "1"
+os.environ.setdefault("DEMO_OFFLINE", "1")  # offline by default; DEMO_OFFLINE=0 fills the cache once
 
 SHIFT = "2026-12-13_sodermalm_opening"
 

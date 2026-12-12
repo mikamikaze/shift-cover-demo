@@ -5,7 +5,7 @@ import pytest
 
 from app import data, interpret
 
-os.environ["DEMO_OFFLINE"] = "1"
+os.environ.setdefault("DEMO_OFFLINE", "1")  # offline by default; DEMO_OFFLINE=0 fills the cache once
 
 MESSAGES = {m["id"]: m for m in data.load_messages()}
 

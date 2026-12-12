@@ -1,0 +1,54 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "question_sent": "Hi Amir. Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder is vacant. Can you take it? Reply yes or no.",
+      "reply": "Sorry, can't this time",
+      "person": "Amir"
+    },
+    "questions": {
+      "accepts": {
+        "type": "noul",
+        "instructions": "The person says yes to the shift they were asked about.",
+        "criteria": {
+          "true": "They clearly say yes, or that they can or will take the shift.",
+          "false": "Anything else."
+        }
+      },
+      "declines": {
+        "type": "noul",
+        "instructions": "The person says no to the shift they were asked about.",
+        "criteria": {
+          "true": "They clearly decline, or say they cannot take the shift.",
+          "false": "Anything else."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "accepts": {
+        "type": "noul",
+        "noul": 0.01
+      },
+      "declines": {
+        "type": "noul",
+        "noul": 0.97
+      }
+    },
+    "usage": {
+      "input_tokens": 441,
+      "output_tokens": 38,
+      "cost": 1.8522e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 1.8522e-05,
+        "upstream_inference_prompt_cost": 1.8522e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797085995-0f6YSMTpDzsje5z0qvzp",
+    "provider": "TypeSafe"
+  }
+}

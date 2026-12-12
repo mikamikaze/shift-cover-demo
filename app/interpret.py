@@ -45,8 +45,8 @@ def upcoming_shifts(schedule, employee_id, moment):
     return sorted(mine, key=lambda s: (s["date"], s["start"]))
 
 
-def build_request(message, schedule):
-    """The state and the four questions for one message."""
+def build_request(message, schedule, vacant_shift_id=None):
+    """The state and the four questions for one message. With a vacant shift, a fifth: does the sender offer to take it?"""
     moment = _when(message["time"])
     sender = _employees[message["from_id"]]
     shifts = upcoming_shifts(schedule, message["from_id"], moment)
@@ -57,6 +57,8 @@ def build_request(message, schedule):
         "sender_upcoming_shifts": [f"{_plain_shift(s)} (id {s['shift_id']})" for s in shifts]
         or ["none in the next seven days"],
     }
+    if vacant_shift_id:
+        state["vacant_shift_being_covered"] = _plain_shift(schedule["shifts"][vacant_shift_id])
     shift_options = {s["shift_id"]: _plain_shift(s) for s in shifts}
     shift_options["no_shift"] = "The message is not about one specific planned shift of the sender."
     questions = {
@@ -82,6 +84,13 @@ def build_request(message, schedule):
             "criteria": shift_options,
         },
     }
+    if vacant_shift_id:
+        questions["offers_to_take"] = {
+            "type": "noul",
+            "instructions": "The sender offers to take the vacant shift that is being covered.",
+            "criteria": {"true": "The sender says they can take, cover or do the vacant shift.",
+                         "false": "The sender does not offer to take it, or talks about something else."},
+        }
     return state, questions
 
 
@@ -93,9 +102,9 @@ def _level(answer, levels):
     return levels[min(len(levels) - 1, max(0, round(answer["score"])))]
 
 
-def interpret(message, schedule):
+def interpret(message, schedule, vacant_shift_id=None):
     """What the message is, which shift it concerns, and how sure Jev is."""
-    state, questions = build_request(message, schedule)
+    state, questions = build_request(message, schedule, vacant_shift_id)
     answers = jev.ask_jev(state, questions)
     kind = answers["type"]
     shift = answers["which_shift"]
@@ -108,5 +117,6 @@ def interpret(message, schedule):
         "urgency": _level(answers["urgency"], URGENCY),
         "shift_id": shift_id,
         "shift_probability": shift.get("probabilities", {}).get(shift["choice"], shift.get("confidence", 0.0)),
+        "offers_to_take": answers["offers_to_take"]["noul"] if "offers_to_take" in answers else None,
         "answers": answers,
     }

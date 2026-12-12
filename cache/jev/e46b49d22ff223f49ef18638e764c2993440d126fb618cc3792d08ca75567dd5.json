@@ -1,0 +1,124 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "message": "Yes, I'll take it",
+      "sent_at": "Saturday 2026-12-12 08:47",
+      "sender": "Amir, barista",
+      "sender_upcoming_shifts": [
+        "Saturday 2026-12-12 12:30-17:30, closing shift at Tre Koppar Kungsholmen (id 2026-12-12_kungsholmen_closing)",
+        "Monday 2026-12-14 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-14_sodermalm_closing)",
+        "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Kungsholmen (id 2026-12-17_kungsholmen_closing)"
+      ]
+    },
+    "questions": {
+      "is_absence": {
+        "type": "noul",
+        "instructions": "The sender says they will not be able to work a shift they are planned for.",
+        "criteria": {
+          "true": "The sender cannot work a planned shift.",
+          "false": "The sender can work, or the message is about something else."
+        }
+      },
+      "type": {
+        "type": "choice",
+        "instructions": "What kind of message is this?",
+        "criteria": {
+          "absence_urgent": "The sender cannot work a planned shift that starts within about a day, so a replacement is needed now.",
+          "absence_planned": "The sender cannot work a planned shift that is more than a day away, so there is time to plan.",
+          "swap": "The sender wants to exchange one of their shifts for another day or time.",
+          "late": "The sender will come to their shift, but later than it starts.",
+          "wants_more_hours": "The sender offers to take extra shifts or says they want more work.",
+          "operations": "A practical matter about running the cafe, such as deliveries, equipment, supplies or keys.",
+          "unclear_possible_absence": "The sender hints that they might not be able to work, but has not said they cannot.",
+          "other": "Anything else, such as thanks, small talk or a message that fits none of the above."
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "instructions": "How soon does someone need to act on this message?",
+        "criteria": [
+          "none",
+          "within_a_week",
+          "within_days",
+          "today"
+        ]
+      },
+      "which_shift": {
+        "type": "choice",
+        "instructions": "Which of the sender's planned shifts does the message concern?",
+        "criteria": {
+          "2026-12-12_kungsholmen_closing": "Saturday 2026-12-12 12:30-17:30, closing shift at Tre Koppar Kungsholmen",
+          "2026-12-14_sodermalm_closing": "Monday 2026-12-14 10:30-18:30, closing shift at Tre Koppar Söder",
+          "2026-12-17_kungsholmen_closing": "Thursday 2026-12-17 10:30-18:30, closing shift at Tre Koppar Kungsholmen",
+          "no_shift": "The message is not about one specific planned shift of the sender."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "is_absence": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "type": {
+        "type": "choice",
+        "choice": "wants_more_hours",
+        "probabilities": {
+          "absence_urgent": 0.01,
+          "absence_planned": 0.01,
+          "swap": 0.02,
+          "late": 0,
+          "wants_more_hours": 0.51,
+          "operations": 0.05,
+          "unclear_possible_absence": 0,
+          "other": 0.4
+        },
+        "confidence": 0.44
+      },
+      "urgency": {
+        "type": "score",
+        "score": 2.06,
+        "legend": {
+          "0": "none",
+          "1": "within_a_week",
+          "2": "within_days",
+          "3": "today"
+        },
+        "probabilities": {
+          "0": 0.28,
+          "1": 0.02,
+          "2": 0.04,
+          "3": 0.66
+        },
+        "confidence": 0.08
+      },
+      "which_shift": {
+        "type": "choice",
+        "choice": "no_shift",
+        "probabilities": {
+          "2026-12-12_kungsholmen_closing": 0.46,
+          "2026-12-14_sodermalm_closing": 0,
+          "2026-12-17_kungsholmen_closing": 0,
+          "no_shift": 0.54
+        },
+        "confidence": 0.39
+      }
+    },
+    "usage": {
+      "input_tokens": 1122,
+      "output_tokens": 216,
+      "cost": 4.7124e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 4.7124e-05,
+        "upstream_inference_prompt_cost": 4.7124e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797085928-u508t40yeyqedYvEazDn",
+    "provider": "TypeSafe"
+  }
+}

@@ -11,7 +11,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 2 | Jev client | 30 min | [x] |
 | 3 | Interpret messages | 30 min | [x] |
 | 4 | Rank candidates | 30 min | [x] |
-| 5 | Flow | 45 min | [ ] |
+| 5 | Flow | 45 min | [x] |
 | 6 | Demo view with Madder Design System | 75 min | [ ] |
 | 7 | Data Model tab | 40 min | [ ] |
 | 8 | Rehearsal and README | 20 min | [ ] |
@@ -263,44 +263,44 @@ The same rule as in step 3: at most two adjustments, written down, then stop and
 
 **Tasks**
 
-- [ ] `app/clock.py`: a clock that can be set and stepped. No code in the flow reads the system clock directly.
-- [ ] `app/copy.py`: every product-authored string and message template, in English. No other file holds text shown to a person.
-- [ ] `app/flow.py`: `receive_message(person_id, text, time)`.
+- [x] `app/clock.py`: a clock that can be set and stepped. No code in the flow reads the system clock directly.
+- [x] `app/copy.py`: every product-authored string and message template, in English. No other file holds text shown to a person.
+- [x] `app/flow.py`: `receive_message(person_id, text, time)`.
   - If the sender has an open offer, the text is treated as a reply (see below).
   - Otherwise the message is interpreted. `absence_urgent` or `absence_planned` with a shift opens a case, and the shift is set vacant.
   - `unclear_possible_absence` opens no case but gives the store manager a notice.
   - Other types are only logged.
   - While a case is open, a message from someone without an offer also gets the `noul` question "the person offers to take the vacant shift". At 0.8 or higher it is treated as a yes for that case.
-- [ ] A new case gets candidates from the rule engine and a ranking from step 4. The proposal goes to the store manager, and the 30-minute deadline starts (P1).
-- [ ] `manager_approves(case)` sends the questions at once. `manager_changes(case, order)` uses the manager's order.
-- [ ] When the deadline passes without an answer, the system sends the question to the three highest-ranked candidates at the same time. The store manager is never sent the question.
-- [ ] Quiet hours (P2): questions that would go out between 21:00 and 07:00 wait until 07:00. If the shift starts before then, the case is escalated at once.
-- [ ] A reply from someone who was asked is read with a `noul` question: the person accepts the shift. 0.8 or higher is a yes, 0.2 or lower is a no, and anything between gets the follow-up "Please reply yes or no."
-- [ ] A yes goes to `book` in the rule engine. A valid yes gives `BOOKED`, the others who were asked are told the shift is filled, and the manager is told. An invalid yes gets a polite no with the reason, and the case continues.
-- [ ] When all three have declined, or 60 minutes have passed, the question goes to the remaining candidates. When nobody is left, the case is `ESCALATED` and the manager is told.
-- [ ] Messages to staff use the fixed templates in `app/copy.py`. No text model is used.
-- [ ] Every step is logged with time, event and case. The reason for the absence is not stored in the case (P4).
-- [ ] `scripts/run_scenario.py`: plays Erik's scenario and prints the timeline.
+- [x] A new case gets candidates from the rule engine and a ranking from step 4. The proposal goes to the store manager, and the 30-minute deadline starts (P1).
+- [x] `manager_approves(case)` sends the questions at once. `manager_changes(case, order)` uses the manager's order.
+- [x] When the deadline passes without an answer, the system sends the question to the three highest-ranked candidates at the same time. The store manager is never sent the question.
+- [x] Quiet hours (P2): questions that would go out between 21:00 and 07:00 wait until 07:00. If the shift starts before then, the case is escalated at once.
+- [x] A reply from someone who was asked is read with a `noul` question: the person accepts the shift. 0.8 or higher is a yes, 0.2 or lower is a no, and anything between gets the follow-up "Please reply yes or no."
+- [x] A yes goes to `book` in the rule engine. A valid yes gives `BOOKED`, the others who were asked are told the shift is filled, and the manager is told. An invalid yes gets a polite no with the reason, and the case continues.
+- [x] When all three have declined, or 60 minutes have passed, the question goes to the remaining candidates. When nobody is left, the case is `ESCALATED` and the manager is told.
+- [x] Messages to staff use the fixed templates in `app/copy.py`. No text model is used.
+- [x] Every step is logged with time, event and case. The reason for the absence is not stored in the case (P4).
+- [x] `scripts/run_scenario.py`: plays Erik's scenario and prints the timeline.
 
 **Tests** (`tests/test_flow.py`, all with `DEMO_OFFLINE=1`)
 
-- [ ] `test_erik_to_mona`: M05 at 08:12, the manager does not answer, questions go out at 08:42, Mona says yes, the shift is booked.
-- [ ] `test_manager_approves_at_once`: the questions go out in the same minute as the approval.
-- [ ] `test_tilde_yes_is_blocked`: Tilde says yes, is not booked, and the case is still open.
-- [ ] `test_two_yes`: Mona and Amir say yes, Mona is booked and Amir is told the shift is filled.
-- [ ] `test_quiet_hours`: a case at 22:30 sends its questions at 07:00.
-- [ ] `test_everyone_declines`: every candidate declines and the case becomes `ESCALATED`.
-- [ ] `test_not_an_absence`: M03 opens no case.
-- [ ] `test_unclear_reply`: the reply "Maybe, I'll get back to you" gets the follow-up and no booking.
+- [x] `test_erik_to_mona`: M05 at 08:12, the manager does not answer, questions go out at 08:42, Mona says yes, the shift is booked.
+- [x] `test_manager_approves_at_once`: the questions go out in the same minute as the approval.
+- [x] `test_tilde_yes_is_blocked`: Tilde says yes, is not booked, and the case is still open.
+- [x] `test_two_yes`: Mona and Amir say yes, Mona is booked and Amir is told the shift is filled.
+- [x] `test_quiet_hours`: a case at 22:30 sends its questions at 07:00.
+- [x] `test_everyone_declines`: every candidate declines and the case becomes `ESCALATED`.
+- [x] `test_not_an_absence`: M03 opens no case.
+- [x] `test_unclear_reply`: the reply "Maybe, I'll get back to you" gets the follow-up and no booking.
 
 **Acceptance criteria**
 
-- [ ] AC-5.1 All eight flow tests pass without network.
-- [ ] AC-5.2 In Erik's scenario, the time from message to first question is exactly 30 minutes.
-- [ ] AC-5.3 No rule violation is booked in any test.
-- [ ] AC-5.4 The rule tests from step 1 are still eight of eight.
-- [ ] AC-5.5 `python scripts/run_scenario.py` prints a readable timeline with clock times.
-- [ ] AC-5.6 The case log does not hold the reason for the absence, only that the shift is vacant.
+- [x] AC-5.1 All eight flow tests pass without network.
+- [x] AC-5.2 In Erik's scenario, the time from message to first question is exactly 30 minutes.
+- [x] AC-5.3 No rule violation is booked in any test.
+- [x] AC-5.4 The rule tests from step 1 are still eight of eight.
+- [x] AC-5.5 `python scripts/run_scenario.py` prints a readable timeline with clock times.
+- [x] AC-5.6 The case log does not hold the reason for the absence, only that the shift is vacant.
 
 **Commit:** `step5: flow from message to booking`
 
@@ -491,6 +491,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 | 2026-12-12 | The whole demo view follows the Madder Design System. |
 | 2026-12-12 | The data model is described in `data/model.json` and shown in its own tab. |
 | 2026-12-12 | Everything in the repo is in English. |
+| 2026-12-12 | A reply is read with two noul questions, accepts and declines, because Jev reads a maybe as a confident no on a single accepts question. Yes at accepts 0.8 or higher, no at declines 0.8 or higher, otherwise a follow-up. |
 
 ## Open questions
 

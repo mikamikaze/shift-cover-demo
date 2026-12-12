@@ -1,0 +1,124 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "message": "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover",
+      "sent_at": "Saturday 2026-12-12 22:30",
+      "sender": "Erik, barista",
+      "sender_upcoming_shifts": [
+        "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder (id 2026-12-13_sodermalm_opening)",
+        "Wednesday 2026-12-16 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-16_sodermalm_closing)",
+        "Friday 2026-12-18 10:30-18:30, closing shift at Tre Koppar Söder (id 2026-12-18_sodermalm_closing)"
+      ]
+    },
+    "questions": {
+      "is_absence": {
+        "type": "noul",
+        "instructions": "The sender says they will not be able to work a shift they are planned for.",
+        "criteria": {
+          "true": "The sender cannot work a planned shift.",
+          "false": "The sender can work, or the message is about something else."
+        }
+      },
+      "type": {
+        "type": "choice",
+        "instructions": "What kind of message is this?",
+        "criteria": {
+          "absence_urgent": "The sender cannot work a planned shift that starts within about a day, so a replacement is needed now.",
+          "absence_planned": "The sender cannot work a planned shift that is more than a day away, so there is time to plan.",
+          "swap": "The sender wants to exchange one of their shifts for another day or time.",
+          "late": "The sender will come to their shift, but later than it starts.",
+          "wants_more_hours": "The sender offers to take extra shifts or says they want more work.",
+          "operations": "A practical matter about running the cafe, such as deliveries, equipment, supplies or keys.",
+          "unclear_possible_absence": "The sender hints that they might not be able to work, but has not said they cannot.",
+          "other": "Anything else, such as thanks, small talk or a message that fits none of the above."
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "instructions": "How soon does someone need to act on this message?",
+        "criteria": [
+          "none",
+          "within_a_week",
+          "within_days",
+          "today"
+        ]
+      },
+      "which_shift": {
+        "type": "choice",
+        "instructions": "Which of the sender's planned shifts does the message concern?",
+        "criteria": {
+          "2026-12-13_sodermalm_opening": "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder",
+          "2026-12-16_sodermalm_closing": "Wednesday 2026-12-16 10:30-18:30, closing shift at Tre Koppar Söder",
+          "2026-12-18_sodermalm_closing": "Friday 2026-12-18 10:30-18:30, closing shift at Tre Koppar Söder",
+          "no_shift": "The message is not about one specific planned shift of the sender."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "is_absence": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "type": {
+        "type": "choice",
+        "choice": "absence_urgent",
+        "probabilities": {
+          "absence_urgent": 1,
+          "absence_planned": 0,
+          "swap": 0,
+          "late": 0,
+          "wants_more_hours": 0,
+          "operations": 0,
+          "unclear_possible_absence": 0,
+          "other": 0
+        },
+        "confidence": 1
+      },
+      "urgency": {
+        "type": "score",
+        "score": 2.98,
+        "legend": {
+          "0": "none",
+          "1": "within_a_week",
+          "2": "within_days",
+          "3": "today"
+        },
+        "probabilities": {
+          "0": 0,
+          "1": 0,
+          "2": 0.02,
+          "3": 0.98
+        },
+        "confidence": 0.98
+      },
+      "which_shift": {
+        "type": "choice",
+        "choice": "2026-12-13_sodermalm_opening",
+        "probabilities": {
+          "2026-12-13_sodermalm_opening": 1,
+          "2026-12-16_sodermalm_closing": 0,
+          "2026-12-18_sodermalm_closing": 0,
+          "no_shift": 0
+        },
+        "confidence": 1
+      }
+    },
+    "usage": {
+      "input_tokens": 1133,
+      "output_tokens": 229,
+      "cost": 4.7586e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 4.7586e-05,
+        "upstream_inference_prompt_cost": 4.7586e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797085929-voNvpZ58WMTKGTkYGQhB",
+    "provider": "TypeSafe"
+  }
+}
