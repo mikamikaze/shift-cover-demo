@@ -9,7 +9,7 @@ All data is invented.
 - A chat message is read by Jev, a decision model from Typesafe reached through OpenRouter. Jev answers fixed questions with probabilities: is this an absence, what kind, how urgent, which shift.
 - A rule engine in `app/rules.py` checks six scheduling rules in code. Jev never decides whether a rule is met, and no shift is booked without the rule engine checking it at that moment.
 - Candidates are ranked from each person's wish note, read by Jev, and from their fit for the shift. The store manager gets a proposal and 30 minutes to act. After that the three best candidates are asked at the same time. The first valid yes wins.
-- One page on the Madder Design System with three tabs: Live Demo, System Log and Data Model.
+- One page on the Madder Design System with five tabs: Live Demo, System Log, Flow Comparison, Rules and Data Model. A Start Demo button plays the whole story on its own.
 
 ## How to run it
 

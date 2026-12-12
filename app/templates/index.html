@@ -40,6 +40,8 @@
   <nav class="tabs" role="tablist">
     <button type="button" class="tab" role="tab" aria-selected="true" data-tab="live">{{ copy.TAB_LABELS.live }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log">{{ copy.TAB_LABELS.log }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="flows">{{ copy.TAB_LABELS.flows }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="rules">{{ copy.TAB_LABELS.rules }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="model">{{ copy.TAB_LABELS.model }}</button>
   </nav>
 
@@ -48,6 +50,10 @@
       <article class="card">
         <h2 class="card-title">{{ copy.CARD_TITLES.chat }}</h2>
         <p class="card-description">{{ copy.PAGE.chat_description }}</p>
+        <div class="row">
+          <button type="button" class="button" data-action="story">{{ copy.ACTION_LABELS.start_demo }}</button>
+          <span class="card-description" data-story-status></span>
+        </div>
         <div class="field">
           <label class="label" for="writing-as">{{ copy.WRITING_AS }}</label>
           <select class="select" id="writing-as" data-person></select>
@@ -116,6 +122,56 @@
           </table>
           <p class="empty" data-log-empty>{{ copy.UI.log_empty }}</p>
         </div>
+      </article>
+    </section>
+
+    <section class="panel model-panel" data-panel="flows" hidden>
+      {% for key in ["before", "after"] %}
+      {% set story = copy.FLOW_STORIES[key] %}
+      <article class="card">
+        <h2 class="card-title">{{ story.title }}</h2>
+        <p class="card-description">{{ story.text }}</p>
+        <ol class="flow-steps">
+          {% for step in story.steps %}
+          <li class="flow-step{% if step.stopped %} flow-step-stopped{% endif %}">
+            <span class="flow-when">{{ step.when }}</span>
+            <span class="flow-text">{{ step.text }}</span>
+            {% if step.stopped %}<span class="badge badge-outline">{{ copy.FLOW_MARKS.stopped }}</span>{% endif %}
+            {% if step.booked %}<span class="badge badge-default">{{ copy.FLOW_MARKS.booked }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="panel model-panel" data-panel="rules" hidden>
+      <article class="card">
+        <h2 class="card-title">{{ copy.TAB_LABELS.rules }}</h2>
+        <p class="card-description">{{ copy.RULES_DESCRIPTION }}</p>
+        <p class="card-description">{{ copy.RULE_SOURCE_NOTE }}</p>
+        <table class="table table-compact">
+          <thead>
+            <tr>
+              <th class="col-narrow">{{ copy.TABLE_HEADERS.id }}</th>
+              <th class="col-source">{{ copy.TABLE_HEADERS.kind }}</th>
+              <th>{{ copy.TABLE_HEADERS.rule }}</th>
+              <th>{{ copy.TABLE_HEADERS.source }}</th>
+              <th>{{ copy.TABLE_HEADERS.in_prototype }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for rule in rules %}
+            <tr>
+              <td>{{ rule.id }}</td>
+              <td><span class="badge {% if rule.kind == 'hard' %}badge-tag{% else %}badge-outline{% endif %}">{{ copy.RULE_KINDS.get(rule.kind, rule.kind) }}</span></td>
+              <td>{{ rule.text }}</td>
+              <td>{{ rule.source }}</td>
+              <td>{{ copy.RULE_IN_PROTOTYPE.get(rule.id, "") }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
       </article>
     </section>
 

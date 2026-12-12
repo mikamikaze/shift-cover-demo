@@ -1,0 +1,133 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "message": "Thanks everyone for a strong week. Söder opens 08:30 on Sunday, Erik has it. Enjoy the weekend",
+      "sent_at": "Friday 2026-12-11, afternoon",
+      "sender": "Karin, store manager",
+      "sender_upcoming_shifts": [
+        "Friday 2026-12-11 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-11_sodermalm_opening)",
+        "Monday 2026-12-14 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-14_sodermalm_opening)",
+        "Tuesday 2026-12-15 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-15_sodermalm_opening)",
+        "Wednesday 2026-12-16 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-16_sodermalm_opening)",
+        "Thursday 2026-12-17 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-17_sodermalm_opening)",
+        "Friday 2026-12-18 06:30-15:00, opening shift at Tre Koppar Söder (id 2026-12-18_sodermalm_opening)"
+      ]
+    },
+    "questions": {
+      "is_absence": {
+        "type": "noul",
+        "instructions": "The sender says they will not be able to work a shift they are planned for.",
+        "criteria": {
+          "true": "The sender cannot work a planned shift.",
+          "false": "The sender can work, or the message is about something else."
+        }
+      },
+      "type": {
+        "type": "choice",
+        "instructions": "What kind of message is this?",
+        "criteria": {
+          "absence_urgent": "The sender cannot work a planned shift that starts within about a day, so a replacement is needed now.",
+          "absence_planned": "The sender cannot work a planned shift that is more than a day away, so there is time to plan.",
+          "swap": "The sender wants to exchange one of their shifts for another day or time.",
+          "late": "The sender will come to their shift, but later than it starts.",
+          "wants_more_hours": "The sender offers to take extra shifts or says they want more work.",
+          "operations": "A practical matter about running the cafe, such as deliveries, equipment, supplies or keys.",
+          "unclear_possible_absence": "The sender hints that they might not be able to work, but has not said they cannot.",
+          "other": "Anything else, such as thanks, small talk or a message that fits none of the above."
+        }
+      },
+      "urgency": {
+        "type": "score",
+        "instructions": "How soon does someone need to act on this message?",
+        "criteria": [
+          "none",
+          "within_a_week",
+          "within_days",
+          "today"
+        ]
+      },
+      "which_shift": {
+        "type": "choice",
+        "instructions": "Which of the sender's planned shifts does the message concern?",
+        "criteria": {
+          "2026-12-11_sodermalm_opening": "Friday 2026-12-11 06:30-15:00, opening shift at Tre Koppar Söder",
+          "2026-12-14_sodermalm_opening": "Monday 2026-12-14 06:30-15:00, opening shift at Tre Koppar Söder",
+          "2026-12-15_sodermalm_opening": "Tuesday 2026-12-15 06:30-15:00, opening shift at Tre Koppar Söder",
+          "2026-12-16_sodermalm_opening": "Wednesday 2026-12-16 06:30-15:00, opening shift at Tre Koppar Söder",
+          "2026-12-17_sodermalm_opening": "Thursday 2026-12-17 06:30-15:00, opening shift at Tre Koppar Söder",
+          "2026-12-18_sodermalm_opening": "Friday 2026-12-18 06:30-15:00, opening shift at Tre Koppar Söder",
+          "no_shift": "The message is not about one specific planned shift of the sender."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "is_absence": {
+        "type": "noul",
+        "noul": 0.12
+      },
+      "type": {
+        "type": "choice",
+        "choice": "other",
+        "probabilities": {
+          "absence_urgent": 0.04,
+          "absence_planned": 0.03,
+          "swap": 0.01,
+          "late": 0,
+          "wants_more_hours": 0,
+          "operations": 0.09,
+          "unclear_possible_absence": 0,
+          "other": 0.83
+        },
+        "confidence": 0.81
+      },
+      "urgency": {
+        "type": "score",
+        "score": 1.07,
+        "legend": {
+          "0": "none",
+          "1": "within_a_week",
+          "2": "within_days",
+          "3": "today"
+        },
+        "probabilities": {
+          "0": 0.43,
+          "1": 0.16,
+          "2": 0.32,
+          "3": 0.09
+        },
+        "confidence": 0
+      },
+      "which_shift": {
+        "type": "choice",
+        "choice": "no_shift",
+        "probabilities": {
+          "2026-12-11_sodermalm_opening": 0.14,
+          "2026-12-14_sodermalm_opening": 0,
+          "2026-12-15_sodermalm_opening": 0,
+          "2026-12-16_sodermalm_opening": 0,
+          "2026-12-17_sodermalm_opening": 0,
+          "2026-12-18_sodermalm_opening": 0.01,
+          "no_shift": 0.85
+        },
+        "confidence": 0.82
+      }
+    },
+    "usage": {
+      "input_tokens": 1484,
+      "output_tokens": 280,
+      "cost": 6.2328e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 6.2328e-05,
+        "upstream_inference_prompt_cost": 6.2328e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797089194-OZhHEcNNFoqFbVygeuup",
+    "provider": "TypeSafe"
+  }
+}

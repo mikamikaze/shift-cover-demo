@@ -6,10 +6,11 @@ Title Case for tabs and actions, sentence case for prose. Chat messages typed by
 BRAND = "Madder"
 PRODUCT = "Shift Cover"
 
-TAB_LABELS = {"live": "Live Demo", "log": "System Log", "model": "Data Model"}
+TAB_LABELS = {"live": "Live Demo", "log": "System Log", "flows": "Flow Comparison", "rules": "Rules", "model": "Data Model"}
 ACTION_LABELS = {
     "send": "Send", "insert_example": "Insert Example", "approve": "Approve", "change_order": "Change Order",
     "start_clock": "Start Clock", "pause": "Pause", "reset": "Reset", "theme": "Theme", "presentation": "Presentation",
+    "start_demo": "Start Demo",
 }
 CARD_TITLES = {"chat": "Staff Chat", "manager": "Store Manager", "log": "System Log"}
 METRIC_LABEL = "Minutes to first question"
@@ -122,14 +123,64 @@ TABLE_HEADERS = {
     "rank": "Rank", "name": "Name", "score": "Score", "wants_more": "Wants more", "fit": "Fit", "status": "Status",
     "time": "Time", "tag": "Source", "event": "Event", "detail": "Detail",
     "type": "Type", "key": "Key", "references": "References",
+    "id": "Id", "kind": "Kind", "rule": "Rule", "source": "Source", "in_prototype": "In the Prototype", "when": "When",
     "from": "From", "field": "Field", "to": "To", "cardinality": "Cardinality", "label": "Label",
 }
+# The Flow Comparison tab. Both stories are invented.
+FLOW_STORIES = {
+    "before": {
+        "title": "Last time, without Shift Cover",
+        "text": "What happened when Erik fell ill before. Invented, but typical.",
+        "steps": [
+            {"when": "Saturday 08:10", "text": "Erik texts Karin that he is sick and cannot open on Sunday."},
+            {"when": "08:10 to 11:40", "text": "Karin is on the floor at Söder with her phone in the back room. She does not see the text."},
+            {"when": "11:40", "text": "Karin reads the text, three and a half hours later, and starts calling."},
+            {"when": "11:40 to 14:00", "text": "Mona, Hanna and Amir, one by one. Two do not pick up. One says no."},
+            {"when": "Sunday 08:30", "text": "Nobody was found. Karin opens Söder herself after a full Saturday, and nobody checked the rest rules.", "stopped": True},
+        ],
+    },
+    "after": {
+        "title": "Now, with Shift Cover",
+        "text": "The same Saturday with the system in the chat.",
+        "steps": [
+            {"when": "Saturday 08:10", "text": "Erik writes in the staff chat. Jev reads it as an urgent absence about Sunday's opening shift."},
+            {"when": "08:10", "text": "The rules take 15 employees down to five candidates. Jev reads their wish notes and the five are ranked."},
+            {"when": "08:10", "text": "Karin gets the proposal and 30 minutes to approve it or change the order."},
+            {"when": "08:35", "text": "Karin approves. Had she not, the system would have sent the questions itself at 08:40."},
+            {"when": "08:35", "text": "The three best candidates are asked at the same time. Every yes is checked by the rules before a booking."},
+            {"when": "08:44", "text": "Mona is booked. Hanna and Amir are told the shift is filled. Karin is told. 25 minutes from message to first question.", "booked": True},
+        ],
+    },
+}
+FLOW_MARKS = {"stopped": "Stopped here", "booked": "Booked"}
+
+# The Rules tab. How the prototype meets each rule, by rule id. Rules not listed here are only shown.
+RULES_DESCRIPTION = "The rules the system follows. Hard rules are checked in code by the rule engine, never by Jev. Process rules shape the flow."
+RULE_SOURCE_NOTE = "Collective agreement rules are a simplified reading of the Visita and HRF agreement. They are not the agreement text and not legal advice. House rules are invented for the demo."
+RULE_IN_PROTOTYPE = {
+    "R1": "Checked by the rule engine at every booking.",
+    "R2": "Checked by the rule engine at every booking.",
+    "R3": "Checked by the rule engine at every booking.",
+    "R4": "Checked by the rule engine at every booking.",
+    "R5": "Checked by the rule engine at every booking.",
+    "R6": "Checked by the rule engine at every booking.",
+    "R7": "Met by asking. A yes in the chat is the consent.",
+    "R8": "Met by asking. A no in the chat is accepted, and nobody is booked without a yes.",
+    "P1": "The 30-minute deadline on the Store Manager card.",
+    "P2": "Questions due in the night wait until 07:00.",
+    "P3": "A store manager on a day off is ranked last and not asked in the first round.",
+    "P4": "The case stores the vacant shift, never the reason.",
+}
+RULE_KINDS = {"hard": "Hard rule", "process": "Process rule"}
+
 MODEL_LEGEND = {"file": "Solid border: stored in a JSON file in data/.", "memory": "Dashed border: created while the demo runs."}
 MODEL_CARD_TITLES = {"diagram": "Entities and Relationships", "details": "Selected Entity", "table": "All Relationships"}
 PAGE = {
     "chat_description": "Pick a person and write as them.",
     "manager_description": "The proposal, the deadline and your decision.",
     "log_description": "What the system does, step by step. Jev gives probabilities. Code decides.",
+    "story_description": "Start Demo plays the whole story on its own: Friday chatter, Erik's sick note on Saturday, Karin approving after 25 minutes, a blocked yes and a booking. You can still write in the chat while it runs.",
+    "flows_description": "The old flow and the new one, side by side.",
     "message_placeholder": "Write a message",
     "demo_clock": "Demo clock",
 }

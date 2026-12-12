@@ -5,6 +5,7 @@ Start with: python -m app.server
 import datetime as dt
 import json
 import os
+from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request
 
@@ -13,12 +14,49 @@ from app import copy, data, flow, jev
 
 DEMO_START = dt.datetime(2026, 12, 12, 8, 10)
 DEMO_LINES = json.loads((data.DATA_DIR / "demo_script.json").read_text(encoding="utf-8"))["lines"]
-STATE = {"clock": None, "flow": None}
+STORY = json.loads((Path(__file__).resolve().parent / "demo_story.json").read_text(encoding="utf-8"))
+STATE = {"clock": None, "flow": None, "story": None}
 
 
 def reset():
     STATE["clock"] = clock_module.Clock(DEMO_START)
     STATE["flow"] = flow.Flow(STATE["clock"])
+    STATE["story"] = {"running": False, "next": 0}
+
+
+def start_story():
+    """Reset, set the clock to the story's start and let it run. Steps play as the clock passes them."""
+    reset()
+    STATE["clock"].set(dt.datetime.fromisoformat(STORY["start"]))
+    STATE["clock"].start()
+    STATE["story"]["running"] = True
+
+
+def play_story():
+    """Play every story step whose time the clock has passed, in order. Called before each state is built."""
+    story, f, clock = STATE["story"], STATE["flow"], STATE["clock"]
+    while story["running"] and story["next"] < len(STORY["steps"]):
+        step = STORY["steps"][story["next"]]
+        if clock.now() < dt.datetime.fromisoformat(step["at"]):
+            return
+        story["next"] += 1
+        running, at = clock.running, dt.datetime.fromisoformat(step["at"])
+        clock.pause()  # the step is stamped with its own time, to the minute, then the clock goes on
+        now = clock.now()
+        if step["kind"] == "message":
+            f.receive_message(step["person"], step["text"], at)
+            clock.set(now)
+        elif step["kind"] == "approve":
+            waiting = [c for c in f.open_cases() if c["status"] == "WAITING_FOR_MANAGER"]
+            if waiting:
+                clock.set(at)
+                f.manager_approves(waiting[0])
+                clock.set(now)
+        elif step["kind"] == "jump":
+            clock.set(dt.datetime.fromisoformat(step["to"]))
+        if running:
+            clock.start()
+    story["running"] = False
 
 
 def _label(moment):
@@ -57,12 +95,15 @@ def _case_json(f, case):
 
 def state_json():
     f, clock = STATE["flow"], STATE["clock"]
+    play_story()
     f.tick()
     now = clock.now()
     cases = [_case_json(f, c) for c in f.cases]
     current = cases[-1] if cases else None
     return {
         "clock": {"now": _iso(now), "label": _label(now), "running": clock.running},
+        "story": {"running": STATE["story"]["running"], "done": STATE["story"]["next"] >= len(STORY["steps"]),
+                  "played": STATE["story"]["next"], "total": len(STORY["steps"])},
         "metric": current["metric"] if current else None,
         "chat": [{"time": _iso(m["time"]), "time_label": _label(m["time"]), "from_id": m["from"],
                   "from_name": copy.UI["system"] if m["from"] == "system" else f.name(m["from"]),
@@ -86,7 +127,7 @@ def create_app():
 
     @app.get("/")
     def index():
-        return render_template("index.html", copy=copy)
+        return render_template("index.html", copy=copy, rules=list(data.load_rules().values()))
 
     @app.get("/api/state")
     def api_state():
@@ -130,8 +171,21 @@ def create_app():
             clock.pause()
         elif action == "step":
             clock.step(int(body.get("minutes", 1)))
+        elif action == "set":
+            clock.set(dt.datetime.fromisoformat(body["time"]))
         else:
-            return jsonify({"error": "action must be start, pause or step"}), 400
+            return jsonify({"error": "action must be start, pause, step or set"}), 400
+        return jsonify(state_json())
+
+    @app.post("/api/story")
+    def api_story():
+        action = request.get_json(force=True).get("action")
+        if action == "start":
+            start_story()
+        elif action == "stop":
+            STATE["story"]["running"] = False
+        else:
+            return jsonify({"error": "action must be start or stop"}), 400
         return jsonify(state_json())
 
     @app.post("/api/reset")

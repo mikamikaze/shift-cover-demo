@@ -293,9 +293,16 @@
     });
   }
 
+  function drawStory() {
+    const button = $("[data-action=story]");
+    button.disabled = state.story.running;
+    $("[data-story-status]").textContent = state.story.running ? state.story.played + " / " + state.story.total : "";
+  }
+
   function render() {
     if (!peopleDrawn) drawPeople();
     drawHeader();
+    drawStory();
     drawChat();
     drawManager();
     drawLog();
@@ -342,6 +349,7 @@
       start: () => api("/api/clock", { action: "start" }),
       pause: () => api("/api/clock", { action: "pause" }),
       reset: () => { Object.keys(usedLines).forEach((key) => delete usedLines[key]); return api("/api/reset", {}); },
+      story: () => { Object.keys(usedLines).forEach((key) => delete usedLines[key]); return api("/api/story", { action: "start" }); },
     };
     if (actions[button.dataset.action]) actions[button.dataset.action]();
   });

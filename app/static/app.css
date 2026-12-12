@@ -267,4 +267,14 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .model-diagram .dim { opacity: 0.25; }
 .plain-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
 
+/* Flow Comparison: numbered steps on a hairline. The stop in the old flow is a dashed box, not a color. */
+.flow-steps { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-4); counter-reset: step; }
+.flow-step { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--border-hairline); font-size: var(--text-sm); counter-increment: step; }
+.flow-step::before { content: counter(step); font-size: var(--text-xs); color: var(--text-tertiary); }
+.flow-step + .flow-step::after { content: ""; position: absolute; top: 50%; left: calc(var(--space-4) * -1); width: var(--space-4); border-top: 1px solid var(--border-hairline); }
+.flow-step-stopped { border: 1px dashed var(--text-primary); }
+.flow-when { font-size: var(--text-xs); color: var(--text-secondary); }
+.flow-text { flex: 1; }
+.flow-step .badge { align-self: flex-start; }
+
 [hidden] { display: none !important; }

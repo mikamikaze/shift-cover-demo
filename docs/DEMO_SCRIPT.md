@@ -6,7 +6,9 @@ Six moments, about three minutes. Start the server offline, so the demo needs no
 DEMO_OFFLINE=1 python -m app.server
 ```
 
-Open http://127.0.0.1:5000 and switch on Presentation for the projector. The Insert Example button types the selected person's next line, so the text matches the saved Jev answers exactly. If you type something else offline, the system logs a red row saying Jev could not be asked.
+Open http://127.0.0.1:5000 and switch on Presentation for the projector.
+
+The short way: press Start Demo on the Live Demo tab. The story plays on its own in about a minute, from Friday chatter to Mona's booking, with Karin approving after 25 minutes. The six moments below are the same story by hand, which lets you stop and talk at each step. The Insert Example button types the selected person's next line, so the text matches the saved Jev answers exactly. If you type something else offline, the system logs a red row saying Jev could not be asked.
 
 ## 1. The sick note
 

@@ -15,6 +15,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 6 | Demo view with Madder Design System | 75 min | [x] |
 | 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [x] |
+| 9 | Scripted demo, flow comparison and rules tab | 60 min | [ ] |
 
 ## How to work with this plan
 
@@ -478,6 +479,46 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 
 ---
 
+## Step 9 – Scripted demo, flow comparison and rules tab (60 min)
+
+Added after v0.1 at Mikael's request.
+
+**Goal:** One button plays the whole story on its own, a tab shows the old flow next to the new one, and a tab lists the rules with their sources.
+
+**Tasks**
+
+- [x] `app/demo_story.json`: the scripted steps with demo times. Friday afternoon chatter from colleagues, a jump to Saturday 08:10, Erik's sick note (the same text as in `data/demo_script.json`), colleagues wishing Erik well, Karin approving after 25 minutes, Tilde blocked, Amir declining, Mona booked.
+- [x] `POST /api/story` with `start` and `stop`. The server plays each step when the demo clock passes its time. Reset stops the story. `POST /api/clock` also accepts `set` with a time.
+- [x] A Start Demo button on the Live Demo tab. The clock starts on its own. The staff chat still works while the story runs.
+- [x] Every Jev answer the story needs is in `cache/jev/`, so the button works offline.
+- [x] A Flow Comparison tab: the old flow, with the step where it stopped, above the new flow. Text in `app/copy.py`, both stories invented.
+- [x] A Rules tab: every rule from `data/rules.json` with id, kind, text, source and how the prototype meets it.
+- [x] `tests/test_story.py`.
+
+**Tests**
+
+- [x] `test_story_starts_on_friday_and_opens_no_case_before_erik`: four Friday messages, all read by Jev, no case.
+- [x] `test_story_plays_to_a_booking_with_karin_approving_at_25_minutes`: BOOKED, metric 25, Karin's approval logged at 08:35, exactly one blocked row (R5, R6), the colleagues' wishes in the chat.
+- [x] `test_story_erik_line_matches_the_demo_script`.
+- [x] `test_reset_stops_the_story`.
+- [x] `test_rules_tab_lists_every_rule_with_its_source`.
+- [x] `test_flow_comparison_tab_is_on_the_page`.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` still passes.
+
+**Acceptance criteria**
+
+- [x] AC-9.1 Start Demo plays from Friday chatter to Mona's booking without anyone typing, offline.
+- [x] AC-9.2 The Friday messages and the get-well wishes are read by Jev and open no case; Erik's message opens one.
+- [x] AC-9.3 Karin approves at 08:35 and the metric shows 25.
+- [x] AC-9.4 The Flow Comparison tab shows where the old flow stopped and how the new flow ends.
+- [x] AC-9.5 The Rules tab lists all 12 rules with their sources.
+- [x] AC-9.6 Every automated design system check still passes.
+- [ ] AC-9.7 Mikael has looked at the three additions and confirmed that they follow the Madder Design System.
+
+**Commit:** `step9: scripted demo, flow comparison and rules tab`
+
+---
+
 ## Decision log
 
 | Date | Decision |
@@ -492,6 +533,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 | 2026-12-12 | The data model is described in `data/model.json` and shown in its own tab. |
 | 2026-12-12 | Everything in the repo is in English. |
 | 2026-12-12 | The Jev state for a message holds the weekday, date and part of day, not the minute, so the demo finds its saved answer whenever a line is typed. |
+| 2026-12-12 | The scripted demo lives in `app/demo_story.json`, not in `data/`, because the data files are checksummed and generated. |
 | 2026-12-12 | A reply is read with two noul questions, accepts and declines, because Jev reads a maybe as a confident no on a single accepts question. Yes at accepts 0.8 or higher, no at declines 0.8 or higher, otherwise a follow-up. |
 
 ## Open questions
