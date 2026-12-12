@@ -87,7 +87,7 @@ If a checksum differs, compare your `scripts/generate_data.py` with the appendix
 - [x] AC-0.3 All eleven files in `data/` match the expected checksums.
 - [x] AC-0.4 The data holds 84 shifts, 15 employees, 10 messages, 12 rules, 8 rule tests, 12 model entities and 21 model relationships.
 - [x] AC-0.5 `grep -c "AC-" PLAN.md` prints `56`, which shows the plan was written in full.
-- [ ] AC-0.6 The public GitHub repo exists and `origin` points to it, or Mikael has said to do it later.
+- [x] AC-0.6 The public GitHub repo exists and `origin` points to it, or Mikael has said to do it later.
 
 **Commit:** `step0: bootstrap, test data and repo`
 
