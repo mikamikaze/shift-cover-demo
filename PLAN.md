@@ -7,7 +7,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | Step | Name | Time | Done |
 | --- | --- | --- | --- |
 | 0 | Bootstrap and repo | 20 min | [x] |
-| 1 | Rule engine | 45 min | [ ] |
+| 1 | Rule engine | 45 min | [x] |
 | 2 | Jev client | 30 min | [ ] |
 | 3 | Interpret messages | 30 min | [ ] |
 | 4 | Rank candidates | 30 min | [ ] |
@@ -99,14 +99,14 @@ If a checksum differs, compare your `scripts/generate_data.py` with the appendix
 
 **Tasks**
 
-- [ ] `app/data.py`: load cafes, employees, experience, schedule and rules. Never load `answer_key.json` here.
-- [ ] `app/rules.py`: `check(schedule, employee_id, shift_id)` returns the list of broken rule ids.
-- [ ] Implement R1 to R6. Follow the definitions below exactly. The expected outcomes in the tests depend on them.
-- [ ] `candidates(schedule, shift_id)` returns everyone who passes the rules for a vacant shift.
-- [ ] `book(schedule, employee_id, shift_id)` checks the rules again and books only if the shift is still vacant. The first valid yes wins.
-- [ ] `approve_exception(...)`: only a store manager can approve an exception to R1, and the date for compensating rest is logged.
-- [ ] `tests/test_rule_tests.py`: replay all eight cases in `data/rule_tests.json` (changes, events in time order, expected outcome per event). Compare `booked`, `broken_rules` and `reason`. The `message` field is illustrative and is not compared.
-- [ ] `tests/test_rules_unit.py`: at least one test of your own for R2 and one for R3.
+- [x] `app/data.py`: load cafes, employees, experience, schedule and rules. Never load `answer_key.json` here.
+- [x] `app/rules.py`: `check(schedule, employee_id, shift_id)` returns the list of broken rule ids.
+- [x] Implement R1 to R6. Follow the definitions below exactly. The expected outcomes in the tests depend on them.
+- [x] `candidates(schedule, shift_id)` returns everyone who passes the rules for a vacant shift.
+- [x] `book(schedule, employee_id, shift_id)` checks the rules again and books only if the shift is still vacant. The first valid yes wins.
+- [x] `approve_exception(...)`: only a store manager can approve an exception to R1, and the date for compensating rest is logged.
+- [x] `tests/test_rule_tests.py`: replay all eight cases in `data/rule_tests.json` (changes, events in time order, expected outcome per event). Compare `booked`, `broken_rules` and `reason`. The `message` field is illustrative and is not compared.
+- [x] `tests/test_rules_unit.py`: at least one test of your own for R2 and one for R3.
 
 **Definitions in this prototype**
 
@@ -119,16 +119,16 @@ If a checksum differs, compare your `scripts/generate_data.py` with the appendix
 
 **Tests**
 
-- [ ] `python -m pytest -q tests/test_rule_tests.py` passes all 8 cases.
-- [ ] `python -m pytest -q tests/test_rules_unit.py` passes.
+- [x] `python -m pytest -q tests/test_rule_tests.py` passes all 8 cases.
+- [x] `python -m pytest -q tests/test_rules_unit.py` passes.
 
 **Acceptance criteria**
 
-- [ ] AC-1.1 Eight of eight rule tests pass, with the right broken rules for every event.
-- [ ] AC-1.2 `candidates` for `2026-12-13_sodermalm_opening`, set vacant, returns exactly E01, E04, E07, E09 and E14.
-- [ ] AC-1.3 In T5, E07 is booked and E04 gets the reason `already_filled`.
-- [ ] AC-1.4 In T8, the shift is booked only after the store manager approves.
-- [ ] AC-1.5 The tests run without network and give the same result twice in a row.
+- [x] AC-1.1 Eight of eight rule tests pass, with the right broken rules for every event.
+- [x] AC-1.2 `candidates` for `2026-12-13_sodermalm_opening`, set vacant, returns exactly E01, E04, E07, E09 and E14.
+- [x] AC-1.3 In T5, E07 is booked and E04 gets the reason `already_filled`.
+- [x] AC-1.4 In T8, the shift is booked only after the store manager approves.
+- [x] AC-1.5 The tests run without network and give the same result twice in a row.
 
 **Commit:** `step1: rule engine with 8/8 rule tests`
 
