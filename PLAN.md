@@ -16,7 +16,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 7 | Data Model tab | 40 min | [x] |
 | 8 | Rehearsal and README | 20 min | [x] |
 | 9 | Scripted demo, flow comparison and rules tab | 60 min | [x] |
-| 10 | Demo pace, log demo, why Mona and a clear ending | 60 min | [ ] |
+| 10 | Demo pace, log demo, why Mona and a clear ending | 60 min | [x] |
 
 ## How to work with this plan
 
@@ -557,7 +557,7 @@ Added after v0.2 at Mikael's request.
 - [x] AC-10.4 After the booking the card says clearly that Mona has the shift and that no other shift needs attention. The story status says "Demo finished".
 - [x] AC-10.5 `docs/DEMO_SCRIPT.md` and `README.md` tell the two paces and why Mona got the highest fit.
 - [x] AC-10.6 Every automated design system check still passes.
-- [ ] AC-10.7 Mikael has looked at the page and confirmed that it follows the Madder Design System.
+- [x] AC-10.7 Mikael has looked at the page and confirmed that it follows the Madder Design System.
 
 **Commit:** `step10: demo pace, log demo, why Mona and a clear ending`
 
