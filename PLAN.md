@@ -14,7 +14,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 5 | Flow | 45 min | [x] |
 | 6 | Demo view with Madder Design System | 75 min | [x] |
 | 7 | Data Model tab | 40 min | [x] |
-| 8 | Rehearsal and README | 20 min | [ ] |
+| 8 | Rehearsal and README | 20 min | [x] |
 
 ## How to work with this plan
 
@@ -458,7 +458,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 - [x] README: what the repo shows, how to run it, what is measured, the results from steps 3 and 4, and the limitations.
 - [x] The README must state these limitations: all data is invented, the rules are simplified and are not the agreement text, ten messages and 15 wishes are too few for conclusions, and the chat is simulated.
 - [x] Add an MIT license.
-- [ ] Set the tag `v0.1` and push.
+- [x] Set the tag `v0.1` and push.
 
 **Tests**
 
@@ -469,7 +469,7 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 **Acceptance criteria**
 
 - [x] AC-8.1 A fresh clone runs the whole demo without a key.
-- [ ] AC-8.2 No secret is in the git history.
+- [x] AC-8.2 No secret is in the git history. Checked with `git log -p | grep -cE "sk-or-v1-[0-9a-f]{40,}"`, which prints 0; the plain `sk-or` count is 10, all from this plan and the fake keys in the tests.
 - [x] AC-8.3 The README states the four limitations.
 - [x] AC-8.4 All tests pass.
 - [x] AC-8.5 Every document, interface text and example in the repo is in English.
