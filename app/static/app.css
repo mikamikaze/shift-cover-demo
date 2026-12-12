@@ -226,6 +226,20 @@ main { flex: 1; min-height: 0; display: flex; padding: var(--space-6); }
 .chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 .empty { font-size: var(--text-sm); color: var(--text-tertiary); }
 
+/* Overview: one row per cafe, one column per day. */
+.overview-card { height: 100%; overflow-y: auto; }
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 2fr)); gap: var(--space-2); font-size: var(--text-sm); }
+.overview-day { padding: var(--space-2) var(--space-3); font-weight: var(--weight-medium); border-bottom: 1px solid var(--border-hairline); }
+.overview-cafe { padding: var(--space-3); font-weight: var(--weight-medium); }
+.overview-cell { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border-hairline); border-radius: var(--radius-none); }
+.shift-boxes { display: flex; gap: var(--space-2); }
+.shift-box { display: inline-block; width: var(--space-8); height: var(--space-5); border: 1px solid var(--text-primary); border-radius: var(--radius-none); }
+.shift-filled { background: var(--text-primary); }
+.overview-filled { color: var(--text-secondary); }
+.overview-risk { font-size: var(--text-base); }
+.meter { height: var(--space-1-5); border: 1px solid var(--border-hairline); border-radius: var(--radius-none); }
+.meter-fill { height: 100%; background: var(--text-primary); }
+
 /* Store Manager */
 .case-sentence { font-size: var(--text-base); }
 .countdown { font-size: var(--text-sm); color: var(--text-secondary); }

@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "cafe": "Tre Koppar Söder",
+      "day": "Wednesday 2026-12-16",
+      "roster": [
+        {
+          "person": "Karin",
+          "shift": "06:30-15:00, opening shift",
+          "hours_planned_this_week": 40.0,
+          "days_in_a_row": 3,
+          "late_shift_before_early": false,
+          "wish_note": "Store manager, Söder. Off Sat–Sun."
+        },
+        {
+          "person": "Erik",
+          "shift": "10:30-18:30, closing shift",
+          "hours_planned_this_week": 15.0,
+          "days_in_a_row": 1,
+          "late_shift_before_early": false,
+          "wish_note": "Happy to take weekend openings at Söder."
+        }
+      ]
+    },
+    "questions": {
+      "sick_risk": {
+        "type": "noul",
+        "instructions": "Someone on this roster reports sick or cannot work that day.",
+        "criteria": {
+          "true": "A heavy week, many days in a row, a late shift right before an early one, or a note that speaks of strain or being stretched thin.",
+          "false": "A normal load and nothing in the notes speaks of strain."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "sick_risk": {
+        "type": "noul",
+        "noul": 0.14
+      }
+    },
+    "usage": {
+      "input_tokens": 542,
+      "output_tokens": 23,
+      "cost": 2.2764e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 2.2764e-05,
+        "upstream_inference_prompt_cost": 2.2764e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797093262-T63WczwMPmTvHClrymPs",
+    "provider": "TypeSafe"
+  }
+}

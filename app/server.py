@@ -10,18 +10,19 @@ from pathlib import Path
 from flask import Flask, jsonify, render_template, request
 
 from app import clock as clock_module
-from app import copy, data, flow, jev
+from app import copy, data, flow, jev, risk
 
 DEMO_START = dt.datetime(2026, 12, 12, 8, 10)
 DEMO_LINES = json.loads((data.DATA_DIR / "demo_script.json").read_text(encoding="utf-8"))["lines"]
 STORY = json.loads((Path(__file__).resolve().parent / "demo_story.json").read_text(encoding="utf-8"))
-STATE = {"clock": None, "flow": None, "story": None}
+STATE = {"clock": None, "flow": None, "story": None, "risks": None}
 
 
 def reset():
     STATE["clock"] = clock_module.Clock(DEMO_START)
     STATE["flow"] = flow.Flow(STATE["clock"])
     STATE["story"] = {"running": False, "next": 0}
+    STATE["risks"] = {}
 
 
 def start_story(pace="live"):
@@ -104,6 +105,40 @@ def _all_clear(f, current):
     return copy.ALL_CLEAR.format(name=current["booked_by"], shift=current["shift"])
 
 
+def overview_json():
+    """Three days from the clock's day, per cafe: filled shifts from the live schedule and Jev's sick risk."""
+    f, clock = STATE["flow"], STATE["clock"]
+    play_story()
+    f.tick()
+    days = [clock.now().date() + dt.timedelta(days=i) for i in range(3)]
+    cafes = []
+    for cafe_id, cafe in f.cafes.items():
+        cells = []
+        for day in days:
+            date = day.isoformat()
+            shifts = risk.roster(f.schedule, cafe_id, date)
+            cells.append({"date": date, "filled": sum(1 for s in shifts if s["employee_id"]), "total": len(shifts),
+                          "shifts": [{"id": s["shift_id"], "type": s["shift_type"], "filled": bool(s["employee_id"])} for s in shifts],
+                          "risk": _sick_risk(f, cafe_id, date)})
+        cafes.append({"id": cafe_id, "name": cafe["name"], "cells": cells})
+    return {"days": [{"date": d.isoformat(), "label": f"{d:%a %d %b}"} for d in days], "cafes": cafes}
+
+
+def _sick_risk(f, cafe_id, date):
+    """Jev's risk for the roster as it is now. The first time a roster is read, a Jev row goes in the log."""
+    state, _ = risk.build_request(f.schedule, cafe_id, date)
+    key = json.dumps(state, sort_keys=True)
+    if key not in STATE["risks"]:
+        value = risk.sick_risk(f.schedule, cafe_id, date)
+        if value is None:
+            return None
+        STATE["risks"][key] = value
+        day = dt.date.fromisoformat(date)
+        f.log.append({"time": f.now(), "tag": copy.LOG_TAGS["jev"], "case_id": None, "probability": value,
+                      "text": copy.LOG["sick_risk"].format(cafe=f.cafes[cafe_id]["name"], day=f"{day:%a %d %b}")})
+    return STATE["risks"][key]
+
+
 def state_json():
     f, clock = STATE["flow"], STATE["clock"]
     play_story()
@@ -144,6 +179,10 @@ def create_app():
     @app.get("/api/state")
     def api_state():
         return jsonify(state_json())
+
+    @app.get("/api/overview")
+    def api_overview():
+        return jsonify(overview_json())
 
     @app.post("/api/message")
     def api_message():

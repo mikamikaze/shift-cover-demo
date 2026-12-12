@@ -6,13 +6,13 @@ Title Case for tabs and actions, sentence case for prose. Chat messages typed by
 BRAND = "Madder"
 PRODUCT = "Shift Cover"
 
-TAB_LABELS = {"live": "Live Demo", "log": "System Log", "flows": "Flow Comparison", "rules": "Rules", "model": "Data Model"}
+TAB_LABELS = {"overview": "Overview", "live": "Live Demo", "log": "System Log", "flows": "Flow Comparison", "rules": "Rules", "model": "Data Model"}
 ACTION_LABELS = {
     "send": "Send", "insert_example": "Insert Example", "approve": "Approve", "change_order": "Change Order",
     "start_clock": "Start Clock", "pause": "Pause", "reset": "Reset", "theme": "Theme", "presentation": "Presentation",
     "start_demo": "Start Demo",
 }
-CARD_TITLES = {"chat": "Staff Chat", "manager": "Store Manager", "log": "System Log"}
+CARD_TITLES = {"chat": "Staff Chat", "manager": "Store Manager", "log": "System Log", "overview": "Three Days Ahead"}
 METRIC_LABEL = "Minutes to first question"
 WRITING_AS = "Writing as"
 NO_OPEN_CASE = "All shifts are covered."
@@ -85,6 +85,7 @@ LOG = {
     "reask": "The remaining candidates are asked: {names}.",
     "escalated": "Nobody is left to ask. Case {case_id} escalated to {manager}.",
     "jev_error": "Jev could not be asked. {detail}",
+    "sick_risk": "Sick risk for {cafe} on {day} read by Jev.",
 }
 
 KIND_NAMES = {
@@ -120,6 +121,9 @@ UI = {
     "offer_status": {"sent": "asked", "declined": "declined", "accepted": "booked", "filled": "filled",
                      "blocked": "blocked", "": ""},
     "story_done": "Demo finished",
+    "filled_of": "{filled} of {total} filled",
+    "sick_risk": "Sick risk",
+    "shift_type": {"opening": "Opening", "closing": "Closing"},
     "jev_read_title": "What Jev read",
     "jev_read_text": "Jev read each candidate's wish note and gave two numbers. Code weighed them and ranked.",
     "candidate_line": "{name}: {shifts} earlier shifts at the cafe, {travel} min away. Note: {note}",
@@ -182,6 +186,8 @@ RULE_KINDS = {"hard": "Hard rule", "process": "Process rule"}
 MODEL_LEGEND = {"file": "Solid border: stored in a JSON file in data/.", "memory": "Dashed border: created while the demo runs."}
 MODEL_CARD_TITLES = {"diagram": "Entities and Relationships", "details": "Selected Entity", "table": "All Relationships"}
 PAGE = {
+    "overview_description": "Each cafe over the next three days: shifts filled, and Jev's probability that someone on the day's roster reports sick. Jev reads the roster's load and wish notes: hours that week, days in a row, a late shift before an early one. The risk is a signal, never a rule. It books nothing, and the rules never read it.",
+    "overview_legend": "A dark box is a filled shift, an outlined box a vacant one. The meter is the risk from 0 to 1.",
     "chat_description": "Pick a person and write as them.",
     "manager_description": "The proposal, the deadline and your decision.",
     "log_description": "What the system does, step by step. Jev gives probabilities. Code decides.",

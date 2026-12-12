@@ -6,7 +6,7 @@ Six moments, about three minutes. Start the server offline, so the demo needs no
 DEMO_OFFLINE=1 python -m app.server
 ```
 
-Open http://127.0.0.1:5000 and switch on Presentation for the projector.
+Open http://127.0.0.1:5000 and switch on Presentation for the projector. The page opens on the Overview tab: the three cafes over the next three days, shifts filled and Jev's sick risk per cafe and day. During the demo, Sunday at Söder goes from 2 of 2 to 1 of 2 when Erik's case opens and back to 2 of 2 when Mona is booked.
 
 The short way: press Start Demo on the Live Demo tab. The story plays on its own in about two minutes, at two wall seconds per demo minute, from Friday chatter to Mona's booking, with Karin approving after 25 minutes. Chat lines come at least eight seconds apart, so the room can read each one. The System Log tab has its own Start Demo at one second per demo minute, for watching what the system does in the background. The demo ends with a block on the Store Manager card: Mona has the shift, and no other shift needs attention. The six moments below are the same story by hand, which lets you stop and talk at each step. The Insert Example button types the selected person's next line, so the text matches the saved Jev answers exactly. If you type something else offline, the system logs a red row saying Jev could not be asked.
 

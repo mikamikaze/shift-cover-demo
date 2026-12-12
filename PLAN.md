@@ -17,6 +17,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 8 | Rehearsal and README | 20 min | [x] |
 | 9 | Scripted demo, flow comparison and rules tab | 60 min | [x] |
 | 10 | Demo pace, log demo, why Mona and a clear ending | 60 min | [x] |
+| 11 | Overview tab with filled shifts and sick risk | 60 min | [ ] |
 
 ## How to work with this plan
 
@@ -563,6 +564,48 @@ Added after v0.2 at Mikael's request.
 
 ---
 
+## Step 11 – Overview tab with filled shifts and sick risk (60 min)
+
+Added after v0.3 at Mikael's request.
+
+**Goal:** A first tab, Overview, shows the three cafes over the next three days: how many shifts are filled, and Jev's probability that someone on the day's roster reports sick. It follows the flow live.
+
+**Tasks**
+
+- [x] `app/risk.py`: `build_request(cafe, date, roster)` and `sick_risk(cafe, date, roster)`. One noul question per cafe and day. The state holds the cafe, the weekday and date, and for each staffed shift: the person's first name, the shift's time and type, hours planned that week, days worked in a row up to that day, whether a late shift comes right before an early one, and the wish note. No minute of the clock, no answer key. Memoised per roster in the process, cached on disk by Jev.
+- [x] `GET /api/overview` (not `/api/state`, see deviations) gives `overview`: the three days from the demo clock's day, and per cafe and day `filled`, `total`, `shift_ids` with their status, and `risk` (0 to 1, or null when Jev cannot be asked offline). Filled is counted from the flow's schedule, so Erik's shift turns vacant when the case opens and filled again when Mona is booked.
+- [x] An Overview tab first in the tab row and selected on load. A grid: one row per cafe, one column per day. Each cell shows filled of total as one box per shift (dark when filled, outlined when vacant), and the sick risk as a number with a hairline meter. No names on the overview. Text in `app/copy.py`.
+- [x] A short description on the tab: what the risk is, what Jev reads, and that it is a signal, never a rule, and books nothing.
+- [x] Every Jev answer the story and the hand demo need is in `cache/jev/`: the planned rosters for Friday to Wednesday, Sunday Söder with the opening vacant, and with Mona on it.
+- [x] `README.md` and `docs/DEMO_SCRIPT.md` mention the tab. Limitation noted: `data/model.json` is generated and checksummed, so the risk is not added to the Data Model tab.
+- [x] `tests/test_risk.py` and `tests/test_overview.py`.
+
+**Tests**
+
+- [x] `test_risk_request_holds_the_roster_load_and_notes`: the state has the fields above for Sunday at Söder, and no minute.
+- [x] `test_risk_is_a_probability`: offline, from the cache, 0 to 1.
+- [x] `test_overview_shows_three_days_from_the_clock_day`: Saturday start gives Sat, Sun, Mon; three cafes; every cell 2 of 2.
+- [x] `test_overview_follows_the_flow`: after Erik's message Sunday Söder is 1 of 2; after Mona's booking 2 of 2.
+- [x] `test_overview_window_moves_with_the_clock`: set the clock to Monday and the days are Mon, Tue, Wed.
+- [x] `test_overview_tab_is_first_and_selected`.
+- [x] `test_overview_risk_is_null_not_an_error_offline` when the roster has no saved answer.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_design_system.py` still passes.
+
+**Acceptance criteria**
+
+- [x] AC-11.1 The Overview tab is first, selected on load, and shows three cafes over three days with filled shifts and a sick risk, offline.
+- [x] AC-11.2 During Start Demo, Sunday at Söder goes from 2 of 2 to 1 of 2 when Erik's case opens, and back to 2 of 2 when Mona is booked.
+- [x] AC-11.3 The risk comes from one Jev question per cafe and day, logged in the System Log as a Jev row with its probability when it is first asked.
+- [x] AC-11.4 Nothing on the overview names a person, and nothing in the risk is used by the rules or the flow.
+- [x] AC-11.5 Every automated design system check still passes.
+- [ ] AC-11.6 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
+
+**Deviations:** the overview is its own endpoint, `GET /api/overview`, polled while the tab is open, so the Jev rows for the risk appear only once the tab has been shown and `/api/state` stays as it was. The risk is remembered per roster on the server, not in `app/risk.py`, so a reset forgets it.
+
+**Commit:** `step11: overview tab with filled shifts and sick risk`
+
+---
+
 ## Decision log
 
 | Date | Decision |
@@ -580,6 +623,7 @@ Added after v0.2 at Mikael's request.
 | 2026-12-12 | The scripted demo lives in `app/demo_story.json`, not in `data/`, because the data files are checksummed and generated. |
 | 2026-12-12 | A reply is read with two noul questions, accepts and declines, because Jev reads a maybe as a confident no on a single accepts question. Yes at accepts 0.8 or higher, no at declines 0.8 or higher, otherwise a follow-up. |
 | 2026-12-12 | The story sets the clock's pace: two wall seconds per demo minute from Live Demo, one from System Log. Reset and hand use go back to one. Supersedes the one-second row above. |
+| 2026-12-12 | Sick risk is one Jev noul per cafe and day, read from the roster's load and wish notes. It is a signal on the Overview tab, never a rule, and it books nothing. |
 
 ## Open questions
 

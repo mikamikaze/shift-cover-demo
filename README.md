@@ -9,7 +9,7 @@ All data is invented.
 - A chat message is read by Jev, a decision model from Typesafe reached through OpenRouter. Jev answers fixed questions with probabilities: is this an absence, what kind, how urgent, which shift.
 - A rule engine in `app/rules.py` checks six scheduling rules in code. Jev never decides whether a rule is met, and no shift is booked without the rule engine checking it at that moment.
 - Candidates are ranked from each person's wish note, read by Jev, and from their fit for the shift. The store manager gets a proposal and 30 minutes to act. After that the three best candidates are asked at the same time. The first valid yes wins.
-- One page on the Madder Design System with five tabs: Live Demo, System Log, Flow Comparison, Rules and Data Model. A Start Demo button plays the whole story on its own, at two wall seconds per demo minute on Live Demo and one on System Log. The demo ends with a clear message that Mona has the shift and no other shift needs attention.
+- One page on the Madder Design System with six tabs: Overview, Live Demo, System Log, Flow Comparison, Rules and Data Model. The Overview shows each cafe over the next three days, with shifts filled from the live schedule and a sick risk from Jev: one question per cafe and day, read from the roster's hours that week, days in a row, a late shift before an early one, and the wish notes. The risk is a signal, never a rule. A Start Demo button plays the whole story on its own, at two wall seconds per demo minute on Live Demo and one on System Log. The demo ends with a clear message that Mona has the shift and no other shift needs attention.
 
 ## How to run it
 
@@ -63,6 +63,7 @@ In the demo scenario the first question goes out 30 minutes after the message, w
 - The rules are simplified and are not the text of the collective agreement. Six rules, written in code, stand in for it.
 - Ten messages and 15 wishes are too few for conclusions. The measurements are a sanity check, not proof.
 - The chat is simulated. There is no connection to a real chat tool, and the demo clock runs at one demo minute per wall second, or per two seconds while the Live Demo story plays.
+- The sick risk has no sick history to read, only the roster's load and the wish notes, and the Data Model tab does not show it: `data/model.json` is generated and checksummed, and the checksums are tests. A roster the cache has not seen shows a dash offline.
 
 ## Layout
 

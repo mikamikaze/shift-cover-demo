@@ -38,7 +38,8 @@
   </header>
 
   <nav class="tabs" role="tablist">
-    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="live">{{ copy.TAB_LABELS.live }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="true" data-tab="overview">{{ copy.TAB_LABELS.overview }}</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="live">{{ copy.TAB_LABELS.live }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="log">{{ copy.TAB_LABELS.log }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="flows">{{ copy.TAB_LABELS.flows }}</button>
     <button type="button" class="tab" role="tab" aria-selected="false" data-tab="rules">{{ copy.TAB_LABELS.rules }}</button>
@@ -46,7 +47,16 @@
   </nav>
 
   <main>
-    <section class="panel cards" data-panel="live">
+    <section class="panel" data-panel="overview">
+      <article class="card overview-card">
+        <h2 class="card-title">{{ copy.CARD_TITLES.overview }}</h2>
+        <p class="card-description">{{ copy.PAGE.overview_description }}</p>
+        <p class="card-description">{{ copy.PAGE.overview_legend }}</p>
+        <div class="overview-grid" data-overview></div>
+      </article>
+    </section>
+
+    <section class="panel cards" data-panel="live" hidden>
       <article class="card">
         <h2 class="card-title">{{ copy.CARD_TITLES.chat }}</h2>
         <p class="card-description">{{ copy.PAGE.chat_description }}</p>

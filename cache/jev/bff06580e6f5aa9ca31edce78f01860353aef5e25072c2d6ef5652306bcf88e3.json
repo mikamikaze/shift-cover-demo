@@ -1,0 +1,59 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "cafe": "Tre Koppar Söder",
+      "day": "Saturday 2026-12-12",
+      "roster": [
+        {
+          "person": "Oskar",
+          "shift": "08:30-13:30, opening shift",
+          "hours_planned_this_week": 12.5,
+          "days_in_a_row": 1,
+          "late_shift_before_early": false,
+          "wish_note": "Studying, prefer no more shifts before my exam on 18 Dec. After that it's fine."
+        },
+        {
+          "person": "Tilde",
+          "shift": "12:30-17:30, closing shift",
+          "hours_planned_this_week": 5.0,
+          "days_in_a_row": 1,
+          "late_shift_before_early": false,
+          "wish_note": "In upper secondary school, can only work weekends and holidays. Would love more shifts over Christmas!!"
+        }
+      ]
+    },
+    "questions": {
+      "sick_risk": {
+        "type": "noul",
+        "instructions": "Someone on this roster reports sick or cannot work that day.",
+        "criteria": {
+          "true": "A heavy week, many days in a row, a late shift right before an early one, or a note that speaks of strain or being stretched thin.",
+          "false": "A normal load and nothing in the notes speaks of strain."
+        }
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "sick_risk": {
+        "type": "noul",
+        "noul": 0.05
+      }
+    },
+    "usage": {
+      "input_tokens": 563,
+      "output_tokens": 23,
+      "cost": 2.3646e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 2.3646e-05,
+        "upstream_inference_prompt_cost": 2.3646e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797093254-yCb05UpTq0QorDSDgEHe",
+    "provider": "TypeSafe"
+  }
+}

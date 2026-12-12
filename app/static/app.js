@@ -25,7 +25,10 @@
     return json;
   }
 
-  function refresh() { return api("/api/state"); }
+  async function refresh() {
+    await api("/api/state");
+    if (overviewOpen()) await loadOverview();
+  }
 
   function drawPeople() {
     const select = $("[data-person]");
@@ -312,6 +315,45 @@
     });
   }
 
+  /* Overview tab. Drawn from /api/overview while the tab is open. */
+  async function loadOverview() {
+    const response = await fetch("/api/overview");
+    if (!response.ok) return;
+    drawOverview(await response.json());
+  }
+
+  function drawOverview(overview) {
+    if (!state) return;
+    const grid = $("[data-overview]");
+    grid.replaceChildren();
+    grid.appendChild(el("div", "overview-corner"));
+    overview.days.forEach((day) => grid.appendChild(el("div", "overview-day", day.label)));
+    overview.cafes.forEach((cafe) => {
+      grid.appendChild(el("div", "overview-cafe", cafe.name));
+      cafe.cells.forEach((cell) => {
+        const box = el("div", "overview-cell");
+        const boxes = el("div", "shift-boxes");
+        cell.shifts.forEach((shift) => {
+          const mark = el("span", "shift-box " + (shift.filled ? "shift-filled" : "shift-vacant"));
+          mark.title = state.copy.shift_type[shift.type] || shift.type;
+          boxes.appendChild(mark);
+        });
+        box.appendChild(boxes);
+        box.appendChild(el("p", "overview-filled", fill(state.copy.filled_of, { filled: cell.filled, total: cell.total })));
+        const riskText = cell.risk === null ? state.copy.no_value : cell.risk.toFixed(2);
+        box.appendChild(el("p", "overview-risk", state.copy.sick_risk + " " + riskText));
+        const meter = el("div", "meter");
+        const inner = el("div", "meter-fill");
+        inner.style.width = (cell.risk === null ? 0 : Math.round(cell.risk * 100)) + "%";
+        meter.appendChild(inner);
+        box.appendChild(meter);
+        grid.appendChild(box);
+      });
+    });
+  }
+
+  function overviewOpen() { return !$("[data-panel=overview]").hidden; }
+
   function drawStory() {
     $$("[data-action=story], [data-action=story-log]").forEach((button) => { button.disabled = state.story.running; });
     const status = state.story.running ? state.story.played + " / " + state.story.total : (state.story.done ? state.copy.story_done : "");
@@ -363,6 +405,7 @@
       $$("[data-tab]").forEach((tab) => tab.setAttribute("aria-selected", String(tab === button)));
       $$("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== button.dataset.tab; });
       if (button.dataset.tab === "model") loadModel();
+      if (button.dataset.tab === "overview") loadOverview();
       return;
     }
     const actions = {
