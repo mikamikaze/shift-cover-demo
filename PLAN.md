@@ -17,7 +17,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 8 | Rehearsal and README | 20 min | [x] |
 | 9 | Scripted demo, flow comparison and rules tab | 60 min | [x] |
 | 10 | Demo pace, log demo, why Mona and a clear ending | 60 min | [x] |
-| 11 | Overview tab with filled shifts and sick risk | 60 min | [ ] |
+| 11 | Overview tab with filled shifts and sick risk | 60 min | [x] |
 
 ## How to work with this plan
 
@@ -598,7 +598,7 @@ Added after v0.3 at Mikael's request.
 - [x] AC-11.3 The risk comes from one Jev question per cafe and day, logged in the System Log as a Jev row with its probability when it is first asked.
 - [x] AC-11.4 Nothing on the overview names a person, and nothing in the risk is used by the rules or the flow.
 - [x] AC-11.5 Every automated design system check still passes.
-- [ ] AC-11.6 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
+- [x] AC-11.6 Mikael has looked at the tab and confirmed that it follows the Madder Design System.
 
 **Deviations:** the overview is its own endpoint, `GET /api/overview`, polled while the tab is open, so the Jev rows for the risk appear only once the tab has been shown and `/api/state` stays as it was. The risk is remembered per roster on the server, not in `app/risk.py`, so a reset forgets it.
 
