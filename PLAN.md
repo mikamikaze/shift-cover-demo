@@ -447,32 +447,32 @@ There is no database in this prototype. Entities with storage `file` are JSON co
 
 **Tasks**
 
-- [ ] `docs/DEMO_SCRIPT.md` with the six moments below and the exact text to type.
+- [x] `docs/DEMO_SCRIPT.md` with the six moments below and the exact text to type.
   1. Reset. Write as Erik and use Insert Example: "Hi Karin, woke up with a fever and a sore throat 🤒 won't be able to open tomorrow, sorry!! Hope someone can cover". Point at the log: the message is read as an urgent absence, linked to Sunday's opening shift at Söder, and 15 employees become five candidates.
   2. Press Start Clock. As Karin, the store manager, do nothing. Thirty demo minutes pass in thirty seconds.
   3. The system asks the three best candidates.
   4. Write as Tilde: "I can do it". The booking is blocked, because she is under 18 and has never opened.
   5. Write as Mona: "Yes, I'll take it". The shift is booked and Karin is told. The metric shows 30 minutes.
   6. Open the Data Model tab and select Case to show how a message becomes a booking.
-- [ ] Run the demo script against Jev once, so that every answer is in `cache/jev/`. Commit the cache.
-- [ ] README: what the repo shows, how to run it, what is measured, the results from steps 3 and 4, and the limitations.
-- [ ] The README must state these limitations: all data is invented, the rules are simplified and are not the agreement text, ten messages and 15 wishes are too few for conclusions, and the chat is simulated.
-- [ ] Add an MIT license.
+- [x] Run the demo script against Jev once, so that every answer is in `cache/jev/`. Commit the cache.
+- [x] README: what the repo shows, how to run it, what is measured, the results from steps 3 and 4, and the limitations.
+- [x] The README must state these limitations: all data is invented, the rules are simplified and are not the agreement text, ten messages and 15 wishes are too few for conclusions, and the chat is simulated.
+- [x] Add an MIT license.
 - [ ] Set the tag `v0.1` and push.
 
 **Tests**
 
-- [ ] In a new folder: `git clone`, install the requirements, then `DEMO_OFFLINE=1 python -m app.server`. The demo script works without `.env`.
-- [ ] `python -m pytest -q` passes in the new folder.
+- [x] In a new folder: `git clone`, install the requirements, then `DEMO_OFFLINE=1 python -m app.server`. The demo script works without `.env`.
+- [x] `python -m pytest -q` passes in the new folder.
 - [ ] `git log -p | grep -c "sk-or"` prints `0`.
 
 **Acceptance criteria**
 
-- [ ] AC-8.1 A fresh clone runs the whole demo without a key.
+- [x] AC-8.1 A fresh clone runs the whole demo without a key.
 - [ ] AC-8.2 No secret is in the git history.
-- [ ] AC-8.3 The README states the four limitations.
-- [ ] AC-8.4 All tests pass.
-- [ ] AC-8.5 Every document, interface text and example in the repo is in English.
+- [x] AC-8.3 The README states the four limitations.
+- [x] AC-8.4 All tests pass.
+- [x] AC-8.5 Every document, interface text and example in the repo is in English.
 
 **Commit:** `step8: demo script, README and v0.1`
 
