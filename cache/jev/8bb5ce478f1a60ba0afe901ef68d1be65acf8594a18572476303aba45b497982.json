@@ -1,0 +1,68 @@
+{
+  "request": {
+    "model": "typesafe/jev-1.13",
+    "state": {
+      "shift": "Sunday 2026-12-13 08:30-13:30, opening shift at Tre Koppar Söder",
+      "person": "David",
+      "wish_note": "OK with extra shifts now and then, just ask.",
+      "travel_minutes_to_cafe": 15,
+      "earlier_shifts_at_cafe": 25
+    },
+    "questions": {
+      "wants_more_hours": {
+        "type": "noul",
+        "instructions": "The person wants to work more shifts than planned during this period.",
+        "criteria": {
+          "true": "They say they want more hours, extra shifts or more work right now.",
+          "false": "They are content with their hours, want fewer, or say nothing about wanting more."
+        }
+      },
+      "fit": {
+        "type": "score",
+        "instructions": "How well does this particular shift suit the person, given their wishes, its time of day, its weekday and its cafe?",
+        "criteria": [
+          "unsuitable: the person's wishes or situation rule this shift out, for example the time of day, the weekday or the cafe",
+          "hesitant: the person might take it, but something in their wishes speaks against this particular shift",
+          "good_fit: nothing in the person's wishes speaks against this shift, or they have asked for shifts like it"
+        ]
+      }
+    }
+  },
+  "response": {
+    "model": "typesafe/jev-1.13-20260917",
+    "answers": {
+      "wants_more_hours": {
+        "type": "noul",
+        "noul": 0.27
+      },
+      "fit": {
+        "type": "score",
+        "score": 1.96,
+        "legend": {
+          "0": "unsuitable: the person's wishes or situation rule this shift out, for example the time of day, the weekday or the cafe",
+          "1": "hesitant: the person might take it, but something in their wishes speaks against this particular shift",
+          "2": "good_fit: nothing in the person's wishes speaks against this shift, or they have asked for shifts like it"
+        },
+        "probabilities": {
+          "0": 0.01,
+          "1": 0.02,
+          "2": 0.97
+        },
+        "confidence": 0.94
+      }
+    },
+    "usage": {
+      "input_tokens": 539,
+      "output_tokens": 36,
+      "cost": 2.2638e-05,
+      "is_byok": false,
+      "cost_details": {
+        "upstream_inference_cost": 2.2638e-05,
+        "upstream_inference_prompt_cost": 2.2638e-05,
+        "upstream_inference_completions_cost": 0
+      }
+    },
+    "id": "gen-dec-1797085585-0qSCCYlhxLMROwVbGkFC",
+    "provider": "TypeSafe"
+  }
+}

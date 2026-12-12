@@ -10,7 +10,7 @@ The governing plan for the build. Work on exactly one step at a time. Do not mov
 | 1 | Rule engine | 45 min | [x] |
 | 2 | Jev client | 30 min | [x] |
 | 3 | Interpret messages | 30 min | [x] |
-| 4 | Rank candidates | 30 min | [ ] |
+| 4 | Rank candidates | 30 min | [x] |
 | 5 | Flow | 45 min | [ ] |
 | 6 | Demo view with Madder Design System | 75 min | [ ] |
 | 7 | Data Model tab | 40 min | [ ] |
@@ -226,28 +226,28 @@ If the levels are not reached, adjust the wording of the questions at most twice
 
 **Tasks**
 
-- [ ] `app/rank.py`: one call per candidate who passed the rules, with two questions.
+- [x] `app/rank.py`: one call per candidate who passed the rules, with two questions.
   - `wants_more_hours` (`noul`): the person wants to work more shifts during the period.
   - `fit` (`score`): `unsuitable`, `hesitant`, `good_fit`.
-- [ ] `state` holds the shift in plain words (day, time, cafe, type), the person's wish note, travel time to the cafe and number of earlier shifts there.
-- [ ] The score is computed in code: `0.6 × wants_more_hours + 0.4 × fit / 2`. The weights live in `app/config.py`.
-- [ ] A store manager on a day off is always placed last (P3), whatever the score.
-- [ ] On equal scores, the person with the fewest planned hours that week goes first.
-- [ ] `scripts/measure_candidates.py`: measure `wants_more_hours` against the answer key for the employees where the key is not `null`, and rank the candidates for scenario M05. Write `results/candidates.md`.
-- [ ] `tests/test_rank.py`: run against saved answers.
+- [x] `state` holds the shift in plain words (day, time, cafe, type), the person's wish note, travel time to the cafe and number of earlier shifts there.
+- [x] The score is computed in code: `0.6 × wants_more_hours + 0.4 × fit / 2`. The weights live in `app/config.py`.
+- [x] A store manager on a day off is always placed last (P3), whatever the score.
+- [x] On equal scores, the person with the fewest planned hours that week goes first.
+- [x] `scripts/measure_candidates.py`: measure `wants_more_hours` against the answer key for the employees where the key is not `null`, and rank the candidates for scenario M05. Write `results/candidates.md`.
+- [x] `tests/test_rank.py`: run against saved answers.
 
 **Tests**
 
-- [ ] `python scripts/measure_candidates.py` writes `results/candidates.md`.
-- [ ] `DEMO_OFFLINE=1 python -m pytest -q tests/test_rank.py` passes.
+- [x] `python scripts/measure_candidates.py` writes `results/candidates.md`.
+- [x] `DEMO_OFFLINE=1 python -m pytest -q tests/test_rank.py` passes.
 
 **Acceptance criteria**
 
-- [ ] AC-4.1 Mona (E07) is ranked first for scenario M05. This is a must.
-- [ ] AC-4.2 Karin (E01) is ranked last.
-- [ ] AC-4.3 `wants_more_hours` lands on the right side of 0.5 for at least 9 of the 11 employees where the key has an answer.
-- [ ] AC-4.4 `results/candidates.md` shows the whole ranking next to the answer key's expected order, with probabilities.
-- [ ] AC-4.5 The weights can be changed in `app/config.py` without touching the questions.
+- [x] AC-4.1 Mona (E07) is ranked first for scenario M05. This is a must.
+- [x] AC-4.2 Karin (E01) is ranked last.
+- [x] AC-4.3 `wants_more_hours` lands on the right side of 0.5 for at least 9 of the 11 employees where the key has an answer.
+- [x] AC-4.4 `results/candidates.md` shows the whole ranking next to the answer key's expected order, with probabilities.
+- [x] AC-4.5 The weights can be changed in `app/config.py` without touching the questions.
 
 The same rule as in step 3: at most two adjustments, written down, then stop and report.
 
